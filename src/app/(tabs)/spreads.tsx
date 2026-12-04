@@ -1,55 +1,52 @@
-import {
-  View,
-  ScrollView,
-  TextInput,
-  Modal,
-  ActivityIndicator,
-  TouchableOpacity,
-  Share,
-} from 'react-native';
+import { View, ScrollView, TextInput, ActivityIndicator, TouchableOpacity, Share } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import Animated, { FadeInDown } from 'react-native-reanimated';
+import { useFocusEffect, useLocalSearchParams } from 'expo-router';
+import * as Haptics from 'expo-haptics';
 
 import { AnimatedBackground } from '@components/ui/AnimatedBackground';
 import { MysticText } from '@components/ui/MysticText';
 import { GoldButton } from '@components/ui/GoldButton';
+import { TarotCard } from '@components/cards/TarotCard';
 import { ThreeCardSpread } from '@components/spread/ThreeCardSpread';
 import { CelticCrossSpread } from '@components/spread/CelticCrossSpread';
 import { RelationshipSpread } from '@components/spread/RelationshipSpread';
 import { SpreadResult } from '@components/spread/SpreadResult';
-import { MoodPicker } from '@components/ui/MoodPicker';
-
-import { PerformReading } from '@domain/usecases/PerformReading';
-import { GetAIInterpretation } from '@domain/usecases/GetAIInterpretation';
-import { cardRepository } from '@data/repositories/CardRepository';
-import { journalRepository } from '@data/repositories/JournalRepository';
-import { aiService } from '@data/remote/aiService';
-import { generateId } from '@data/local/database';
-import { colors } from '@constants/colors';
-import { useSubscriptionStore } from '@store/useSubscriptionStore';
+import { RevealedCardList } from '@components/spread/RevealedCardList';
+import { NoteModal } from '@components/journal/NoteModal';
 import { PaywallModal } from '@components/paywall/PaywallModal';
-import type { Reading, SpreadType } from '@domain/entities/Reading';
-import type { JournalEntry } from '@domain/entities/JournalEntry';
+import { AdBanner } from '@components/ui/AdBanner';
+import { ScreenErrorBoundary } from '@components/ui/ScreenErrorBoundary';
 
-const performReading = new PerformReading(cardRepository);
-const getAIInterpretation = new GetAIInterpretation(aiService);
+import { performReading, completeReading } from '@domain/usecases';
+import { journalRepository } from '@data/repositories/JournalRepository';
+import { colors } from '@constants/colors';
+import { FREE_LIMITS } from '@constants/plans';
+import { SPREADS, getSpread, type SpreadConfig } from '@constants/spreads';
+import { useSubscriptionStore } from '@store/useSubscriptionStore';
+import { useReadingStore } from '@store/useReadingStore';
+import type { DrawnCard, Reading } from '@domain/entities/Reading';
+
+export { ScreenErrorBoundary as ErrorBoundary };
 
 type Phase = 'idle' | 'drawing' | 'result';
+type SpreadKey = SpreadConfig['key'];
 
-const SPREAD_TYPES: { key: SpreadType; labelKey: string; cardCount: number }[] = [
-  { key: 'three_card', labelKey: 'spread.type_three', cardCount: 3 },
-  { key: 'celtic_cross', labelKey: 'spread.type_celtic', cardCount: 10 },
-  { key: 'relationship', labelKey: 'spread.type_relationship', cardCount: 5 },
-];
+const DEFAULT_SPREAD: SpreadKey = 'three_card';
 
 export default function SpreadsScreen() {
   const { t, i18n } = useTranslation();
+  const params = useLocalSearchParams<{ type?: string }>();
 
   const isPremium = useSubscriptionStore((s) => s.isPremium);
+  const { readingsToday, refreshDailyCount, canRead, consumeReading } = useReadingStore();
+
   const [paywallVisible, setPaywallVisible] = useState(false);
-  const [spreadType, setSpreadType] = useState<SpreadType>('three_card');
+  const [spreadType, setSpreadType] = useState<SpreadKey>(
+    getSpread(params.type)?.key ?? DEFAULT_SPREAD
+  );
   const [phase, setPhase] = useState<Phase>('idle');
   const [question, setQuestion] = useState('');
   const [reading, setReading] = useState<Reading | null>(null);
@@ -57,16 +54,45 @@ export default function SpreadsScreen() {
   const [aiInterpretation, setAiInterpretation] = useState<string | null>(null);
   const [isLoadingAI, setIsLoadingAI] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [journalEntryId, setJournalEntryId] = useState<string | null>(null);
   const [noteModalVisible, setNoteModalVisible] = useState(false);
-  const [note, setNote] = useState('');
-  const [mood, setMood] = useState<string | null>(null);
-  const [saved, setSaved] = useState(false);
+  const [noteSaved, setNoteSaved] = useState(false);
 
-  const currentSpread = SPREAD_TYPES.find((s) => s.key === spreadType) ?? SPREAD_TYPES[0]!;
-  const allRevealed = revealedIndices.size === currentSpread.cardCount;
+  const currentSpread = getSpread(spreadType) ?? SPREADS[1]!;
+  const allRevealed = reading !== null && revealedIndices.size === reading.cards.length;
+  const remaining = Math.max(0, FREE_LIMITS.readingsPerDay - readingsToday);
+
+  useFocusEffect(
+    useCallback(() => {
+      refreshDailyCount();
+    }, [refreshDailyCount])
+  );
+
+  useEffect(() => {
+    const requested = getSpread(params.type);
+    if (requested) {
+      resetReading();
+      setSpreadType(requested.key);
+    }
+  }, [params.type]);
+
+  function resetReading() {
+    setPhase('idle');
+    setReading(null);
+    setRevealedIndices(new Set());
+    setAiInterpretation(null);
+    setError(null);
+    setJournalEntryId(null);
+    setNoteSaved(false);
+  }
+
+  async function handleSelectSpread(key: SpreadKey) {
+    await Haptics.selectionAsync();
+    setSpreadType(key);
+  }
 
   function handleBegin() {
-    if (!isPremium) {
+    if ((currentSpread.premium && !isPremium) || !canRead(isPremium)) {
       setPaywallVisible(true);
       return;
     }
@@ -75,7 +101,8 @@ export default function SpreadsScreen() {
     setRevealedIndices(new Set());
     setAiInterpretation(null);
     setError(null);
-    setSaved(false);
+    setJournalEntryId(null);
+    setNoteSaved(false);
     setPhase('drawing');
   }
 
@@ -85,16 +112,25 @@ export default function SpreadsScreen() {
 
   async function handleGetInterpretation() {
     if (!reading) return;
+    if (!canRead(isPremium)) {
+      setPaywallVisible(true);
+      return;
+    }
     setIsLoadingAI(true);
     setError(null);
     try {
-      const text = await getAIInterpretation.execute({
+      const result = await completeReading.execute({
+        readingId: reading.id,
         cards: reading.cards,
+        spreadType: reading.spreadType,
         question: reading.question,
         language: i18n.language,
       });
-      setAiInterpretation(text);
+      if (!isPremium) consumeReading();
+      setAiInterpretation(result.interpretation);
+      setJournalEntryId(result.journalEntryId);
       setPhase('result');
+      await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     } catch {
       setError(t('errors.ai_failed'));
     } finally {
@@ -103,12 +139,8 @@ export default function SpreadsScreen() {
   }
 
   function handleNewReading() {
-    setPhase('idle');
+    resetReading();
     setQuestion('');
-    setReading(null);
-    setRevealedIndices(new Set());
-    setAiInterpretation(null);
-    setSaved(false);
   }
 
   async function handleShare() {
@@ -121,27 +153,66 @@ export default function SpreadsScreen() {
     });
   }
 
-  async function handleConfirmSave() {
-    if (!reading) return;
-    const entry: JournalEntry = {
-      id: generateId(),
-      readingId: reading.id,
-      cardIds: reading.cards.map((dc) => dc.card.id),
-      note: note.trim(),
-      mood: mood ?? undefined,
-      createdAt: new Date(),
-    };
-    await journalRepository.saveEntry(entry);
+  async function handleSaveNote(note: string, mood: string | null) {
+    if (!journalEntryId) return;
+    await journalRepository.updateNote(journalEntryId, note, mood ?? undefined);
     setNoteModalVisible(false);
-    setNote('');
-    setMood(null);
-    setSaved(true);
+    setNoteSaved(true);
+  }
+
+  function renderSpread(cards: DrawnCard[]) {
+    switch (reading?.spreadType) {
+      case 'single': {
+        const dc = cards[0];
+        if (!dc) return null;
+        return (
+          <TarotCard
+            cardId={dc.card.id}
+            isRevealed={revealedIndices.has(0)}
+            isReversed={dc.isReversed}
+            cardName={revealedIndices.has(0) ? t(dc.card.nameKey) : undefined}
+            onPress={() => handleCardPress(0)}
+            accessibilityLabel={
+              revealedIndices.has(0)
+                ? t('accessibility.card_revealed', { name: t(dc.card.nameKey) })
+                : t('accessibility.card_face_down')
+            }
+          />
+        );
+      }
+      case 'three_card':
+        return cards.length === 3 ? (
+          <ThreeCardSpread
+            cards={cards as [DrawnCard, DrawnCard, DrawnCard]}
+            revealedIndices={revealedIndices}
+            onCardPress={handleCardPress}
+          />
+        ) : null;
+      case 'celtic_cross':
+        return (
+          <CelticCrossSpread
+            cards={cards}
+            revealedIndices={revealedIndices}
+            onCardPress={handleCardPress}
+          />
+        );
+      case 'relationship':
+        return (
+          <RelationshipSpread
+            cards={cards}
+            revealedIndices={revealedIndices}
+            onCardPress={handleCardPress}
+          />
+        );
+      default:
+        return null;
+    }
   }
 
   return (
     <View className="flex-1 bg-background">
       <AnimatedBackground />
-      <SafeAreaView className="flex-1">
+      <SafeAreaView className="flex-1" edges={['top']}>
         <ScrollView
           contentContainerClassName="flex-grow px-6 py-8"
           showsVerticalScrollIndicator={false}
@@ -152,7 +223,7 @@ export default function SpreadsScreen() {
               {t('tabs.spreads')}
             </MysticText>
             <MysticText variant="heading" size="xl" className="text-center">
-              {t('spread.title')}
+              {t(currentSpread.labelKey)}
             </MysticText>
           </Animated.View>
 
@@ -161,27 +232,33 @@ export default function SpreadsScreen() {
               entering={FadeInDown.duration(700).delay(150)}
               className="items-center w-full gap-5"
             >
-              {/* Spread type selector */}
               <View className="flex-row gap-2 justify-center flex-wrap">
-                {SPREAD_TYPES.map((s) => (
-                  <TouchableOpacity
-                    key={s.key}
-                    onPress={() => setSpreadType(s.key)}
-                    className={`px-4 py-2 rounded-full border ${
-                      spreadType === s.key
-                        ? 'border-gold bg-gold/10'
-                        : 'border-border'
-                    }`}
-                  >
-                    <MysticText
-                      variant={spreadType === s.key ? 'gold' : 'muted'}
-                      size="xs"
+                {SPREADS.map((s) => {
+                  const selected = spreadType === s.key;
+                  const locked = s.premium && !isPremium;
+                  return (
+                    <TouchableOpacity
+                      key={s.key}
+                      onPress={() => handleSelectSpread(s.key)}
+                      accessibilityRole="button"
+                      accessibilityState={{ selected }}
+                      className={`px-4 py-2 rounded-full border ${
+                        selected ? 'border-gold bg-gold/10' : 'border-border'
+                      }`}
                     >
-                      {t(s.labelKey)}
-                    </MysticText>
-                  </TouchableOpacity>
-                ))}
+                      <MysticText variant={selected ? 'gold' : 'muted'} size="xs">
+                        {t(s.labelKey)}
+                        {locked ? ' ✧' : ''}
+                      </MysticText>
+                    </TouchableOpacity>
+                  );
+                })}
               </View>
+
+              <MysticText variant="muted" size="xs" style={{ textAlign: 'center' }}>
+                {t('spread.card_count', { count: currentSpread.cardCount })}
+                {currentSpread.premium && !isPremium ? ` · ${t('spread.premium_badge')}` : ''}
+              </MysticText>
 
               <TextInput
                 value={question}
@@ -193,6 +270,7 @@ export default function SpreadsScreen() {
                 }
                 placeholderTextColor={colors.textMuted}
                 multiline
+                maxLength={200}
                 style={{
                   width: '100%',
                   minHeight: 80,
@@ -205,49 +283,35 @@ export default function SpreadsScreen() {
                   fontFamily: 'Lato_400Regular',
                   fontSize: 14,
                   textAlignVertical: 'top',
+                  textAlign: 'auto',
                 }}
               />
               <GoldButton label={t('spread.begin')} onPress={handleBegin} />
+
+              {!isPremium && (
+                <TouchableOpacity onPress={() => setPaywallVisible(true)} className="py-1">
+                  <MysticText variant="muted" size="xs" style={{ textAlign: 'center' }}>
+                    {t('home.readings_left', { count: remaining, total: FREE_LIMITS.readingsPerDay })}
+                  </MysticText>
+                </TouchableOpacity>
+              )}
             </Animated.View>
           )}
 
           {phase === 'drawing' && reading && (
-            <Animated.View
-              entering={FadeInDown.duration(700)}
-              className="items-center w-full gap-6"
-            >
+            <Animated.View entering={FadeInDown.duration(700)} className="items-center w-full gap-6">
               {!allRevealed && (
                 <MysticText variant="muted" size="sm" style={{ textAlign: 'center' }}>
                   {t('spread.tap_to_reveal')}
                 </MysticText>
               )}
 
-              {spreadType === 'three_card' && (
-                <ThreeCardSpread
-                  cards={reading.cards as [any, any, any]}
-                  revealedIndices={revealedIndices}
-                  onCardPress={handleCardPress}
-                />
-              )}
+              {renderSpread(reading.cards)}
 
-              {spreadType === 'celtic_cross' && (
-                <CelticCrossSpread
-                  cards={reading.cards}
-                  revealedIndices={revealedIndices}
-                  onCardPress={handleCardPress}
-                />
-              )}
-
-              {spreadType === 'relationship' && (
-                <RelationshipSpread
-                  cards={reading.cards}
-                  revealedIndices={revealedIndices}
-                  onCardPress={handleCardPress}
-                />
-              )}
+              <RevealedCardList cards={reading.cards} revealedIndices={revealedIndices} />
 
               {allRevealed && (
-                <View className="w-full items-center gap-4 mt-4">
+                <View className="w-full items-center gap-4 mt-2">
                   {isLoadingAI ? (
                     <View className="items-center gap-3">
                       <ActivityIndicator color={colors.gold} size="large" />
@@ -255,15 +319,18 @@ export default function SpreadsScreen() {
                         {t('spread.loading_ai')}
                       </MysticText>
                     </View>
-                  ) : error ? (
-                    <MysticText variant="muted" size="sm" style={{ textAlign: 'center' }}>
-                      {error}
-                    </MysticText>
                   ) : (
-                    <GoldButton
-                      label={t('spread.get_interpretation')}
-                      onPress={handleGetInterpretation}
-                    />
+                    <>
+                      {error && (
+                        <MysticText variant="muted" size="sm" style={{ textAlign: 'center' }}>
+                          {error}
+                        </MysticText>
+                      )}
+                      <GoldButton
+                        label={error ? t('errors.retry') : t('spread.get_interpretation')}
+                        onPress={handleGetInterpretation}
+                      />
+                    </>
                   )}
                 </View>
               )}
@@ -276,27 +343,21 @@ export default function SpreadsScreen() {
                 {t('spread.interpretation_title')}
               </MysticText>
 
-              <View
-                className="bg-surface rounded-2xl border border-border overflow-hidden"
-                style={{ minHeight: 200 }}
-              >
+              <View className="bg-surface rounded-2xl border border-gold/40 overflow-hidden">
                 <SpreadResult cards={reading.cards} interpretation={aiInterpretation} />
               </View>
+
+              <MysticText variant="gold" size="xs" className="text-center">
+                {t('journal.saved')}
+              </MysticText>
 
               <View className="gap-3 mt-2">
                 <TouchableOpacity onPress={handleShare} className="items-center py-1">
                   <MysticText variant="muted" size="xs">{t('home.share_button')}</MysticText>
                 </TouchableOpacity>
 
-                {!saved ? (
-                  <GoldButton
-                    label={t('spread.save_journal')}
-                    onPress={() => setNoteModalVisible(true)}
-                  />
-                ) : (
-                  <MysticText variant="gold" size="sm" className="text-center">
-                    {t('journal.saved')}
-                  </MysticText>
+                {journalEntryId && !noteSaved && (
+                  <GoldButton label={t('journal.add_note')} onPress={() => setNoteModalVisible(true)} />
                 )}
                 <GoldButton label={t('spread.new_reading')} onPress={handleNewReading} />
               </View>
@@ -305,54 +366,19 @@ export default function SpreadsScreen() {
         </ScrollView>
       </SafeAreaView>
 
+      <AdBanner />
+
       <PaywallModal
         visible={paywallVisible}
         onClose={() => setPaywallVisible(false)}
         onSuccess={() => setPaywallVisible(false)}
       />
 
-      <Modal
+      <NoteModal
         visible={noteModalVisible}
-        transparent
-        animationType="fade"
-        onRequestClose={() => setNoteModalVisible(false)}
-        accessibilityViewIsModal
-      >
-        <View className="flex-1 bg-background/90 justify-end">
-          <View className="bg-surface rounded-t-3xl border-t border-border p-6 gap-4">
-            <MysticText variant="gold" size="lg" className="text-center">
-              {t('spread.save_journal')}
-            </MysticText>
-            <MoodPicker selected={mood} onSelect={setMood} />
-            <TextInput
-              value={note}
-              onChangeText={setNote}
-              placeholder={t('journal.note_placeholder')}
-              placeholderTextColor={colors.textMuted}
-              multiline
-              style={{
-                minHeight: 80,
-                backgroundColor: colors.background,
-                borderColor: colors.border,
-                borderWidth: 1,
-                borderRadius: 12,
-                padding: 16,
-                color: colors.text,
-                fontFamily: 'Lato_400Regular',
-                fontSize: 14,
-                textAlignVertical: 'top',
-              }}
-            />
-            <GoldButton label={t('journal.save_entry')} onPress={handleConfirmSave} />
-            <TouchableOpacity
-              onPress={() => setNoteModalVisible(false)}
-              className="items-center py-2"
-            >
-              <MysticText variant="muted" size="sm">{t('common.cancel')}</MysticText>
-            </TouchableOpacity>
-          </View>
-        </View>
-      </Modal>
+        onClose={() => setNoteModalVisible(false)}
+        onSave={handleSaveNote}
+      />
     </View>
   );
 }

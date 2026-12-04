@@ -29,6 +29,7 @@ export function ThreeCardSpread({ cards, revealedIndices, onCardPress }: ThreeCa
             isReversed={drawnCard.isReversed}
             cardName={revealedIndices.has(i) ? t(drawnCard.card.nameKey) : undefined}
             onPress={() => onCardPress(i)}
+            size="md"
             accessibilityLabel={t('accessibility.spread_card', { position: t(POSITION_KEYS[i] ?? 'spread.past') })}
           />
         </View>

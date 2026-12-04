@@ -11,15 +11,24 @@ import { GoldButton } from '@components/ui/GoldButton';
 import { PaywallModal } from '@components/paywall/PaywallModal';
 import { AdBanner } from '@components/ui/AdBanner';
 
+import Constants from 'expo-constants';
+import * as Haptics from 'expo-haptics';
+
 import { useSubscriptionStore } from '@store/useSubscriptionStore';
+import { useReadingStore } from '@store/useReadingStore';
 import { restorePurchases } from '@services/purchaseService';
 import { scheduleDailyReminder, cancelDailyReminder, isReminderEnabled } from '@services/notificationService';
-import { PLANS } from '@constants/plans';
+import { PLANS, FREE_LIMITS } from '@constants/plans';
 import { colors } from '@constants/colors';
 import { getBirthCardKey } from '../../utils/numerology';
+import { LANGUAGE_OPTIONS, changeAppLanguage, type SupportedLanguage } from '../../i18n';
 
-const APP_VERSION = '1.0.0';
+const APP_VERSION = Constants.expoConfig?.version ?? '1.0.0';
 const MANAGE_SUB_URL = 'itms-apps://apps.apple.com/account/subscriptions';
+const ABOUT_URL = 'https://tarocarta.com';
+const PRIVACY_URL = 'https://tarocarta.com/privacy';
+const TERMS_URL = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
+const SUPPORT_URL = 'mailto:support@tarocarta.com';
 
 function Row({ label, onPress, right }: { label: string; onPress?: () => void; right?: ReactNode }) {
   return (
@@ -35,9 +44,11 @@ function Row({ label, onPress, right }: { label: string; onPress?: () => void; r
   );
 }
 
-export default function ProfileScreen() {
-  const { t } = useTranslation();
+export default function SettingsScreen() {
+  const { t, i18n } = useTranslation();
   const { isPremium, activePlanId, expiresAt } = useSubscriptionStore();
+  const readingsToday = useReadingStore((s) => s.readingsToday);
+  const remaining = Math.max(0, FREE_LIMITS.readingsPerDay - readingsToday);
   const [paywallVisible, setPaywallVisible] = useState(false);
   const [restoring, setRestoring] = useState(false);
 
@@ -59,16 +70,28 @@ export default function ProfileScreen() {
     const d = parseInt(birthDay, 10);
     const m = parseInt(birthMonth, 10);
     const y = parseInt(birthYear, 10);
-    if (!d || !m || !y || y < 1900 || y > 2025 || m < 1 || m > 12 || d < 1 || d > 31) return;
+    if (!d || !m || !y || y < 1900 || y > new Date().getFullYear() || m < 1 || m > 12 || d < 1 || d > 31) return;
     const date = new Date(y, m - 1, d);
     setBirthCardKey(getBirthCardKey(date));
+  }
+
+  async function handleLanguageChange(code: SupportedLanguage) {
+    if (code === i18n.language) return;
+    await Haptics.selectionAsync();
+    const needsRestart = await changeAppLanguage(code);
+    if (needsRestart) {
+      Alert.alert('', t('settings.restart_required'));
+    }
+    if (reminderEnabled) {
+      await scheduleDailyReminder(t('notification.daily_title'), t('notification.daily_body'));
+    }
   }
 
   async function handleRestore() {
     setRestoring(true);
     const success = await restorePurchases();
     setRestoring(false);
-    if (!success) Alert.alert('', t('paywall.restore_none'));
+    Alert.alert('', success ? t('paywall.restore_success') : t('paywall.restore_none'));
   }
 
   async function handleReminderToggle(value: boolean) {
@@ -79,6 +102,7 @@ export default function ProfileScreen() {
         t('notification.daily_body')
       );
       setReminderEnabled(ok);
+      if (!ok) Alert.alert('', t('notification.permission_denied'));
     } else {
       await cancelDailyReminder();
       setReminderEnabled(false);
@@ -113,7 +137,7 @@ export default function ProfileScreen() {
         >
           <Animated.View entering={FadeInDown.duration(600)} className="items-center mb-8">
             <MysticText variant="gold" size="sm" className="mb-1 tracking-widest uppercase">
-              {t('tabs.profile')}
+              {t('tabs.settings')}
             </MysticText>
           </Animated.View>
 
@@ -146,12 +170,46 @@ export default function ProfileScreen() {
                 <MysticText variant="muted" size="sm" className="text-center">
                   {t('profile.free_description')}
                 </MysticText>
+                <MysticText variant="gold" size="xs" className="text-center">
+                  {t('home.readings_left', { count: remaining, total: FREE_LIMITS.readingsPerDay })}
+                </MysticText>
                 <GoldButton
-                  label={t('paywall.subscribe')}
+                  label={t('settings.upgrade')}
                   onPress={() => setPaywallVisible(true)}
                 />
               </>
             )}
+          </Animated.View>
+
+          {/* Language */}
+          <Animated.View
+            entering={FadeInDown.duration(700).delay(125)}
+            className="bg-surface border border-border rounded-2xl p-5 mb-6 gap-3"
+          >
+            <MysticText variant="gold" size="md" className="text-center">
+              {t('settings.language')}
+            </MysticText>
+            <View className="flex-row flex-wrap gap-2 justify-center">
+              {LANGUAGE_OPTIONS.map((option) => {
+                const selected = i18n.language === option.code;
+                return (
+                  <TouchableOpacity
+                    key={option.code}
+                    onPress={() => handleLanguageChange(option.code)}
+                    accessibilityRole="radio"
+                    accessibilityState={{ selected }}
+                    className={`flex-row items-center gap-2 rounded-full border px-4 py-2 ${
+                      selected ? 'border-gold bg-gold/10' : 'border-border'
+                    }`}
+                  >
+                    <MysticText size="sm">{option.flag}</MysticText>
+                    <MysticText variant={selected ? 'gold' : 'muted'} size="xs">
+                      {option.label}
+                    </MysticText>
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
           </Animated.View>
 
           {/* Birth card */}
@@ -256,6 +314,10 @@ export default function ProfileScreen() {
             entering={FadeInDown.duration(700).delay(300)}
             className="bg-surface border border-border rounded-2xl px-5"
           >
+            <Row label={t('settings.about')} onPress={() => Linking.openURL(ABOUT_URL)} />
+            <Row label={t('paywall.privacy_policy')} onPress={() => Linking.openURL(PRIVACY_URL)} />
+            <Row label={t('paywall.terms_of_use')} onPress={() => Linking.openURL(TERMS_URL)} />
+            <Row label={t('settings.support')} onPress={() => Linking.openURL(SUPPORT_URL)} />
             <Row label={`${t('profile.version')} ${APP_VERSION}`} />
           </Animated.View>
         </ScrollView>

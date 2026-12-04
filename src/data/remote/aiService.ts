@@ -1,10 +1,18 @@
 const API_BASE_URL = process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:3001';
 const API_SECRET = process.env.EXPO_PUBLIC_API_SECRET;
+const REQUEST_TIMEOUT_MS = 30000;
+
+export interface InterpretCard {
+  name: string;
+  position?: string;
+  isReversed: boolean;
+}
 
 export interface InterpretRequest {
-  cardIds: string[];
-  question?: string;
+  cards: InterpretCard[];
+  spreadType: string;
   language: string;
+  question?: string;
 }
 
 export interface InterpretResponse {
@@ -16,19 +24,28 @@ export class AIService {
     const headers: Record<string, string> = { 'Content-Type': 'application/json' };
     if (API_SECRET) headers['Authorization'] = `Bearer ${API_SECRET}`;
 
-    const response = await fetch(`${API_BASE_URL}/api/interpret`, {
-      method: 'POST',
-      headers,
-      body: JSON.stringify(request),
-    });
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
 
-    if (!response.ok) {
-      const error = await response.json().catch(() => ({ message: 'Unknown error' }));
-      throw new Error((error as { message?: string }).message ?? 'Interpretation failed');
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/interpret`, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify(request),
+        signal: controller.signal,
+      });
+
+      if (!response.ok) {
+        const error = (await response.json().catch(() => ({}))) as { error?: string };
+        throw new Error(error.error ?? 'Interpretation failed');
+      }
+
+      const data = (await response.json()) as InterpretResponse;
+      if (!data.interpretation) throw new Error('Empty interpretation');
+      return data.interpretation;
+    } finally {
+      clearTimeout(timeout);
     }
-
-    const data = (await response.json()) as InterpretResponse;
-    return data.interpretation;
   }
 }
 

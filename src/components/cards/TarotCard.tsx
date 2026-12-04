@@ -17,19 +17,22 @@ interface TarotCardProps {
   cardName?: string;
   onPress: () => void;
   accessibilityLabel: string;
+  size?: 'md' | 'lg';
 }
 
-const CARD_WIDTH = 200;
-const CARD_HEIGHT = 340;
+const CARD_SIZES = {
+  lg: { width: 200, height: 340 },
+  md: { width: 104, height: 176 },
+} as const;
 
 /** SVG-style geometric back face pattern */
-function CardBack() {
+function CardBack({ compact }: { compact: boolean }) {
   return (
     <View style={styles.face}>
       <View style={styles.backOuter}>
         <View style={styles.backInner}>
-          <View style={styles.backDiamond} />
-          <MysticText variant="gold" size="xxl" style={styles.backGlyph}>✦</MysticText>
+          <View style={[styles.backDiamond, compact && styles.backDiamondCompact]} />
+          <MysticText variant="gold" size={compact ? 'lg' : 'xxl'} style={styles.backGlyph}>✦</MysticText>
         </View>
       </View>
     </View>
@@ -37,17 +40,30 @@ function CardBack() {
 }
 
 /** Front face with gradient placeholder */
-function CardFront({ cardName, isReversed }: { cardName?: string; isReversed: boolean }) {
+function CardFront({
+  cardName,
+  isReversed,
+  compact,
+}: {
+  cardName?: string;
+  isReversed: boolean;
+  compact: boolean;
+}) {
   return (
     <View style={[styles.face, { transform: [{ rotateZ: isReversed ? '180deg' : '0deg' }] }]}>
-      <View style={styles.frontGradient}>
+      <View style={[styles.frontGradient, compact && styles.frontGradientCompact]}>
         <View style={styles.frontTopBar} />
         <View style={styles.frontCenter}>
-          <MysticText variant="gold" size="xxl">☽ ✦ ☾</MysticText>
+          <MysticText variant="gold" size={compact ? 'md' : 'xxl'}>☽ ✦ ☾</MysticText>
         </View>
         <View style={styles.frontBottomBar}>
           {cardName ? (
-            <MysticText variant="heading" size="sm" style={{ textAlign: 'center', color: colors.gold }}>
+            <MysticText
+              variant="heading"
+              size={compact ? 'xs' : 'sm'}
+              numberOfLines={3}
+              style={{ textAlign: 'center', color: colors.gold }}
+            >
               {cardName}
             </MysticText>
           ) : null}
@@ -68,7 +84,10 @@ export function TarotCard({
   cardName,
   onPress,
   accessibilityLabel,
+  size = 'lg',
 }: TarotCardProps) {
+  const dimensions = CARD_SIZES[size];
+  const compact = size === 'md';
   const rotation = useSharedValue(isRevealed ? 1 : 0);
 
   const frontStyle = useAnimatedStyle(() => {
@@ -101,26 +120,20 @@ export function TarotCard({
       accessibilityLabel={accessibilityLabel}
       accessibilityRole="button"
       accessibilityState={{ expanded: isRevealed }}
-      style={styles.container}
+      style={dimensions}
     >
-      <Animated.View style={[styles.cardFace, backStyle]}>
-        <CardBack />
+      <Animated.View style={[styles.cardFace, dimensions, backStyle]}>
+        <CardBack compact={compact} />
       </Animated.View>
-      <Animated.View style={[styles.cardFace, styles.cardFaceAbsolute, frontStyle]}>
-        <CardFront cardName={cardName} isReversed={isReversed} />
+      <Animated.View style={[styles.cardFace, dimensions, styles.cardFaceAbsolute, frontStyle]}>
+        <CardFront cardName={cardName} isReversed={isReversed} compact={compact} />
       </Animated.View>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    width: CARD_WIDTH,
-    height: CARD_HEIGHT,
-  },
   cardFace: {
-    width: CARD_WIDTH,
-    height: CARD_HEIGHT,
     borderRadius: 16,
     overflow: 'hidden',
     backfaceVisibility: 'hidden',
@@ -140,8 +153,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   backOuter: {
-    width: 160,
-    height: 280,
+    width: '80%',
+    height: '82%',
     borderWidth: 1,
     borderColor: colors.gold + '60',
     borderRadius: 8,
@@ -149,8 +162,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   backInner: {
-    width: 130,
-    height: 240,
+    width: '81%',
+    height: '86%',
     borderWidth: 1,
     borderColor: colors.purple + '80',
     borderRadius: 4,
@@ -165,6 +178,10 @@ const styles = StyleSheet.create({
     borderColor: colors.gold + '40',
     transform: [{ rotate: '45deg' }],
   },
+  backDiamondCompact: {
+    width: 30,
+    height: 30,
+  },
   backGlyph: {
     opacity: 0.8,
   },
@@ -174,6 +191,9 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     padding: 16,
     justifyContent: 'space-between',
+  },
+  frontGradientCompact: {
+    padding: 8,
   },
   frontTopBar: {
     height: 2,

@@ -3,7 +3,8 @@
     "home": "Home",
     "spreads": "Spreads",
     "journal": "Journal",
-    "profile": "Profile"
+    "profile": "Profile",
+    "settings": "Settings"
   },
   "home": {
     "title": "Card of the Day",
@@ -14,7 +15,9 @@
     "loading_ai": "The cards are speaking…",
     "save_journal": "Save to Journal",
     "yesno_button": "Yes or No?",
-    "share_button": "Share"
+    "share_button": "Share",
+    "quick_spreads": "Quick Spreads",
+    "readings_left": "{{count}} of {{total}} free readings left today"
   },
   "card": {
     "reversed": "Reversed"
@@ -34,7 +37,11 @@
     "new_reading": "New Reading",
     "type_three": "Three Card",
     "type_celtic": "Celtic Cross",
-    "type_relationship": "Relationship"
+    "type_relationship": "Relationship",
+    "type_single": "Single Card",
+    "position_message": "Your Message",
+    "premium_badge": "Premium",
+    "card_count": "Cards: {{count}}"
   },
   "journal": {
     "empty_title": "No Entries Yet",
@@ -44,7 +51,16 @@
     "saved": "Saved to Journal",
     "delete": "Delete",
     "no_note": "No note.",
-    "limit_reached": "You've reached the free limit of 3 journal entries. Upgrade to Premium for unlimited saves."
+    "limit_reached": "You've reached the free limit of 3 journal entries. Upgrade to Premium for unlimited saves.",
+    "title": "Your Readings",
+    "add_note": "Add Note & Mood",
+    "reading": "Reading",
+    "delete_title": "Delete reading?",
+    "delete_confirm": "This reading will be permanently removed from your journal.",
+    "not_found": "This reading could not be found.",
+    "your_note": "Your Note",
+    "edit_note": "Edit note",
+    "share_image": "Share as Image"
   },
   "common": {
     "close": "Close",
@@ -56,7 +72,7 @@
     "premium_active": "Premium Active",
     "renews": "Renews",
     "free_plan": "Free Plan",
-    "free_description": "Upgrade to unlock AI readings, spreads, and unlimited journal.",
+    "free_description": "3 free AI readings per day. Upgrade for unlimited readings, premium spreads and no ads.",
     "manage_subscription": "Manage Subscription",
     "version": "Version"
   },
@@ -64,24 +80,28 @@
     "title": "Unlock TaroCarta Premium",
     "subtitle": "Full access to every card, spread, and AI reading",
     "features": [
-      "Unlimited AI interpretations",
-      "Three-card & future spreads",
-      "Unlimited journal entries",
-      "Ad-free experience"
+      "Unlimited AI readings",
+      "Celtic Cross & Relationship spreads",
+      "Ad-free experience",
+      "Support future features"
     ],
     "subscribe": "Start My Reading",
     "restore": "Restore Purchases",
     "restoring": "Restoring…",
-    "not_now": "Not now",
+    "not_now": "Continue free",
     "restore_none": "No active subscription found.",
     "terms": "Subscription auto-renews unless cancelled at least 24 hours before the end of the current period. Manage in App Store account settings.",
     "privacy_policy": "Privacy Policy",
-    "terms_of_use": "Terms of Use"
+    "terms_of_use": "Terms of Use",
+    "restore_success": "Your purchases have been restored."
   },
   "errors": {
     "ai_failed": "Could not connect to the oracle. Please try again.",
     "network": "No connection. Please check your internet.",
-    "generic": "Something went wrong. Please try again."
+    "generic": "Something went wrong. Please try again.",
+    "retry": "Try Again",
+    "boundary_title": "The stars are clouded",
+    "share_unavailable": "Sharing is not available on this device."
   },
   "accessibility": {
     "card_face_down": "Face-down tarot card. Tap to reveal.",
@@ -378,7 +398,8 @@
     "daily_title": "Your Daily Card Awaits",
     "daily_body": "Open TaroCarta for your daily tarot reading",
     "reminder": "Daily Reminder",
-    "reminder_on": "You'll be reminded at 9:00 AM"
+    "reminder_on": "You'll be reminded at 9:00 AM",
+    "permission_denied": "Notifications are disabled. Enable them in iOS Settings to receive your daily reminder."
   },
   "relationship": {
     "title": "Relationship Reading",
@@ -389,5 +410,30 @@
     "connection": "Your Bond",
     "challenge": "Challenge",
     "potential": "Potential"
+  },
+  "onboarding": {
+    "welcome_kicker": "Welcome to",
+    "welcome_body": "Ancient tarot wisdom, illuminated by AI. Your daily guide to reflection and insight.",
+    "begin": "Begin the Journey",
+    "language_title": "Choose Your Language",
+    "language_subtitle": "You can change this anytime in Settings.",
+    "continue": "Continue",
+    "next": "Next",
+    "slide1_title": "A Card for Every Day",
+    "slide1_body": "Each morning a new card awaits you, shaped by the rhythm of the moon.",
+    "slide2_title": "Spreads & AI Readings",
+    "slide2_body": "Draw a single card, a three-card spread or the Celtic Cross and receive a personal AI interpretation.",
+    "slide3_title": "Your Tarot Journal",
+    "slide3_body": "Every reading is saved to your private journal. Add notes, track your mood and share your insights.",
+    "tracking_title": "Keep TaroCarta Free",
+    "tracking_body": "On the next screen iOS will ask if apps may track you. Allowing this helps us show more relevant ads and keep the free plan available.",
+    "start": "Enter TaroCarta"
+  },
+  "settings": {
+    "language": "Language",
+    "restart_required": "Please close and reopen the app to apply the new text direction.",
+    "upgrade": "Upgrade to Premium",
+    "about": "About TaroCarta",
+    "support": "Contact Support"
   }
 }

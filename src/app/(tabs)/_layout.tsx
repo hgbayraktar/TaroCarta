@@ -58,8 +58,8 @@ export default function TabLayout() {
       <Tabs.Screen
         name="profile"
         options={{
-          title: t('tabs.profile'),
-          tabBarIcon: tabIcon('person-outline', 'person'),
+          title: t('tabs.settings'),
+          tabBarIcon: tabIcon('settings-outline', 'settings'),
         }}
       />
     </Tabs>

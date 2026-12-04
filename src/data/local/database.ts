@@ -1,14 +1,28 @@
 import * as SQLite from 'expo-sqlite';
 
-let db: SQLite.SQLiteDatabase | null = null;
+let dbPromise: Promise<SQLite.SQLiteDatabase> | null = null;
 
-export async function getDatabase(): Promise<SQLite.SQLiteDatabase> {
-  if (!db) {
-    db = await SQLite.openDatabaseAsync('tarocarta.db');
-    await initializeSchema(db);
+export function getDatabase(): Promise<SQLite.SQLiteDatabase> {
+  if (!dbPromise) {
+    dbPromise = (async () => {
+      const db = await SQLite.openDatabaseAsync('tarocarta.db');
+      await initializeSchema(db);
+      return db;
+    })().catch((err: unknown) => {
+      dbPromise = null;
+      throw err;
+    });
   }
-  return db;
+  return dbPromise;
 }
+
+const JOURNAL_MIGRATION_COLUMNS: { name: string; definition: string }[] = [
+  { name: 'spread_type', definition: 'TEXT' },
+  { name: 'cards_json', definition: 'TEXT' },
+  { name: 'interpretation', definition: 'TEXT' },
+  { name: 'question', definition: 'TEXT' },
+  { name: 'language', definition: "TEXT DEFAULT 'en'" },
+];
 
 async function initializeSchema(database: SQLite.SQLiteDatabase): Promise<void> {
   await database.execAsync(`
@@ -30,6 +44,16 @@ async function initializeSchema(database: SQLite.SQLiteDatabase): Promise<void> 
       created_at INTEGER NOT NULL
     );
   `);
+
+  const columns = await database.getAllAsync<{ name: string }>('PRAGMA table_info(journal_entries)');
+  const existing = new Set(columns.map((c) => c.name));
+  for (const column of JOURNAL_MIGRATION_COLUMNS) {
+    if (!existing.has(column.name)) {
+      await database.execAsync(
+        `ALTER TABLE journal_entries ADD COLUMN ${column.name} ${column.definition}`
+      );
+    }
+  }
 }
 
 export function generateId(): string {

@@ -36,7 +36,5 @@ export const PLANS: Plan[] = [
 ];
 
 export const FREE_LIMITS = {
-  journalMaxEntries: 3,
-  aiInterpretationsPerDay: 0,
-  spreadsEnabled: false,
+  readingsPerDay: 3,
 };

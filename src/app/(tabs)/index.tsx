@@ -1,8 +1,10 @@
-import { View, ScrollView, Modal, ActivityIndicator, TextInput, TouchableOpacity, Share } from 'react-native';
+import { View, ScrollView, Modal, ActivityIndicator, TouchableOpacity, Share } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import Animated, { FadeInDown } from 'react-native-reanimated';
+import { router, useFocusEffect } from 'expo-router';
+import * as Haptics from 'expo-haptics';
 
 import { AnimatedBackground } from '@components/ui/AnimatedBackground';
 import { MysticText } from '@components/ui/MysticText';
@@ -11,23 +13,33 @@ import { CardDeck } from '@components/cards/CardDeck';
 import { CardReveal } from '@components/cards/CardReveal';
 import { MoonPhaseWidget } from '@components/ui/MoonPhaseWidget';
 
-import { GetDailyCard } from '@domain/usecases/GetDailyCard';
-import { GetAIInterpretation } from '@domain/usecases/GetAIInterpretation';
+import { getDailyCard, completeReading } from '@domain/usecases';
 import { cardRepository } from '@data/repositories/CardRepository';
 import { journalRepository } from '@data/repositories/JournalRepository';
-import { aiService } from '@data/remote/aiService';
 import { generateId } from '@data/local/database';
 import { colors } from '@constants/colors';
+import { FREE_LIMITS } from '@constants/plans';
 import { useCardStore } from '@store/useCardStore';
 import { useReadingStore } from '@store/useReadingStore';
 import { useSubscriptionStore } from '@store/useSubscriptionStore';
 import { PaywallModal } from '@components/paywall/PaywallModal';
 import { AdBanner } from '@components/ui/AdBanner';
-import { MoodPicker } from '@components/ui/MoodPicker';
+import { NoteModal } from '@components/journal/NoteModal';
+import { ScreenErrorBoundary } from '@components/ui/ScreenErrorBoundary';
 import type { DrawnCard } from '@domain/entities/Reading';
 
-const getDailyCard = new GetDailyCard(cardRepository);
-const getAIInterpretation = new GetAIInterpretation(aiService);
+export { ScreenErrorBoundary as ErrorBoundary };
+
+const QUICK_SPREADS = [
+  { type: 'single', labelKey: 'spread.type_single', glyph: '✦' },
+  { type: 'three_card', labelKey: 'spread.type_three', glyph: '✦✦✦' },
+  { type: 'celtic_cross', labelKey: 'spread.type_celtic', glyph: '✠' },
+] as const;
+
+function todayStamp(): string {
+  const now = new Date();
+  return `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}`;
+}
 
 const YES_CARD_IDS = new Set([
   'major_01','major_03','major_06','major_07','major_08','major_10',
@@ -45,28 +57,49 @@ function getYesNo(drawnCard: DrawnCard): boolean {
 export default function HomeScreen() {
   const { t, i18n } = useTranslation();
   const { dailyCard, setDailyCard, revealedCardIds, revealCard } = useCardStore();
-  const { aiInterpretation, setAIInterpretation, isLoadingAI, setIsLoadingAI, clearReading } =
-    useReadingStore();
+  const {
+    aiInterpretation,
+    setAIInterpretation,
+    isLoadingAI,
+    setIsLoadingAI,
+    clearReading,
+    readingsToday,
+    refreshDailyCount,
+    canRead,
+    consumeReading,
+  } = useReadingStore();
 
   const isPremium = useSubscriptionStore((s) => s.isPremium);
   const [paywallVisible, setPaywallVisible] = useState(false);
   const [modalVisible, setModalVisible] = useState(false);
   const [noteModalVisible, setNoteModalVisible] = useState(false);
-  const [note, setNote] = useState('');
-  const [mood, setMood] = useState<string | null>(null);
-  const [savedToJournal, setSavedToJournal] = useState(false);
+  const [journalEntryId, setJournalEntryId] = useState<string | null>(null);
+  const [noteSaved, setNoteSaved] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [cardDay, setCardDay] = useState(todayStamp());
 
   const [yesNoCard, setYesNoCard] = useState<DrawnCard | null>(null);
   const [yesNoVisible, setYesNoVisible] = useState(false);
+
+  const remaining = Math.max(0, FREE_LIMITS.readingsPerDay - readingsToday);
 
   useEffect(() => {
     const card = getDailyCard.execute();
     const isReversed = new Date().getDate() % 3 === 0;
     const drawnCard: DrawnCard = { card, isReversed };
     setDailyCard(drawnCard);
-    setSavedToJournal(false);
-  }, []);
+    clearReading();
+    setJournalEntryId(null);
+    setNoteSaved(false);
+  }, [cardDay]);
+
+  useFocusEffect(
+    useCallback(() => {
+      refreshDailyCount();
+      const stamp = todayStamp();
+      setCardDay((prev) => (prev === stamp ? prev : stamp));
+    }, [refreshDailyCount])
+  );
 
   const isRevealed = dailyCard ? revealedCardIds.has(dailyCard.card.id) : false;
 
@@ -78,7 +111,11 @@ export default function HomeScreen() {
 
   async function handleGetInterpretation() {
     if (!dailyCard) return;
-    if (!isPremium) {
+    if (aiInterpretation) {
+      setModalVisible(true);
+      return;
+    }
+    if (!canRead(isPremium)) {
       setPaywallVisible(true);
       return;
     }
@@ -87,11 +124,16 @@ export default function HomeScreen() {
     setError(null);
 
     try {
-      const text = await getAIInterpretation.execute({
+      const result = await completeReading.execute({
+        readingId: generateId(),
         cards: [dailyCard],
+        spreadType: 'daily',
         language: i18n.language,
       });
-      setAIInterpretation(text);
+      if (!isPremium) consumeReading();
+      setAIInterpretation(result.interpretation);
+      setJournalEntryId(result.journalEntryId);
+      await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     } catch {
       setError(t('errors.ai_failed'));
     } finally {
@@ -99,9 +141,12 @@ export default function HomeScreen() {
     }
   }
 
+  function handleQuickSpread(type: (typeof QUICK_SPREADS)[number]['type']) {
+    router.push({ pathname: '/spreads', params: { type } });
+  }
+
   function handleCloseModal() {
     setModalVisible(false);
-    clearReading();
   }
 
   async function handleShare() {
@@ -113,20 +158,11 @@ export default function HomeScreen() {
     });
   }
 
-  async function handleConfirmSaveToJournal() {
-    if (!dailyCard) return;
-    await journalRepository.saveEntry({
-      id: generateId(),
-      readingId: generateId(),
-      cardIds: [dailyCard.card.id],
-      note: note.trim(),
-      mood: mood ?? undefined,
-      createdAt: new Date(),
-    });
+  async function handleSaveNote(note: string, mood: string | null) {
+    if (!journalEntryId) return;
+    await journalRepository.updateNote(journalEntryId, note, mood ?? undefined);
     setNoteModalVisible(false);
-    setNote('');
-    setMood(null);
-    setSavedToJournal(true);
+    setNoteSaved(true);
   }
 
   function handleDrawYesNo() {
@@ -195,8 +231,39 @@ export default function HomeScreen() {
               )}
             </Animated.View>
           ) : (
-            <ActivityIndicator color="#C9A84C" size="large" />
+            <ActivityIndicator color={colors.gold} size="large" />
           )}
+
+          <Animated.View entering={FadeInDown.duration(700).delay(300)} className="w-full mt-10 gap-3">
+            <MysticText variant="gold" size="sm" className="text-center tracking-widest uppercase">
+              {t('home.quick_spreads')}
+            </MysticText>
+            <View className="flex-row gap-3">
+              {QUICK_SPREADS.map((spread) => (
+                <TouchableOpacity
+                  key={spread.type}
+                  onPress={() => handleQuickSpread(spread.type)}
+                  accessibilityRole="button"
+                  className="flex-1 items-center gap-2 rounded-2xl border border-border bg-surface py-4 px-2"
+                >
+                  <MysticText variant="gold" size="md">{spread.glyph}</MysticText>
+                  <MysticText variant="body" size="xs" style={{ textAlign: 'center' }}>
+                    {t(spread.labelKey)}
+                  </MysticText>
+                  {spread.type === 'celtic_cross' && !isPremium && (
+                    <MysticText variant="muted" size="xs">{t('spread.premium_badge')}</MysticText>
+                  )}
+                </TouchableOpacity>
+              ))}
+            </View>
+            {!isPremium && (
+              <TouchableOpacity onPress={() => setPaywallVisible(true)} className="items-center py-2">
+                <MysticText variant="muted" size="xs" style={{ textAlign: 'center' }}>
+                  {t('home.readings_left', { count: remaining, total: FREE_LIMITS.readingsPerDay })}
+                </MysticText>
+              </TouchableOpacity>
+            )}
+          </Animated.View>
         </ScrollView>
       </SafeAreaView>
 
@@ -224,7 +291,7 @@ export default function HomeScreen() {
 
             {isLoadingAI ? (
               <View className="items-center py-12">
-                <ActivityIndicator color="#C9A84C" size="large" />
+                <ActivityIndicator color={colors.gold} size="large" />
                 <MysticText variant="muted" size="sm" className="mt-4">
                   {t('home.loading_ai')}
                 </MysticText>
@@ -250,13 +317,12 @@ export default function HomeScreen() {
                   <MysticText variant="muted" size="xs">{t('home.share_button')}</MysticText>
                 </TouchableOpacity>
 
-                {savedToJournal ? (
-                  <MysticText variant="gold" size="sm" className="text-center">
-                    {t('journal.saved')}
-                  </MysticText>
-                ) : (
+                <MysticText variant="gold" size="xs" className="text-center">
+                  {t('journal.saved')}
+                </MysticText>
+                {journalEntryId && !noteSaved && (
                   <GoldButton
-                    label={t('home.save_journal')}
+                    label={t('journal.add_note')}
                     onPress={() => { setModalVisible(false); setNoteModalVisible(true); }}
                   />
                 )}
@@ -270,49 +336,11 @@ export default function HomeScreen() {
         </View>
       </Modal>
 
-      {/* Note + mood modal */}
-      <Modal
+      <NoteModal
         visible={noteModalVisible}
-        transparent
-        animationType="fade"
-        onRequestClose={() => setNoteModalVisible(false)}
-        accessibilityViewIsModal
-      >
-        <View className="flex-1 bg-background/90 justify-end">
-          <View className="bg-surface rounded-t-3xl border-t border-border p-6 gap-4">
-            <MysticText variant="gold" size="lg" className="text-center">
-              {t('home.save_journal')}
-            </MysticText>
-            <MoodPicker selected={mood} onSelect={setMood} />
-            <TextInput
-              value={note}
-              onChangeText={setNote}
-              placeholder={t('journal.note_placeholder')}
-              placeholderTextColor={colors.textMuted}
-              multiline
-              style={{
-                minHeight: 80,
-                backgroundColor: colors.background,
-                borderColor: colors.border,
-                borderWidth: 1,
-                borderRadius: 12,
-                padding: 16,
-                color: colors.text,
-                fontFamily: 'Lato_400Regular',
-                fontSize: 14,
-                textAlignVertical: 'top',
-              }}
-            />
-            <GoldButton label={t('journal.save_entry')} onPress={handleConfirmSaveToJournal} />
-            <TouchableOpacity
-              onPress={() => setNoteModalVisible(false)}
-              className="items-center py-2"
-            >
-              <MysticText variant="muted" size="sm">{t('common.cancel')}</MysticText>
-            </TouchableOpacity>
-          </View>
-        </View>
-      </Modal>
+        onClose={() => setNoteModalVisible(false)}
+        onSave={handleSaveNote}
+      />
 
       {/* Yes / No modal */}
       <Modal

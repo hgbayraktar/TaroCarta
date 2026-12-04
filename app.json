@@ -37,7 +37,12 @@
           "delayAppMeasurementInit": true
         }
       ],
-      "expo-localization",
+      [
+        "expo-localization",
+        {
+          "supportsRTL": true
+        }
+      ],
       "expo-sqlite"
     ],
     "scheme": "tarocarta",
