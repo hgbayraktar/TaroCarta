@@ -4,6 +4,10 @@ import cors from 'cors';
 import helmet from 'helmet';
 import { aiRouter } from './routes/ai';
 
+if (!process.env['OPENAI_API_KEY']) {
+  console.warn('[config] OPENAI_API_KEY is not set — /api/interpret will fail until it is added to server/.env');
+}
+
 const app = express();
 const PORT = process.env['PORT'] ?? 3001;
 

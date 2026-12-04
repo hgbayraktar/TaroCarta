@@ -3,12 +3,13 @@ import rateLimit from 'express-rate-limit';
 import { z } from 'zod';
 import { interpretCards } from '../services/openaiService';
 import { requireApiSecret } from '../middleware/auth';
+import { cardNameFromId } from '../data/cards';
 
 export const aiRouter = Router();
 
 const SUPPORTED_LANGUAGES = ['en', 'tr', 'de', 'fr', 'nl', 'ar', 'fa'] as const;
 const SPREAD_TYPES = ['daily', 'single', 'three_card', 'celtic_cross', 'relationship'] as const;
-const LEGACY_CARD_ID_PATTERN = /^(major|wands|cups|swords|pentacles)[-_]\d{2}$/;
+const CARD_ID_PATTERN = /^(major|wands|cups|swords|pentacles)[-_]\d{2}$/i;
 const SAFE_TEXT_PATTERN = /^[\p{L}\p{N}\s'’&,.()-]+$/u;
 
 const perMinuteLimiter = rateLimit({
@@ -34,6 +35,7 @@ const sanitizedQuestion = z
   .optional();
 
 const CardSchema = z.object({
+  id: z.string().regex(CARD_ID_PATTERN).optional(),
   name: z.string().min(1).max(40).regex(SAFE_TEXT_PATTERN),
   position: z.string().max(40).regex(SAFE_TEXT_PATTERN).optional(),
   isReversed: z.boolean().default(false),
@@ -48,19 +50,30 @@ const InterpretSchema = z.object({
 
 /** Older app builds send only card ids. */
 const LegacyInterpretSchema = z.object({
-  cardIds: z.array(z.string().regex(LEGACY_CARD_ID_PATTERN)).min(1).max(10),
+  cardIds: z.array(z.string().regex(CARD_ID_PATTERN)).min(1).max(10),
   question: sanitizedQuestion,
   language: z.enum(SUPPORTED_LANGUAGES).default('en'),
 });
 
 function parseRequest(body: unknown) {
   const current = InterpretSchema.safeParse(body);
-  if (current.success) return current.data;
+  if (current.success) {
+    return {
+      ...current.data,
+      cards: current.data.cards.map((card) => ({
+        name: (card.id && cardNameFromId(card.id)) || card.name,
+        position: card.position,
+        isReversed: card.isReversed,
+      })),
+    };
+  }
 
   const legacy = LegacyInterpretSchema.safeParse(body);
   if (legacy.success) {
+    const names = legacy.data.cardIds.map(cardNameFromId);
+    if (names.some((name) => !name)) return null;
     return {
-      cards: legacy.data.cardIds.map((id) => ({ name: id.replace('-', '_'), isReversed: false })),
+      cards: names.map((name) => ({ name: name as string, isReversed: false })),
       spreadType: legacy.data.cardIds.length === 1 ? ('single' as const) : ('three_card' as const),
       question: legacy.data.question,
       language: legacy.data.language,

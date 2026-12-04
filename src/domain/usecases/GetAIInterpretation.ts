@@ -15,6 +15,7 @@ export class GetAIInterpretation {
   async execute(request: AIInterpretationRequest): Promise<string> {
     return this.aiService.interpret({
       cards: request.cards.map((dc) => ({
+        id: dc.card.id.replace(/-/g, '_'),
         name: i18n.t(dc.card.nameKey, { lng: 'en' }),
         position: dc.position ? i18n.t(dc.position, { lng: 'en' }) : undefined,
         isReversed: dc.isReversed,

@@ -3,6 +3,8 @@ const API_SECRET = process.env.EXPO_PUBLIC_API_SECRET;
 const REQUEST_TIMEOUT_MS = 30000;
 
 export interface InterpretCard {
+  /** Canonical card id in underscore format, e.g. major_00. */
+  id: string;
   name: string;
   position?: string;
   isReversed: boolean;
