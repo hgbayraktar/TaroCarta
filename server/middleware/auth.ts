@@ -4,7 +4,8 @@ const API_SECRET = process.env['API_SECRET'];
 
 export function requireApiSecret(req: Request, res: Response, next: NextFunction): void {
   if (!API_SECRET) {
-    next();
+    console.error('[auth] API_SECRET is not set — all requests are blocked');
+    res.status(503).json({ error: 'Service misconfigured' });
     return;
   }
 
