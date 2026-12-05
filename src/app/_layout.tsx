@@ -1,4 +1,5 @@
 import '../../global.css';
+import * as Sentry from '@sentry/react-native';
 import { Stack } from 'expo-router';
 import { useFonts, Cinzel_400Regular, Cinzel_700Bold } from '@expo-google-fonts/cinzel';
 import { Lato_400Regular, Lato_700Bold } from '@expo-google-fonts/lato';
@@ -13,11 +14,18 @@ import { isReminderEnabled, scheduleDailyReminder } from '@services/notification
 import { useSettingsStore } from '@store/useSettingsStore';
 import { colors } from '@constants/colors';
 
+Sentry.init({
+  dsn: process.env.EXPO_PUBLIC_SENTRY_DSN,
+  enabled: !__DEV__,
+  tracesSampleRate: 0.2,
+  environment: __DEV__ ? 'development' : 'production',
+});
+
 SplashScreen.preventAutoHideAsync();
 
 const queryClient = new QueryClient();
 
-export default function RootLayout() {
+function RootLayout() {
   const onboardingComplete = useSettingsStore((s) => s.onboardingComplete);
   const [fontsLoaded] = useFonts({
     Cinzel_400Regular,
@@ -80,3 +88,5 @@ export default function RootLayout() {
     </QueryClientProvider>
   );
 }
+
+export default Sentry.wrap(RootLayout);

@@ -21,6 +21,7 @@
     },
     "plugins": [
       "./plugins/withNwTlsFix",
+      "@sentry/react-native/expo",
       "expo-router",
       "expo-font",
       [
