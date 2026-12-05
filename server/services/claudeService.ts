@@ -1,8 +1,9 @@
-import OpenAI from 'openai';
+import Anthropic from '@anthropic-ai/sdk';
 
-const client = new OpenAI({
-  apiKey: process.env['OPENAI_API_KEY'],
-});
+const MODEL = 'claude-haiku-4-5';
+const MAX_TOKENS = 1024;
+
+const anthropic = new Anthropic({ apiKey: process.env['ANTHROPIC_API_KEY'] });
 
 const LANGUAGE_NAMES: Record<string, string> = {
   en: 'English',
@@ -44,7 +45,7 @@ export interface InterpretOptions {
 }
 
 function wordBudget(cardCount: number): string {
-  if (cardCount >= 10) return '350-450';
+  if (cardCount >= 10) return '300-380';
   if (cardCount >= 3) return '200-300';
   return '120-200';
 }
@@ -67,18 +68,18 @@ export async function interpretCards(options: InterpretOptions): Promise<string>
     `Respond in ${languageName}.`,
   ].join('\n');
 
-  const completion = await client.chat.completions.create({
-    model: 'gpt-4o-mini',
-    messages: [
-      { role: 'system', content: SYSTEM_PROMPT },
-      { role: 'user', content: userMessage },
-    ],
-    max_tokens: cards.length >= 10 ? 900 : 600,
-    temperature: 0.8,
+  const response = await anthropic.messages.create({
+    model: MODEL,
+    max_tokens: MAX_TOKENS,
+    system: SYSTEM_PROMPT,
+    messages: [{ role: 'user', content: userMessage }],
   });
 
-  const content = completion.choices[0]?.message?.content?.trim();
-  if (!content) throw new Error('Empty response from OpenAI');
+  if (response.stop_reason === 'refusal') throw new Error('Request declined by the model');
+
+  const first = response.content[0];
+  const content = (first?.type === 'text' ? first.text : '').trim();
+  if (!content) throw new Error('Empty response from Claude');
 
   return content;
 }

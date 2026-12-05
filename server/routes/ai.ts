@@ -1,7 +1,7 @@
 import { Router, type Request, type Response } from 'express';
 import rateLimit from 'express-rate-limit';
 import { z } from 'zod';
-import { interpretCards } from '../services/openaiService';
+import { interpretCards } from '../services/claudeService';
 import { requireApiSecret } from '../middleware/auth';
 import { cardNameFromId } from '../data/cards';
 
