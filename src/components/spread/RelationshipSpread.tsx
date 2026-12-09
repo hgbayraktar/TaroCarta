@@ -29,6 +29,7 @@ export function RelationshipSpread({ cards, revealedIndices, onCardPress }: Rela
           if (!dc) return null;
           return (
             <SmallCard
+        cardId={dc.card.id}
               key={dc.card.id}
               isRevealed={revealedIndices.has(i)}
               isReversed={dc.isReversed}
@@ -47,6 +48,7 @@ export function RelationshipSpread({ cards, revealedIndices, onCardPress }: Rela
           if (!dc) return null;
           return (
             <SmallCard
+        cardId={dc.card.id}
               key={dc.card.id}
               isRevealed={revealedIndices.has(i)}
               isReversed={dc.isReversed}

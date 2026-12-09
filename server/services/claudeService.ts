@@ -28,11 +28,15 @@ Use a warm coaching tone — encouraging, never fatalistic. Focus on empowerment
 Interpret each card in light of its position in the spread, then weave the cards into one coherent message.
 Reversed cards indicate blocked, internalised or delayed energy — never doom.
 Never give medical, legal or financial instructions; gently suggest a professional when relevant.
-Do not use markdown headings or bullet symbols; write flowing paragraphs.
+Plain text only: no markdown, no headings, no asterisks, no bullet symbols, no title line. Write flowing paragraphs.
+When a card has a display name, always call the card by exactly that name.
+If no question was asked, do not assume a topic such as work, money or love; speak to the person's life in general.
 Always answer entirely in the language requested by the user.`;
 
 export interface InterpretCard {
   name: string;
+  /** Name shown in the app, in the user's language. */
+  displayName?: string;
   position?: string;
   isReversed: boolean;
 }
@@ -42,6 +46,20 @@ export interface InterpretOptions {
   spreadType: string;
   question?: string;
   language: string;
+  /** Premium extra: current moon phase, used as extra context. */
+  moonPhase?: string;
+}
+
+/** Safety net in case the model still emits markdown. */
+export function stripMarkdown(text: string): string {
+  return text
+    .replace(/^\s{0,3}#{1,6}\s+.*$/gm, '')
+    .replace(/\*\*(.+?)\*\*/g, '$1')
+    .replace(/__(.+?)__/g, '$1')
+    .replace(/(^|\s)[*_](\S.*?\S|\S)[*_](?=\s|$|[.,;:!?])/g, '$1$2')
+    .replace(/^\s*[-*•]\s+/gm, '')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
 }
 
 function wordBudget(cardCount: number): string {
@@ -51,12 +69,13 @@ function wordBudget(cardCount: number): string {
 }
 
 export async function interpretCards(options: InterpretOptions): Promise<string> {
-  const { cards, spreadType, question, language } = options;
+  const { cards, spreadType, question, language, moonPhase } = options;
   const languageName = LANGUAGE_NAMES[language] ?? 'English';
 
   const cardLines = cards.map((card, index) => {
     const position = card.position ? `${card.position}: ` : `Card ${index + 1}: `;
-    return `${position}${card.name}${card.isReversed ? ' (reversed)' : ' (upright)'}`;
+    const display = card.displayName && card.displayName !== card.name ? ` [display name: "${card.displayName}"]` : '';
+    return `${position}${card.name}${display}${card.isReversed ? ' (reversed)' : ' (upright)'}`;
   });
 
   const userMessage = [
@@ -64,6 +83,7 @@ export async function interpretCards(options: InterpretOptions): Promise<string>
     'Cards drawn:',
     ...cardLines,
     question ? `The querent's question: "${question}"` : 'No specific question was asked; give general guidance.',
+    ...(moonPhase ? [`Current moon phase: ${moonPhase}. Weave its energy briefly into the reading.`] : []),
     `Length: ${wordBudget(cards.length)} words.`,
     `Respond in ${languageName}.`,
   ].join('\n');
@@ -78,7 +98,7 @@ export async function interpretCards(options: InterpretOptions): Promise<string>
   if (response.stop_reason === 'refusal') throw new Error('Request declined by the model');
 
   const first = response.content[0];
-  const content = (first?.type === 'text' ? first.text : '').trim();
+  const content = stripMarkdown(first?.type === 'text' ? first.text : '');
   if (!content) throw new Error('Empty response from Claude');
 
   return content;

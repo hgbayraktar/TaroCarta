@@ -1,5 +1,6 @@
 import { Platform } from 'react-native';
 import { useSubscriptionStore } from '../store/useSubscriptionStore';
+import { getString, setString, STORAGE_KEYS } from './storage';
 
 const ENTITLEMENT_ID = 'premium';
 
@@ -30,6 +31,28 @@ export async function initPurchases() {
   if (!apiKey) return;
 
   await Purchases.configure({ apiKey });
+}
+
+/**
+ * Stable id the server uses for the free daily quota. The RevenueCat app user id is preferred
+ * so the server can verify premium status; otherwise a random id is kept on the device.
+ */
+export async function getInstallId(): Promise<string> {
+  const Purchases = await getRC();
+  if (Purchases) {
+    try {
+      const id: string = await Purchases.getAppUserID();
+      if (id) return id;
+    } catch {
+      // not configured yet; fall through to the local id
+    }
+  }
+  let id = getString(STORAGE_KEYS.installId);
+  if (!id) {
+    id = `local_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 12)}`;
+    setString(STORAGE_KEYS.installId, id);
+  }
+  return id;
 }
 
 export async function syncCustomerInfo() {

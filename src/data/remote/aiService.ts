@@ -6,6 +6,8 @@ export interface InterpretCard {
   /** Canonical card id in underscore format, e.g. major_00. */
   id: string;
   name: string;
+  /** Card name as shown in the app, in the user's language. */
+  displayName?: string;
   position?: string;
   isReversed: boolean;
 }
@@ -15,15 +17,43 @@ export interface InterpretRequest {
   spreadType: string;
   language: string;
   question?: string;
+  moonPhase?: string;
+}
+
+export interface InterpretContext {
+  installId: string;
+  isPremium: boolean;
 }
 
 export interface InterpretResponse {
   interpretation: string;
 }
 
+/** Server says today's free AI reading is already used. */
+export class FreeLimitError extends Error {
+  constructor() {
+    super('free_limit');
+  }
+}
+
+/** Older servers may still return markdown; show plain text. */
+export function stripMarkdown(text: string): string {
+  return text
+    .replace(/^\s{0,3}#{1,6}\s+.*$/gm, '')
+    .replace(/\*\*(.+?)\*\*/g, '$1')
+    .replace(/__(.+?)__/g, '$1')
+    .replace(/^\s*[-*•]\s+/gm, '')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
 export class AIService {
-  async interpret(request: InterpretRequest): Promise<string> {
-    const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+  async interpret(request: InterpretRequest, context: InterpretContext): Promise<string> {
+    const headers: Record<string, string> = {
+      'Content-Type': 'application/json',
+      'X-Install-Id': context.installId,
+      'X-Premium': context.isPremium ? '1' : '0',
+    };
     if (API_SECRET) headers['Authorization'] = `Bearer ${API_SECRET}`;
 
     const controller = new AbortController();
@@ -38,13 +68,14 @@ export class AIService {
       });
 
       if (!response.ok) {
-        const error = (await response.json().catch(() => ({}))) as { error?: string };
+        const error = (await response.json().catch(() => ({}))) as { error?: string; code?: string };
+        if (error.code === 'free_limit') throw new FreeLimitError();
         throw new Error(error.error ?? 'Interpretation failed');
       }
 
       const data = (await response.json()) as InterpretResponse;
       if (!data.interpretation) throw new Error('Empty interpretation');
-      return data.interpretation;
+      return stripMarkdown(data.interpretation);
     } finally {
       clearTimeout(timeout);
     }

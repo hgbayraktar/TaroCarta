@@ -4,6 +4,9 @@ import { z } from 'zod';
 import { interpretCards } from '../services/claudeService';
 import { requireApiSecret } from '../middleware/auth';
 import { cardNameFromId } from '../data/cards';
+import { FREE_AI_READINGS_PER_DAY, isPremium, recordUse, usedToday } from '../services/quota';
+
+const INSTALL_ID_PATTERN = /^[A-Za-z0-9$_:.-]{8,100}$/;
 
 export const aiRouter = Router();
 
@@ -37,6 +40,7 @@ const sanitizedQuestion = z
 const CardSchema = z.object({
   id: z.string().regex(CARD_ID_PATTERN).optional(),
   name: z.string().min(1).max(40).regex(SAFE_TEXT_PATTERN),
+  displayName: z.string().min(1).max(60).regex(SAFE_TEXT_PATTERN).optional(),
   position: z.string().max(40).regex(SAFE_TEXT_PATTERN).optional(),
   isReversed: z.boolean().default(false),
 });
@@ -46,6 +50,7 @@ const InterpretSchema = z.object({
   spreadType: z.enum(SPREAD_TYPES).default('single'),
   question: sanitizedQuestion,
   language: z.enum(SUPPORTED_LANGUAGES).default('en'),
+  moonPhase: z.string().max(40).regex(SAFE_TEXT_PATTERN).optional(),
 });
 
 /** Older app builds send only card ids. */
@@ -62,6 +67,7 @@ function parseRequest(body: unknown) {
       ...current.data,
       cards: current.data.cards.map((card) => ({
         name: (card.id && cardNameFromId(card.id)) || card.name,
+        displayName: card.displayName,
         position: card.position,
         isReversed: card.isReversed,
       })),
@@ -95,8 +101,22 @@ aiRouter.post(
       return;
     }
 
+    // Older builds send no install id: fall back to the client IP.
+    const headerId = req.header('x-install-id');
+    const installId = headerId && INSTALL_ID_PATTERN.test(headerId) ? headerId : `ip:${req.ip ?? 'unknown'}`;
+    const premium = await isPremium(installId, req.header('x-premium') === '1');
+
+    if (!premium && usedToday(installId) >= FREE_AI_READINGS_PER_DAY) {
+      res.status(429).json({ error: 'Daily free reading used', code: 'free_limit' });
+      return;
+    }
+
     try {
-      const interpretation = await interpretCards(parsed);
+      const interpretation = await interpretCards({
+        ...parsed,
+        moonPhase: premium && 'moonPhase' in parsed ? parsed.moonPhase : undefined,
+      });
+      if (!premium) recordUse(installId);
       res.json({ interpretation });
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Interpretation failed';

@@ -171,7 +171,7 @@ export default function SettingsScreen() {
                   {t('profile.free_description')}
                 </MysticText>
                 <MysticText variant="gold" size="xs" className="text-center">
-                  {t('home.readings_left', { count: remaining, total: FREE_LIMITS.readingsPerDay })}
+                  {t('home.ai_left', { count: remaining, total: FREE_LIMITS.readingsPerDay })}
                 </MysticText>
                 <GoldButton
                   label={t('settings.upgrade')}

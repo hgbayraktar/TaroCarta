@@ -25,7 +25,8 @@
     "yesno_button": "Ja oder Nein?",
     "share_button": "Teilen",
     "quick_spreads": "Schnelle Legungen",
-    "readings_left": "Noch {{count}} von {{total}} kostenlosen Deutungen heute"
+    "readings_left": "Noch {{count}} von {{total}} kostenlosen Deutungen heute",
+    "ai_left": "Heute noch {{count}} von {{total}} kostenlosen KI-Deutungen"
   },
   "card": {
     "reversed": "Umgekehrt"
@@ -80,10 +81,11 @@
     "title": "TaroCarta Premium freischalten",
     "subtitle": "Voller Zugang zu jeder Karte, Spread und KI-Lesung",
     "features": [
-      "Unbegrenzte KI-Deutungen",
+      "Unbegrenzte KI-Deutungen ohne Warten",
+      "Niemals Werbung",
       "Keltisches Kreuz & Beziehungslegung",
-      "Werbefreies Erlebnis",
-      "Unterstütze neue Funktionen"
+      "Deutungen passend zur Mondphase",
+      "Deine persönliche Tarot-Musteranalyse"
     ],
     "subscribe": "Meine Lesung starten",
     "restore": "Käufe wiederherstellen",
@@ -435,5 +437,34 @@
     "pentacles_13_reversed": "Selbstwert, Unabhängigkeit, zu viel geben",
     "pentacles_14_upright": "Fülle, Sicherheit, Ehrgeiz, Patriarch",
     "pentacles_14_reversed": "Finanziell unfähig, statusbesessen, stur"
+  },
+  "streak": {
+    "days": "{{count}} Tage in Folge"
+  },
+  "locked": {
+    "title": "Deine kostenlose Deutung für heute ist verbraucht",
+    "subtitle": "Mit Premium: unbegrenzte KI-Deutungen ohne Werbung",
+    "cta": "Mit Premium freischalten",
+    "come_back": "oder komm morgen für deine nächste kostenlose Deutung wieder",
+    "teaser_1": "Deine Karten zeigen auf einen Wendepunkt, der sich schon länger still vorbereitet. Was sich wie Verzögerung anfühlte, war in Wahrheit Vorbereitung.",
+    "teaser_2": "Die zentrale Karte spricht von einer Entscheidung, die du im Herzen schon spürst; sobald du sie aussprichst, kommt Bewegung hinein.",
+    "teaser_3": "In den nächsten Wochen öffnet sich eine Tür, wo du sie am wenigsten erwartest. Vertraue den kleinen Zeichen."
+  },
+  "share": {
+    "footer": "Zieh deine eigenen Karten · TaroCarta"
+  },
+  "insights": {
+    "title": "Deine Tarot-Muster",
+    "readings": "Deutungen",
+    "cards": "Karten",
+    "reversed": "umgekehrt",
+    "top_cards": "Karten, die dich immer wieder finden",
+    "suit_major": "Die Großen Arkana dominieren: Du bist in einer Zeit großer Lebenslektionen.",
+    "suit_wands": "Stäbe führen: Leidenschaft, Antrieb und neue Projekte rufen dich.",
+    "suit_cups": "Kelche führen: Gefühle und Beziehungen stehen gerade im Mittelpunkt.",
+    "suit_swords": "Schwerter führen: Entscheidungen und klares Denken sind dein Thema.",
+    "suit_pentacles": "Münzen führen: Arbeit, Geld und Stabilität stehen im Fokus.",
+    "locked_title": "Entdecke deine persönlichen Tarot-Muster",
+    "locked_cta": "Tippen, um mit Premium freizuschalten"
   }
 }

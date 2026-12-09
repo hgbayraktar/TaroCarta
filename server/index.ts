@@ -9,6 +9,8 @@ if (!process.env['ANTHROPIC_API_KEY']) {
 }
 
 const app = express();
+// Railway terminates TLS at one proxy hop; without this every client shares the proxy IP.
+app.set('trust proxy', 1);
 const PORT = process.env['PORT'] ?? 3001;
 
 const allowedOrigins = process.env['CLIENT_ORIGIN']
@@ -26,7 +28,7 @@ app.use(
 app.use(express.json({ limit: '5kb' }));
 
 app.get('/health', (_req, res) => {
-  res.json({ status: 'ok', timestamp: new Date().toISOString() });
+  res.json({ status: 'ok', version: 2, timestamp: new Date().toISOString() });
 });
 
 app.use('/api', aiRouter);

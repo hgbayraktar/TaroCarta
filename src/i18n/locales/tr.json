@@ -17,7 +17,8 @@
     "yesno_button": "Evet mi Hayır mı?",
     "share_button": "Paylaş",
     "quick_spreads": "Hızlı Açılımlar",
-    "readings_left": "Bugün {{total}} ücretsiz okumadan {{count}} kaldı"
+    "readings_left": "Bugün {{total}} ücretsiz okumadan {{count}} kaldı",
+    "ai_left": "Bugün {{total}} ücretsiz yapay zekâ yorumundan {{count}} kaldı"
   },
   "card": {
     "reversed": "Ters"
@@ -80,10 +81,11 @@
     "title": "TaroCarta Premium'u Aç",
     "subtitle": "Her kart, açılım ve yapay zeka okumasına tam erişim",
     "features": [
-      "Sınırsız yapay zekâ okuması",
+      "Sınırsız yapay zekâ yorumu, beklemek yok",
+      "Hiç reklam yok",
       "Kelt Haçı ve İlişki açılımları",
-      "Reklamsız deneyim",
-      "Gelecek özellikleri destekleyin"
+      "Ay fazına göre kişisel yorumlar",
+      "Kişisel tarot örüntü analizin"
     ],
     "subscribe": "Okumamı Başlat",
     "restore": "Satın Almaları Geri Yükle",
@@ -435,5 +437,34 @@
     "upgrade": "Premium'a Yükselt",
     "about": "TaroCarta Hakkında",
     "support": "Destek ile İletişim"
+  },
+  "streak": {
+    "days": "{{count}} gün seri"
+  },
+  "locked": {
+    "title": "Bugünkü ücretsiz yorumunu kullandın",
+    "subtitle": "Premium ile sınırsız ve reklamsız yapay zekâ yorumu",
+    "cta": "Premium'la Kilidi Aç",
+    "come_back": "ya da yarın yeni ücretsiz yorumun için tekrar gel",
+    "teaser_1": "Çektiğin kartlar bir süredir sessizce olgunlaşan bir dönüm noktasına işaret ediyor. Gecikme gibi görünen şey aslında bir hazırlıktı.",
+    "teaser_2": "Ortadaki kart kalbinde zaten hissettiğin bir seçimden söz ediyor; onu dile getirdiğin anda çevresindeki enerji harekete geçecek.",
+    "teaser_3": "Önümüzdeki haftalarda hiç beklemediğin bir yerde bir kapı açılıyor. Küçük işaretlere ve karşına tekrar tekrar çıkan insanlara güven."
+  },
+  "share": {
+    "footer": "Kendi kartlarını çek · TaroCarta"
+  },
+  "insights": {
+    "title": "Tarot Örüntülerin",
+    "readings": "okuma",
+    "cards": "kart",
+    "reversed": "ters",
+    "top_cards": "Seni bulmaya devam eden kartlar",
+    "suit_major": "Okumalarında Büyük Arkana baskın: hayatında büyük derslerin dönemindesin.",
+    "suit_wands": "Okumalarında Asalar öne çıkıyor: tutku, enerji ve yeni projeler seni çağırıyor.",
+    "suit_cups": "Okumalarında Kupalar öne çıkıyor: şu an duygular ve ilişkiler merkezde.",
+    "suit_swords": "Okumalarında Kılıçlar öne çıkıyor: kararlar ve net düşünce senin temanda.",
+    "suit_pentacles": "Okumalarında Tılsımlar öne çıkıyor: iş, para ve istikrar odakta.",
+    "locked_title": "Kişisel tarot örüntülerini keşfet",
+    "locked_cta": "Premium'la açmak için dokun"
   }
 }

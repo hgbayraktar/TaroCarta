@@ -30,6 +30,7 @@ export function CelticCrossSpread({ cards, revealedIndices, onCardPress }: Celti
     if (!dc) return null;
     return (
       <SmallCard
+        cardId={dc.card.id}
         key={dc.card.id}
         isRevealed={revealedIndices.has(index)}
         isReversed={dc.isReversed}

@@ -25,7 +25,8 @@
     "yesno_button": "Oui ou Non ?",
     "share_button": "Partager",
     "quick_spreads": "Tirages rapides",
-    "readings_left": "Encore {{count}} lecture(s) gratuite(s) sur {{total}} aujourd'hui"
+    "readings_left": "Encore {{count}} lecture(s) gratuite(s) sur {{total}} aujourd'hui",
+    "ai_left": "Il vous reste {{count}} lecture IA gratuite sur {{total}} aujourd'hui"
   },
   "card": {
     "reversed": "Renversée"
@@ -80,10 +81,11 @@
     "title": "Débloquer TaroCarta Premium",
     "subtitle": "Accès complet à chaque carte, tirage et lecture IA",
     "features": [
-      "Lectures IA illimitées",
+      "Lectures IA illimitées, sans attente",
+      "Aucune publicité",
       "Croix celtique et tirage Relation",
-      "Expérience sans publicité",
-      "Soutenez les futures fonctionnalités"
+      "Lectures accordées à la phase de la lune",
+      "Analyse de vos motifs de tarot"
     ],
     "subscribe": "Commencer ma lecture",
     "restore": "Restaurer les achats",
@@ -435,5 +437,34 @@
     "pentacles_13_reversed": "Estime de soi, indépendance, trop donner",
     "pentacles_14_upright": "Abondance, sécurité, ambition, patriarche",
     "pentacles_14_reversed": "Mauvais gestionnaire, obsédé par le statut, têtu"
+  },
+  "streak": {
+    "days": "{{count}} jours de suite"
+  },
+  "locked": {
+    "title": "Votre lecture gratuite du jour est utilisée",
+    "subtitle": "Premium débloque des lectures IA illimitées et sans publicité",
+    "cta": "Débloquer avec Premium",
+    "come_back": "ou revenez demain pour votre prochaine lecture gratuite",
+    "teaser_1": "Vos cartes annoncent un tournant qui se prépare en silence depuis un moment. Ce qui ressemblait à un retard était en réalité une préparation.",
+    "teaser_2": "La carte centrale parle d'un choix que vous pressentez déjà ; dès que vous le nommerez, l'énergie se mettra en mouvement.",
+    "teaser_3": "Dans les semaines à venir, une porte s'ouvre là où vous l'attendez le moins. Faites confiance aux petits signes."
+  },
+  "share": {
+    "footer": "Tirez vos propres cartes · TaroCarta"
+  },
+  "insights": {
+    "title": "Vos motifs de tarot",
+    "readings": "lectures",
+    "cards": "cartes",
+    "reversed": "renversées",
+    "top_cards": "Les cartes qui reviennent vers vous",
+    "suit_major": "Les Arcanes majeurs dominent : vous traversez une période de grandes leçons.",
+    "suit_wands": "Les Bâtons dominent : passion, élan et nouveaux projets vous appellent.",
+    "suit_cups": "Les Coupes dominent : émotions et relations sont au centre en ce moment.",
+    "suit_swords": "Les Épées dominent : décisions et clarté de pensée sont votre thème.",
+    "suit_pentacles": "Les Deniers dominent : travail, argent et stabilité sont au premier plan.",
+    "locked_title": "Découvrez vos motifs de tarot personnels",
+    "locked_cta": "Touchez pour débloquer avec Premium"
   }
 }

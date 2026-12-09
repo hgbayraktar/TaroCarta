@@ -1,7 +1,7 @@
 import { View, ScrollView, TextInput, ActivityIndicator, TouchableOpacity, Share } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { useFocusEffect, useLocalSearchParams } from 'expo-router';
 import * as Haptics from 'expo-haptics';
@@ -17,6 +17,11 @@ import { SpreadResult } from '@components/spread/SpreadResult';
 import { RevealedCardList } from '@components/spread/RevealedCardList';
 import { NoteModal } from '@components/journal/NoteModal';
 import { PaywallModal } from '@components/paywall/PaywallModal';
+import { LockedReading } from '@components/paywall/LockedReading';
+import { ShareStoryCard } from '@components/share/ShareStoryCard';
+import { showInterstitialBeforeReading } from '@services/interstitialAd';
+import { shareViewAsImage } from '@services/shareImage';
+import { FreeLimitError } from '@data/remote/aiService';
 import { AdBanner } from '@components/ui/AdBanner';
 import { ScreenErrorBoundary } from '@components/ui/ScreenErrorBoundary';
 
@@ -57,6 +62,8 @@ export default function SpreadsScreen() {
   const [journalEntryId, setJournalEntryId] = useState<string | null>(null);
   const [noteModalVisible, setNoteModalVisible] = useState(false);
   const [noteSaved, setNoteSaved] = useState(false);
+  const [locked, setLocked] = useState(false);
+  const storyRef = useRef<View>(null);
 
   const currentSpread = getSpread(spreadType) ?? SPREADS[1]!;
   const allRevealed = reading !== null && revealedIndices.size === reading.cards.length;
@@ -84,6 +91,7 @@ export default function SpreadsScreen() {
     setError(null);
     setJournalEntryId(null);
     setNoteSaved(false);
+    setLocked(false);
   }
 
   async function handleSelectSpread(key: SpreadKey) {
@@ -92,7 +100,7 @@ export default function SpreadsScreen() {
   }
 
   function handleBegin() {
-    if ((currentSpread.premium && !isPremium) || !canRead(isPremium)) {
+    if (currentSpread.premium && !isPremium) {
       setPaywallVisible(true);
       return;
     }
@@ -113,12 +121,13 @@ export default function SpreadsScreen() {
   async function handleGetInterpretation() {
     if (!reading) return;
     if (!canRead(isPremium)) {
-      setPaywallVisible(true);
+      setLocked(true);
       return;
     }
     setIsLoadingAI(true);
     setError(null);
     try {
+      if (!isPremium) await showInterstitialBeforeReading();
       const result = await completeReading.execute({
         readingId: reading.id,
         cards: reading.cards,
@@ -131,8 +140,13 @@ export default function SpreadsScreen() {
       setJournalEntryId(result.journalEntryId);
       setPhase('result');
       await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-    } catch {
-      setError(t('errors.ai_failed'));
+    } catch (e) {
+      if (e instanceof FreeLimitError) {
+        consumeReading();
+        setLocked(true);
+      } else {
+        setError(t('errors.ai_failed'));
+      }
     } finally {
       setIsLoadingAI(false);
     }
@@ -145,6 +159,11 @@ export default function SpreadsScreen() {
 
   async function handleShare() {
     if (!reading || !aiInterpretation) return;
+    try {
+      if (await shareViewAsImage(storyRef)) return;
+    } catch {
+      // fall back to text sharing
+    }
     const cardNames = reading.cards
       .map((dc) => t(dc.card.nameKey) + (dc.isReversed ? ` (${t('card.reversed')})` : ''))
       .join(', ');
@@ -291,7 +310,7 @@ export default function SpreadsScreen() {
               {!isPremium && (
                 <TouchableOpacity onPress={() => setPaywallVisible(true)} className="py-1">
                   <MysticText variant="muted" size="xs" style={{ textAlign: 'center' }}>
-                    {t('home.readings_left', { count: remaining, total: FREE_LIMITS.readingsPerDay })}
+                    {t('home.ai_left', { count: remaining, total: FREE_LIMITS.readingsPerDay })}
                   </MysticText>
                 </TouchableOpacity>
               )}
@@ -319,6 +338,8 @@ export default function SpreadsScreen() {
                         {t('spread.loading_ai')}
                       </MysticText>
                     </View>
+                  ) : locked ? (
+                    <LockedReading onUnlock={() => setPaywallVisible(true)} />
                   ) : (
                     <>
                       {error && (
@@ -366,12 +387,26 @@ export default function SpreadsScreen() {
         </ScrollView>
       </SafeAreaView>
 
+      {reading && aiInterpretation && (
+        <View style={{ position: 'absolute', left: -10000, top: 0 }} pointerEvents="none">
+          <ShareStoryCard
+            ref={storyRef}
+            cards={reading.cards}
+            title={t(currentSpread.labelKey)}
+            interpretation={aiInterpretation}
+          />
+        </View>
+      )}
+
       <AdBanner />
 
       <PaywallModal
         visible={paywallVisible}
         onClose={() => setPaywallVisible(false)}
-        onSuccess={() => setPaywallVisible(false)}
+        onSuccess={() => {
+          setPaywallVisible(false);
+          setLocked(false);
+        }}
       />
 
       <NoteModal

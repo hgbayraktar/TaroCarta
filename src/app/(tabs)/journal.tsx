@@ -1,7 +1,7 @@
 import { View, ScrollView, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { router, useFocusEffect } from 'expo-router';
 
@@ -9,6 +9,10 @@ import { AnimatedBackground } from '@components/ui/AnimatedBackground';
 import { MysticText } from '@components/ui/MysticText';
 import { AdBanner } from '@components/ui/AdBanner';
 import { ScreenErrorBoundary } from '@components/ui/ScreenErrorBoundary';
+import { JournalInsightsCard } from '@components/journal/JournalInsightsCard';
+import { PaywallModal } from '@components/paywall/PaywallModal';
+import { computeInsights } from '@utils/journalInsights';
+import { useSubscriptionStore } from '@store/useSubscriptionStore';
 
 import { journalRepository } from '@data/repositories/JournalRepository';
 import { cardRepository } from '@data/repositories/CardRepository';
@@ -27,6 +31,9 @@ export default function JournalScreen() {
   const [entries, setEntries] = useState<JournalEntry[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
+  const [paywallVisible, setPaywallVisible] = useState(false);
+  const isPremium = useSubscriptionStore((s) => s.isPremium);
+  const insights = useMemo(() => computeInsights(entries), [entries]);
 
   const loadEntries = useCallback(async () => {
     setLoading(true);
@@ -88,6 +95,14 @@ export default function JournalScreen() {
             </Animated.View>
           )}
 
+          {entries.length >= 2 && (
+            <JournalInsightsCard
+              insights={insights}
+              isPremium={isPremium}
+              onUnlock={() => setPaywallVisible(true)}
+            />
+          )}
+
           {entries.map((entry, index) => {
             const firstCardId = entry.cards?.[0]?.id ?? entry.cardIds[0];
             const firstCard = firstCardId ? cardRepository.getCardById(firstCardId) : undefined;
@@ -133,6 +148,7 @@ export default function JournalScreen() {
         </ScrollView>
       </SafeAreaView>
       <AdBanner />
+      <PaywallModal visible={paywallVisible} onClose={() => setPaywallVisible(false)} />
     </View>
   );
 }

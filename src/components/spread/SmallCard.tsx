@@ -8,12 +8,14 @@ import Animated, {
 } from 'react-native-reanimated';
 import * as Haptics from 'expo-haptics';
 import { MysticText } from '../ui/MysticText';
+import { CardFront } from '../cards/TarotCard';
 import { colors } from '@constants/colors';
 
 const W = 72;
 const H = 112;
 
 interface SmallCardProps {
+  cardId: string;
   isRevealed: boolean;
   isReversed: boolean;
   cardName?: string;
@@ -22,7 +24,7 @@ interface SmallCardProps {
   accessibilityLabel: string;
 }
 
-export function SmallCard({ isRevealed, isReversed, cardName, positionLabel, onPress, accessibilityLabel }: SmallCardProps) {
+export function SmallCard({ cardId, isRevealed, isReversed, cardName, positionLabel, onPress, accessibilityLabel }: SmallCardProps) {
   const rotation = useSharedValue(isRevealed ? 1 : 0);
 
   const frontStyle = useAnimatedStyle(() => ({
@@ -58,11 +60,7 @@ export function SmallCard({ isRevealed, isReversed, cardName, positionLabel, onP
           <MysticText variant="gold" size="sm">✦</MysticText>
         </Animated.View>
         <Animated.View style={[styles.face, styles.absolute, frontStyle, styles.front]}>
-          <View style={[styles.inner, isReversed && { transform: [{ rotate: '180deg' }] }]}>
-            <MysticText variant="gold" size="xs" style={{ textAlign: 'center' }}>
-              {cardName ?? ''}
-            </MysticText>
-          </View>
+          <CardFront cardId={cardId} cardName={cardName} isReversed={isReversed} compact />
         </Animated.View>
       </Pressable>
     </View>

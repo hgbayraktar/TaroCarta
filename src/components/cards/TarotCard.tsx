@@ -1,4 +1,6 @@
-import { Pressable, View, StyleSheet } from 'react-native';
+import { Image, Pressable, View, StyleSheet } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import { CARD_IMAGES } from '@constants/cardImages';
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
@@ -39,36 +41,44 @@ function CardBack({ compact }: { compact: boolean }) {
   );
 }
 
-/** Front face with gradient placeholder */
-function CardFront({
+/** Front face: card artwork (upside down when reversed, as in a physical reading) plus an upright label. */
+export function CardFront({
+  cardId,
   cardName,
   isReversed,
   compact,
 }: {
+  cardId: string;
   cardName?: string;
   isReversed: boolean;
   compact: boolean;
 }) {
+  const { t } = useTranslation();
+  const image = CARD_IMAGES[cardId];
   return (
-    <View style={[styles.face, { transform: [{ rotateZ: isReversed ? '180deg' : '0deg' }] }]}>
-      <View style={[styles.frontGradient, compact && styles.frontGradientCompact]}>
-        <View style={styles.frontTopBar} />
-        <View style={styles.frontCenter}>
-          <MysticText variant="gold" size={compact ? 'md' : 'xxl'}>☽ ✦ ☾</MysticText>
+    <View style={styles.face}>
+      {image ? (
+        <Image
+          source={image}
+          resizeMode="cover"
+          style={[styles.art, isReversed && { transform: [{ rotate: '180deg' }] }]}
+        />
+      ) : (
+        <MysticText variant="gold" size={compact ? 'md' : 'xxl'}>☽ ✦ ☾</MysticText>
+      )}
+      {cardName ? (
+        <View style={styles.label}>
+          <MysticText
+            variant="heading"
+            size="xs"
+            numberOfLines={2}
+            style={{ textAlign: 'center', color: colors.gold, fontSize: compact ? 9 : 12 }}
+          >
+            {cardName}
+            {isReversed ? `\n↻ ${t('card.reversed')}` : ''}
+          </MysticText>
         </View>
-        <View style={styles.frontBottomBar}>
-          {cardName ? (
-            <MysticText
-              variant="heading"
-              size={compact ? 'xs' : 'sm'}
-              numberOfLines={3}
-              style={{ textAlign: 'center', color: colors.gold }}
-            >
-              {cardName}
-            </MysticText>
-          ) : null}
-        </View>
-      </View>
+      ) : null}
     </View>
   );
 }
@@ -126,7 +136,7 @@ export function TarotCard({
         <CardBack compact={compact} />
       </Animated.View>
       <Animated.View style={[styles.cardFace, dimensions, styles.cardFaceAbsolute, frontStyle]}>
-        <CardFront cardName={cardName} isReversed={isReversed} compact={compact} />
+        <CardFront cardId={cardId} cardName={cardName} isReversed={isReversed} compact={compact} />
       </Animated.View>
     </Pressable>
   );
@@ -145,6 +155,8 @@ const styles = StyleSheet.create({
   },
   face: {
     flex: 1,
+    alignSelf: 'stretch',
+    overflow: 'hidden',
     backgroundColor: colors.surface,
     borderWidth: 1.5,
     borderColor: colors.gold,
@@ -185,30 +197,21 @@ const styles = StyleSheet.create({
   backGlyph: {
     opacity: 0.8,
   },
-  frontGradient: {
-    flex: 1,
-    backgroundColor: colors.surfaceAlt,
+  art: {
+    ...StyleSheet.absoluteFillObject,
+    width: '100%',
+    height: '100%',
     borderRadius: 14,
-    padding: 16,
-    justifyContent: 'space-between',
   },
-  frontGradientCompact: {
-    padding: 8,
-  },
-  frontTopBar: {
-    height: 2,
-    backgroundColor: colors.gold + '60',
-    borderRadius: 1,
-  },
-  frontCenter: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-  },
-  frontBottomBar: {
-    paddingTop: 8,
+  label: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    paddingVertical: 4,
+    paddingHorizontal: 4,
+    backgroundColor: 'rgba(13,17,23,0.82)',
     borderTopWidth: 1,
-    borderTopColor: colors.gold + '40',
-    alignItems: 'center',
+    borderTopColor: colors.gold + '60',
   },
 });

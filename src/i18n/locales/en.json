@@ -17,7 +17,8 @@
     "yesno_button": "Yes or No?",
     "share_button": "Share",
     "quick_spreads": "Quick Spreads",
-    "readings_left": "{{count}} of {{total}} free readings left today"
+    "readings_left": "{{count}} of {{total}} free readings left today",
+    "ai_left": "{{count}} of {{total}} free AI reading left today"
   },
   "card": {
     "reversed": "Reversed"
@@ -80,10 +81,11 @@
     "title": "Unlock TaroCarta Premium",
     "subtitle": "Full access to every card, spread, and AI reading",
     "features": [
-      "Unlimited AI readings",
+      "Unlimited AI readings, no waiting",
+      "No ads, ever",
       "Celtic Cross & Relationship spreads",
-      "Ad-free experience",
-      "Support future features"
+      "Readings tuned to the current moon phase",
+      "Your personal tarot pattern analysis"
     ],
     "subscribe": "Start My Reading",
     "restore": "Restore Purchases",
@@ -435,5 +437,34 @@
     "upgrade": "Upgrade to Premium",
     "about": "About TaroCarta",
     "support": "Contact Support"
+  },
+  "streak": {
+    "days": "{{count}}-day streak"
+  },
+  "locked": {
+    "title": "Today's free reading is used",
+    "subtitle": "Premium unlocks unlimited, ad-free AI readings",
+    "cta": "Unlock with Premium",
+    "come_back": "or come back tomorrow for your next free reading",
+    "teaser_1": "The cards you drew point to a turning point that has been quietly building for a while. What felt like a delay was in fact preparation.",
+    "teaser_2": "The central card speaks of a choice you already sense in your heart; the energy around it is ready to move once you name it.",
+    "teaser_3": "In the coming weeks a door opens where you least expect it. Trust the small signs and the people who keep reappearing."
+  },
+  "share": {
+    "footer": "Draw your own cards · TaroCarta"
+  },
+  "insights": {
+    "title": "Your Tarot Patterns",
+    "readings": "readings",
+    "cards": "cards",
+    "reversed": "reversed",
+    "top_cards": "Cards that keep finding you",
+    "suit_major": "Major Arcana dominate your readings: you are in a period of big life lessons.",
+    "suit_wands": "Wands lead your readings: passion, drive and new projects are calling.",
+    "suit_cups": "Cups lead your readings: emotions and relationships are at the centre right now.",
+    "suit_swords": "Swords lead your readings: decisions and clear thinking are your theme.",
+    "suit_pentacles": "Pentacles lead your readings: work, money and stability are in focus.",
+    "locked_title": "Discover your personal tarot patterns",
+    "locked_cta": "Tap to unlock with Premium"
   }
 }

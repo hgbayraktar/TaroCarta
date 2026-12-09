@@ -1,7 +1,7 @@
 import { View, ScrollView, Modal, ActivityIndicator, TouchableOpacity, Share } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { router, useFocusEffect } from 'expo-router';
 import * as Haptics from 'expo-haptics';
@@ -23,6 +23,12 @@ import { useCardStore } from '@store/useCardStore';
 import { useReadingStore } from '@store/useReadingStore';
 import { useSubscriptionStore } from '@store/useSubscriptionStore';
 import { PaywallModal } from '@components/paywall/PaywallModal';
+import { LockedReading } from '@components/paywall/LockedReading';
+import { ShareStoryCard } from '@components/share/ShareStoryCard';
+import { showInterstitialBeforeReading } from '@services/interstitialAd';
+import { shareViewAsImage } from '@services/shareImage';
+import { FreeLimitError } from '@data/remote/aiService';
+import { useStreakStore } from '@store/useStreakStore';
 import { AdBanner } from '@components/ui/AdBanner';
 import { NoteModal } from '@components/journal/NoteModal';
 import { ScreenErrorBoundary } from '@components/ui/ScreenErrorBoundary';
@@ -80,6 +86,9 @@ export default function HomeScreen() {
 
   const [yesNoCard, setYesNoCard] = useState<DrawnCard | null>(null);
   const [yesNoVisible, setYesNoVisible] = useState(false);
+  const [locked, setLocked] = useState(false);
+  const storyRef = useRef<View>(null);
+  const { current: streak, checkIn } = useStreakStore();
 
   const remaining = Math.max(0, FREE_LIMITS.readingsPerDay - readingsToday);
 
@@ -96,9 +105,10 @@ export default function HomeScreen() {
   useFocusEffect(
     useCallback(() => {
       refreshDailyCount();
+      checkIn();
       const stamp = todayStamp();
       setCardDay((prev) => (prev === stamp ? prev : stamp));
-    }, [refreshDailyCount])
+    }, [refreshDailyCount, checkIn])
   );
 
   const isRevealed = dailyCard ? revealedCardIds.has(dailyCard.card.id) : false;
@@ -115,15 +125,16 @@ export default function HomeScreen() {
       setModalVisible(true);
       return;
     }
+    setModalVisible(true);
     if (!canRead(isPremium)) {
-      setPaywallVisible(true);
+      setLocked(true);
       return;
     }
     setIsLoadingAI(true);
-    setModalVisible(true);
     setError(null);
 
     try {
+      if (!isPremium) await showInterstitialBeforeReading();
       const result = await completeReading.execute({
         readingId: generateId(),
         cards: [dailyCard],
@@ -134,8 +145,13 @@ export default function HomeScreen() {
       setAIInterpretation(result.interpretation);
       setJournalEntryId(result.journalEntryId);
       await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-    } catch {
-      setError(t('errors.ai_failed'));
+    } catch (e) {
+      if (e instanceof FreeLimitError) {
+        consumeReading();
+        setLocked(true);
+      } else {
+        setError(t('errors.ai_failed'));
+      }
     } finally {
       setIsLoadingAI(false);
     }
@@ -151,6 +167,11 @@ export default function HomeScreen() {
 
   async function handleShare() {
     if (!dailyCard || !aiInterpretation) return;
+    try {
+      if (await shareViewAsImage(storyRef)) return;
+    } catch {
+      // fall back to text sharing
+    }
     const cardName = t(dailyCard.card.nameKey);
     const reversed = dailyCard.isReversed ? ` (${t('card.reversed')})` : '';
     await Share.share({
@@ -189,7 +210,15 @@ export default function HomeScreen() {
             <MysticText variant="heading" size="xl" className="text-center mb-4">
               {t('home.title')}
             </MysticText>
-            <MoonPhaseWidget />
+            <View className="flex-row items-center justify-center gap-2">
+              <MoonPhaseWidget />
+              {streak > 0 && (
+                <View className="flex-row items-center gap-1 mb-3 px-3 py-1.5 rounded-full bg-surface/60 border border-gold/40">
+                  <MysticText size="sm">🔥</MysticText>
+                  <MysticText variant="gold" size="xs">{t('streak.days', { count: streak })}</MysticText>
+                </View>
+              )}
+            </View>
           </Animated.View>
 
           {dailyCard ? (
@@ -259,7 +288,7 @@ export default function HomeScreen() {
             {!isPremium && (
               <TouchableOpacity onPress={() => setPaywallVisible(true)} className="items-center py-2">
                 <MysticText variant="muted" size="xs" style={{ textAlign: 'center' }}>
-                  {t('home.readings_left', { count: remaining, total: FREE_LIMITS.readingsPerDay })}
+                  {t('home.ai_left', { count: remaining, total: FREE_LIMITS.readingsPerDay })}
                 </MysticText>
               </TouchableOpacity>
             )}
@@ -267,12 +296,26 @@ export default function HomeScreen() {
         </ScrollView>
       </SafeAreaView>
 
+      {dailyCard && aiInterpretation && (
+        <View style={{ position: 'absolute', left: -10000, top: 0 }} pointerEvents="none">
+          <ShareStoryCard
+            ref={storyRef}
+            cards={[dailyCard]}
+            title={t('home.title')}
+            interpretation={aiInterpretation}
+          />
+        </View>
+      )}
+
       <AdBanner />
 
       <PaywallModal
         visible={paywallVisible}
         onClose={() => setPaywallVisible(false)}
-        onSuccess={() => setPaywallVisible(false)}
+        onSuccess={() => {
+          setPaywallVisible(false);
+          setLocked(false);
+        }}
       />
 
       {/* AI Interpretation modal */}
@@ -289,7 +332,14 @@ export default function HomeScreen() {
               {t('home.interpretation_title')}
             </MysticText>
 
-            {isLoadingAI ? (
+            {locked ? (
+              <LockedReading
+                onUnlock={() => {
+                  setModalVisible(false);
+                  setPaywallVisible(true);
+                }}
+              />
+            ) : isLoadingAI ? (
               <View className="items-center py-12">
                 <ActivityIndicator color={colors.gold} size="large" />
                 <MysticText variant="muted" size="sm" className="mt-4">
