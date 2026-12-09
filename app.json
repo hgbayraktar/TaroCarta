@@ -23,12 +23,6 @@
       "@sentry/react-native/expo",
       "expo-router",
       "expo-font",
-      [
-        "expo-av",
-        {
-          "microphonePermission": false
-        }
-      ],
       "expo-tracking-transparency",
       [
         "react-native-google-mobile-ads",
