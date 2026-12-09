@@ -1,5 +1,5 @@
 import { Router, type Request, type Response } from 'express';
-import rateLimit from 'express-rate-limit';
+import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
 import { z } from 'zod';
 import { interpretCards } from '../services/claudeService';
 import { requireApiSecret } from '../middleware/auth';
@@ -15,9 +15,26 @@ const SPREAD_TYPES = ['daily', 'single', 'three_card', 'celtic_cross', 'relation
 const CARD_ID_PATTERN = /^(major|wands|cups|swords|pentacles)[-_]\d{2}$/i;
 const SAFE_TEXT_PATTERN = /^[\p{L}\p{N}\s'’&,.()-]+$/u;
 
+// Mobile carriers put many users behind one IP, so per-user limits are keyed by install id.
+// Faked ids cannot raise AI cost: the free quota is also capped per IP and globally (quota.ts).
+function keyByInstall(req: Request): string {
+  const id = req.header('x-install-id');
+  return id && INSTALL_ID_PATTERN.test(id) ? `id:${id}` : ipKeyGenerator(req.ip ?? '');
+}
+
+/** Flood guard per network address, loose enough for a shared carrier IP. */
+const perIpFloodLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: 60,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: 'Too many requests. Please wait a moment.' },
+});
+
 const perMinuteLimiter = rateLimit({
   windowMs: 60 * 1000,
   max: 5,
+  keyGenerator: keyByInstall,
   standardHeaders: true,
   legacyHeaders: false,
   message: { error: 'Too many requests. Please wait a moment.' },
@@ -25,7 +42,8 @@ const perMinuteLimiter = rateLimit({
 
 const perDayLimiter = rateLimit({
   windowMs: 24 * 60 * 60 * 1000,
-  max: 30,
+  max: 60,
+  keyGenerator: keyByInstall,
   standardHeaders: true,
   legacyHeaders: false,
   message: { error: 'Daily limit reached. Please try again tomorrow.' },
@@ -91,6 +109,7 @@ function parseRequest(body: unknown) {
 aiRouter.post(
   '/interpret',
   requireApiSecret,
+  perIpFloodLimiter,
   perMinuteLimiter,
   perDayLimiter,
   async (req: Request, res: Response) => {
