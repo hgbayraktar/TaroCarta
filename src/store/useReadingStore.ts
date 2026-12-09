@@ -8,10 +8,20 @@ function todayKey(): string {
   return `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
 }
 
-function loadTodayCount(): number {
+function loadToday(key: typeof STORAGE_KEYS.readingsCount | typeof STORAGE_KEYS.readingsBonus): number {
   if (getString(STORAGE_KEYS.readingsDate) !== todayKey()) return 0;
-  const parsed = parseInt(getString(STORAGE_KEYS.readingsCount) ?? '0', 10);
+  const parsed = parseInt(getString(key) ?? '0', 10);
   return Number.isFinite(parsed) ? parsed : 0;
+}
+
+const loadTodayCount = () => loadToday(STORAGE_KEYS.readingsCount);
+const loadTodayBonus = () => loadToday(STORAGE_KEYS.readingsBonus);
+
+/** Writes today's counters, starting fresh when the stored day is old. */
+function saveToday(count: number, bonus: number) {
+  setString(STORAGE_KEYS.readingsDate, todayKey());
+  setString(STORAGE_KEYS.readingsCount, String(count));
+  setString(STORAGE_KEYS.readingsBonus, String(bonus));
 }
 
 interface ReadingStore {
@@ -29,6 +39,9 @@ interface ReadingStore {
   remainingFreeReadings: () => number;
   canRead: (isPremium: boolean) => boolean;
   consumeReading: () => void;
+  /** Rewarded-ad bonuses still available today. */
+  rewardsLeft: () => number;
+  grantBonus: () => void;
 }
 
 export const useReadingStore = create<ReadingStore>((set, get) => ({
@@ -42,12 +55,17 @@ export const useReadingStore = create<ReadingStore>((set, get) => ({
 
   readingsToday: loadTodayCount(),
   refreshDailyCount: () => set({ readingsToday: loadTodayCount() }),
-  remainingFreeReadings: () => Math.max(0, FREE_LIMITS.readingsPerDay - loadTodayCount()),
+  remainingFreeReadings: () =>
+    Math.max(0, FREE_LIMITS.readingsPerDay + loadTodayBonus() - loadTodayCount()),
   canRead: (isPremium) => isPremium || get().remainingFreeReadings() > 0,
   consumeReading: () => {
     const next = loadTodayCount() + 1;
-    setString(STORAGE_KEYS.readingsDate, todayKey());
-    setString(STORAGE_KEYS.readingsCount, String(next));
+    saveToday(next, loadTodayBonus());
     set({ readingsToday: next });
+  },
+  rewardsLeft: () => Math.max(0, FREE_LIMITS.rewardedPerDay - loadTodayBonus()),
+  grantBonus: () => {
+    saveToday(loadTodayCount(), loadTodayBonus() + 1);
+    set({ readingsToday: loadTodayCount() });
   },
 }));

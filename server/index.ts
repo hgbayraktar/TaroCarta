@@ -3,6 +3,7 @@ import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import { aiRouter } from './routes/ai';
+import { rewardsRouter } from './routes/rewards';
 
 if (!process.env['ANTHROPIC_API_KEY']) {
   console.warn('[config] ANTHROPIC_API_KEY is not set — /api/interpret will fail until it is added to server/.env');
@@ -28,10 +29,11 @@ app.use(
 app.use(express.json({ limit: '5kb' }));
 
 app.get('/health', (_req, res) => {
-  res.json({ status: 'ok', version: 2, timestamp: new Date().toISOString() });
+  res.json({ status: 'ok', version: 3, timestamp: new Date().toISOString() });
 });
 
 app.use('/api', aiRouter);
+app.use('/ads', rewardsRouter);
 
 app.use((_req, res) => {
   res.status(404).json({ error: 'Not found' });

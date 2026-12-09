@@ -449,7 +449,9 @@
     "come_back": "ou revenez demain pour votre prochaine lecture gratuite",
     "teaser_1": "Vos cartes annoncent un tournant qui se prépare en silence depuis un moment. Ce qui ressemblait à un retard était en réalité une préparation.",
     "teaser_2": "La carte centrale parle d'un choix que vous pressentez déjà ; dès que vous le nommerez, l'énergie se mettra en mouvement.",
-    "teaser_3": "Dans les semaines à venir, une porte s'ouvre là où vous l'attendez le moins. Faites confiance aux petits signes."
+    "teaser_3": "Dans les semaines à venir, une porte s'ouvre là où vous l'attendez le moins. Faites confiance aux petits signes.",
+    "watch_ad": "Regarder une pub pour 1 lecture de plus",
+    "ad_unavailable": "Aucune publicité disponible pour le moment. Réessayez dans un instant."
   },
   "share": {
     "footer": "Tirez vos propres cartes · TaroCarta"

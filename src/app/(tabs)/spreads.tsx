@@ -1,4 +1,4 @@
-import { View, ScrollView, TextInput, ActivityIndicator, TouchableOpacity, Share } from 'react-native';
+import { View, ScrollView, TextInput, ActivityIndicator, TouchableOpacity, Share, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -20,6 +20,8 @@ import { PaywallModal } from '@components/paywall/PaywallModal';
 import { LockedReading } from '@components/paywall/LockedReading';
 import { ShareStoryCard } from '@components/share/ShareStoryCard';
 import { showInterstitialBeforeReading } from '@services/interstitialAd';
+import { showRewardedAd, isRewardedAvailable } from '@services/rewardedAd';
+import { getInstallId } from '@services/purchaseService';
 import { shareViewAsImage } from '@services/shareImage';
 import { FreeLimitError } from '@data/remote/aiService';
 import { AdBanner } from '@components/ui/AdBanner';
@@ -46,7 +48,7 @@ export default function SpreadsScreen() {
   const params = useLocalSearchParams<{ type?: string }>();
 
   const isPremium = useSubscriptionStore((s) => s.isPremium);
-  const { readingsToday, refreshDailyCount, canRead, consumeReading } = useReadingStore();
+  const { readingsToday, refreshDailyCount, canRead, consumeReading, rewardsLeft, grantBonus } = useReadingStore();
 
   const [paywallVisible, setPaywallVisible] = useState(false);
   const [spreadType, setSpreadType] = useState<SpreadKey>(
@@ -63,6 +65,7 @@ export default function SpreadsScreen() {
   const [noteModalVisible, setNoteModalVisible] = useState(false);
   const [noteSaved, setNoteSaved] = useState(false);
   const [locked, setLocked] = useState(false);
+  const [watchingAd, setWatchingAd] = useState(false);
   const storyRef = useRef<View>(null);
 
   const currentSpread = getSpread(spreadType) ?? SPREADS[1]!;
@@ -118,7 +121,7 @@ export default function SpreadsScreen() {
     setRevealedIndices((prev) => new Set([...prev, index]));
   }
 
-  async function handleGetInterpretation() {
+  async function handleGetInterpretation(afterReward = false) {
     if (!reading) return;
     if (!canRead(isPremium)) {
       setLocked(true);
@@ -127,13 +130,15 @@ export default function SpreadsScreen() {
     setIsLoadingAI(true);
     setError(null);
     try {
-      if (!isPremium) await showInterstitialBeforeReading();
+      // No interstitial right after a rewarded ad.
+      if (!isPremium && !afterReward) await showInterstitialBeforeReading();
       const result = await completeReading.execute({
         readingId: reading.id,
         cards: reading.cards,
         spreadType: reading.spreadType,
         question: reading.question,
         language: i18n.language,
+        afterReward,
       });
       if (!isPremium) consumeReading();
       setAiInterpretation(result.interpretation);
@@ -150,6 +155,19 @@ export default function SpreadsScreen() {
     } finally {
       setIsLoadingAI(false);
     }
+  }
+
+  async function handleWatchAd() {
+    setWatchingAd(true);
+    const earned = await showRewardedAd(await getInstallId());
+    setWatchingAd(false);
+    if (!earned) {
+      Alert.alert('', t('locked.ad_unavailable'));
+      return;
+    }
+    grantBonus();
+    setLocked(false);
+    await handleGetInterpretation(true);
   }
 
   function handleNewReading() {
@@ -339,7 +357,11 @@ export default function SpreadsScreen() {
                       </MysticText>
                     </View>
                   ) : locked ? (
-                    <LockedReading onUnlock={() => setPaywallVisible(true)} />
+                    <LockedReading
+                      onUnlock={() => setPaywallVisible(true)}
+                      onWatchAd={isRewardedAvailable() && rewardsLeft() > 0 ? handleWatchAd : undefined}
+                      watchingAd={watchingAd}
+                    />
                   ) : (
                     <>
                       {error && (
@@ -349,7 +371,7 @@ export default function SpreadsScreen() {
                       )}
                       <GoldButton
                         label={error ? t('errors.retry') : t('spread.get_interpretation')}
-                        onPress={handleGetInterpretation}
+                        onPress={() => handleGetInterpretation()}
                       />
                     </>
                   )}

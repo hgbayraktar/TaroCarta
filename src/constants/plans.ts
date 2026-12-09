@@ -38,4 +38,6 @@ export const PLANS: Plan[] = [
 export const FREE_LIMITS = {
   /** Free AI interpretations per day; must match FREE_AI_READINGS_PER_DAY on the server. */
   readingsPerDay: 1,
+  /** Extra readings per day from rewarded ads; must match MAX_REWARDED_PER_DAY on the server. */
+  rewardedPerDay: 2,
 };

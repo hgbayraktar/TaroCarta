@@ -9,6 +9,7 @@ export interface CompleteReadingRequest {
   spreadType: SpreadType;
   question?: string;
   language: string;
+  afterReward?: boolean;
 }
 
 export interface CompleteReadingResult {
@@ -29,6 +30,7 @@ export class CompleteReading {
       spreadType: request.spreadType,
       question: request.question,
       language: request.language,
+      afterReward: request.afterReward,
     });
 
     const journalEntryId = generateId();

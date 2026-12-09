@@ -1,4 +1,4 @@
-import { View, ScrollView, Modal, ActivityIndicator, TouchableOpacity, Share } from 'react-native';
+import { View, ScrollView, Modal, ActivityIndicator, TouchableOpacity, Share, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -26,6 +26,8 @@ import { PaywallModal } from '@components/paywall/PaywallModal';
 import { LockedReading } from '@components/paywall/LockedReading';
 import { ShareStoryCard } from '@components/share/ShareStoryCard';
 import { showInterstitialBeforeReading } from '@services/interstitialAd';
+import { showRewardedAd, isRewardedAvailable } from '@services/rewardedAd';
+import { getInstallId } from '@services/purchaseService';
 import { shareViewAsImage } from '@services/shareImage';
 import { FreeLimitError } from '@data/remote/aiService';
 import { useStreakStore } from '@store/useStreakStore';
@@ -73,6 +75,8 @@ export default function HomeScreen() {
     refreshDailyCount,
     canRead,
     consumeReading,
+    rewardsLeft,
+    grantBonus,
   } = useReadingStore();
 
   const isPremium = useSubscriptionStore((s) => s.isPremium);
@@ -87,6 +91,7 @@ export default function HomeScreen() {
   const [yesNoCard, setYesNoCard] = useState<DrawnCard | null>(null);
   const [yesNoVisible, setYesNoVisible] = useState(false);
   const [locked, setLocked] = useState(false);
+  const [watchingAd, setWatchingAd] = useState(false);
   const storyRef = useRef<View>(null);
   const { current: streak, checkIn } = useStreakStore();
 
@@ -119,7 +124,7 @@ export default function HomeScreen() {
     }
   }
 
-  async function handleGetInterpretation() {
+  async function handleGetInterpretation(afterReward = false) {
     if (!dailyCard) return;
     if (aiInterpretation) {
       setModalVisible(true);
@@ -134,12 +139,14 @@ export default function HomeScreen() {
     setError(null);
 
     try {
-      if (!isPremium) await showInterstitialBeforeReading();
+      // No interstitial right after a rewarded ad.
+      if (!isPremium && !afterReward) await showInterstitialBeforeReading();
       const result = await completeReading.execute({
         readingId: generateId(),
         cards: [dailyCard],
         spreadType: 'daily',
         language: i18n.language,
+        afterReward,
       });
       if (!isPremium) consumeReading();
       setAIInterpretation(result.interpretation);
@@ -155,6 +162,19 @@ export default function HomeScreen() {
     } finally {
       setIsLoadingAI(false);
     }
+  }
+
+  async function handleWatchAd() {
+    setWatchingAd(true);
+    const earned = await showRewardedAd(await getInstallId());
+    setWatchingAd(false);
+    if (!earned) {
+      Alert.alert('', t('locked.ad_unavailable'));
+      return;
+    }
+    grantBonus();
+    setLocked(false);
+    await handleGetInterpretation(true);
   }
 
   function handleQuickSpread(type: (typeof QUICK_SPREADS)[number]['type']) {
@@ -238,7 +258,7 @@ export default function HomeScreen() {
                   <View className="mt-8 w-full items-center gap-3">
                     <GoldButton
                       label={t('home.get_interpretation')}
-                      onPress={handleGetInterpretation}
+                      onPress={() => handleGetInterpretation()}
                       accessibilityLabel={t('accessibility.get_interpretation')}
                     />
                     <TouchableOpacity
@@ -338,6 +358,8 @@ export default function HomeScreen() {
                   setModalVisible(false);
                   setPaywallVisible(true);
                 }}
+                onWatchAd={isRewardedAvailable() && rewardsLeft() > 0 ? handleWatchAd : undefined}
+                watchingAd={watchingAd}
               />
             ) : isLoadingAI ? (
               <View className="items-center py-12">

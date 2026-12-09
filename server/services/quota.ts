@@ -36,10 +36,28 @@ export function recordUse(installId: string, now = new Date()): void {
   }
 }
 
+/** Extra readings a free user can earn per day by watching rewarded ads (verified by AdMob SSV). */
+export const MAX_REWARDED_PER_DAY = 2;
+const seenTransactions = new Map<string, string>();
+
+/** Grants one bonus reading for a verified ad view. Replayed or over-limit callbacks are ignored. */
+export function grantRewardBonus(installId: string, transactionId: string, now = new Date()): boolean {
+  const day = utcDay(now);
+  if (seenTransactions.has(transactionId)) return false;
+  if (usedToday(`bonus:${installId}`, now) >= MAX_REWARDED_PER_DAY) return false;
+  seenTransactions.set(transactionId, day);
+  recordUse(`bonus:${installId}`, now);
+  if (seenTransactions.size > 100_000) {
+    for (const [tx, d] of seenTransactions) if (d !== day) seenTransactions.delete(tx);
+  }
+  return true;
+}
+
 /** Whether a free reading is allowed for this install on this network today. */
 export function freeAllowed(installId: string, ip: string, now = new Date()): boolean {
+  const allowance = FREE_AI_READINGS_PER_DAY + usedToday(`bonus:${installId}`, now);
   return (
-    usedToday(installId, now) < FREE_AI_READINGS_PER_DAY &&
+    usedToday(installId, now) < allowance &&
     usedToday(`net:${ip}`, now) < FREE_PER_IP_PER_DAY &&
     usedToday('global', now) < FREE_GLOBAL_PER_DAY
   );

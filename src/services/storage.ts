@@ -5,6 +5,7 @@ export const STORAGE_KEYS = {
   language: 'language',
   readingsDate: 'readings_date',
   readingsCount: 'readings_count',
+  readingsBonus: 'readings_bonus',
   installId: 'install_id',
   streakLastDay: 'streak_last_day',
   streakCount: 'streak_count',
