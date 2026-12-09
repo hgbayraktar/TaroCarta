@@ -73,7 +73,7 @@
     "premium_active": "Premium Aktif",
     "renews": "Yenileme:",
     "free_plan": "Ücretsiz Plan",
-    "free_description": "Günde 1 ücretsiz yapay zekâ yorumu. Günde 12 yoruma kadar, premium açılımlar ve reklamsız deneyim için yükseltin.",
+    "free_description": "Günde 1 ücretsiz yapay zekâ yorumu. Günde 10 yoruma kadar, premium açılımlar ve reklamsız deneyim için yükseltin.",
     "manage_subscription": "Aboneliği Yönet",
     "version": "Sürüm"
   },
@@ -81,7 +81,7 @@
     "title": "TaroCarta Premium'u Aç",
     "subtitle": "Her kart, açılım ve yapay zeka okumasına tam erişim",
     "features": [
-      "Her gün 12 yapay zekâ yorumuna kadar",
+      "Her gün 10 yapay zekâ yorumuna kadar",
       "Hiç reklam yok",
       "Kelt Haçı ve İlişki açılımları",
       "Ay fazına göre kişisel yorumlar",
@@ -112,7 +112,7 @@
     "retry": "Tekrar Dene",
     "boundary_title": "Yıldızlar bulutlandı",
     "share_unavailable": "Bu cihazda paylaşım kullanılamıyor.",
-    "premium_limit": "Bugünkü 12 yorum hakkını kullandın. Yeni yorumlar yarın açılır.",
+    "premium_limit": "Bugünkü 10 yorum hakkını kullandın. Yeni yorumlar yarın açılır.",
     "title": "Hata"
   },
   "accessibility": {
@@ -454,7 +454,7 @@
   },
   "locked": {
     "title": "Bugünkü ücretsiz yorumunu kullandın",
-    "subtitle": "Premium ile günde 12 reklamsız yapay zekâ yorumuna kadar",
+    "subtitle": "Premium ile günde 10 reklamsız yapay zekâ yorumuna kadar",
     "cta": "Premium'la Kilidi Aç",
     "come_back": "ya da yarın yeni ücretsiz yorumun için tekrar gel",
     "teaser_1": "Çektiğin kartlar bir süredir sessizce olgunlaşan bir dönüm noktasına işaret ediyor. Gecikme gibi görünen şey aslında bir hazırlıktı.",

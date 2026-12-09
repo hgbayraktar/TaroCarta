@@ -10,7 +10,7 @@
     "premium_active": "Premium Aktiv",
     "renews": "Verlängert sich:",
     "free_plan": "Kostenloser Plan",
-    "free_description": "1 kostenlose KI-Deutung pro Tag. Upgrade für bis zu 12 Deutungen täglich, Premium-Legungen und keine Werbung.",
+    "free_description": "1 kostenlose KI-Deutung pro Tag. Upgrade für bis zu 10 Deutungen täglich, Premium-Legungen und keine Werbung.",
     "manage_subscription": "Abonnement verwalten",
     "version": "Version"
   },
@@ -81,7 +81,7 @@
     "title": "TaroCarta Premium freischalten",
     "subtitle": "Voller Zugang zu jeder Karte, Spread und KI-Lesung",
     "features": [
-      "Bis zu 12 KI-Deutungen jeden Tag",
+      "Bis zu 10 KI-Deutungen jeden Tag",
       "Niemals Werbung",
       "Keltisches Kreuz & Beziehungslegung",
       "Deutungen passend zur Mondphase",
@@ -112,7 +112,7 @@
     "retry": "Erneut versuchen",
     "boundary_title": "Die Sterne sind verhangen",
     "share_unavailable": "Teilen ist auf diesem Gerät nicht verfügbar.",
-    "premium_limit": "Du hast heute alle 12 Deutungen genutzt. Morgen gibt es neue.",
+    "premium_limit": "Du hast heute alle 10 Deutungen genutzt. Morgen gibt es neue.",
     "title": "Fehler"
   },
   "accessibility": {
@@ -454,7 +454,7 @@
   },
   "locked": {
     "title": "Deine kostenlose Deutung für heute ist verbraucht",
-    "subtitle": "Mit Premium: bis zu 12 werbefreie KI-Deutungen pro Tag",
+    "subtitle": "Mit Premium: bis zu 10 werbefreie KI-Deutungen pro Tag",
     "cta": "Mit Premium freischalten",
     "come_back": "oder komm morgen für deine nächste kostenlose Deutung wieder",
     "teaser_1": "Deine Karten zeigen auf einen Wendepunkt, der sich schon länger still vorbereitet. Was sich wie Verzögerung anfühlte, war in Wahrheit Vorbereitung.",

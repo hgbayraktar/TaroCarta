@@ -73,7 +73,7 @@
     "premium_active": "Premium activo",
     "renews": "Se renueva",
     "free_plan": "Plan gratuito",
-    "free_description": "1 lectura gratis con IA al día. Hazte Premium para hasta 12 lecturas al día, tiradas premium y sin anuncios.",
+    "free_description": "1 lectura gratis con IA al día. Hazte Premium para hasta 10 lecturas al día, tiradas premium y sin anuncios.",
     "manage_subscription": "Gestionar suscripción",
     "version": "Versión"
   },
@@ -81,7 +81,7 @@
     "title": "Desbloquea TaroCarta Premium",
     "subtitle": "Acceso completo a todas las cartas, tiradas y lecturas con IA",
     "features": [
-      "Hasta 12 lecturas con IA cada día",
+      "Hasta 10 lecturas con IA cada día",
       "Sin anuncios, nunca",
       "Tiradas de Cruz Celta y Relación",
       "Lecturas en sintonía con la fase lunar",
@@ -112,7 +112,7 @@
     "retry": "Reintentar",
     "boundary_title": "Las estrellas están nubladas",
     "share_unavailable": "No se puede compartir en este dispositivo.",
-    "premium_limit": "Has usado tus 12 lecturas de hoy. Mañana tendrás nuevas lecturas.",
+    "premium_limit": "Has usado tus 10 lecturas de hoy. Mañana tendrás nuevas lecturas.",
     "title": "Error"
   },
   "accessibility": {
@@ -454,7 +454,7 @@
   },
   "locked": {
     "title": "Ya usaste tu lectura gratis de hoy",
-    "subtitle": "Premium te da hasta 12 lecturas con IA al día, sin anuncios",
+    "subtitle": "Premium te da hasta 10 lecturas con IA al día, sin anuncios",
     "cta": "Desbloquear con Premium",
     "come_back": "o vuelve mañana para tu próxima lectura gratis",
     "teaser_1": "Las cartas que sacaste señalan un punto de inflexión que se ha ido gestando en silencio. Lo que parecía un retraso era, en realidad, una preparación.",

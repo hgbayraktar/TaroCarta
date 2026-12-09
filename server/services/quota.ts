@@ -57,7 +57,7 @@ export function grantRewardBonus(installId: string, transactionId: string, now =
  * Premium fair-use cap, keyed by the RevenueCat user so rotating install ids cannot raise it.
  * The app's paywall and locale texts promise this number; change them together.
  */
-export const PREMIUM_READINGS_PER_DAY = 12;
+export const PREMIUM_READINGS_PER_DAY = 10;
 
 export function premiumAllowed(rcUser: string, now = new Date()): boolean {
   return usedToday(`premium:${rcUser}`, now) < PREMIUM_READINGS_PER_DAY;

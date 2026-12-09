@@ -10,7 +10,7 @@
     "premium_active": "Premium Actif",
     "renews": "Renouvellement :",
     "free_plan": "Plan Gratuit",
-    "free_description": "1 lecture IA gratuite par jour. Passez à Premium pour jusqu’à 12 lectures par jour, des tirages premium et zéro publicité.",
+    "free_description": "1 lecture IA gratuite par jour. Passez à Premium pour jusqu’à 10 lectures par jour, des tirages premium et zéro publicité.",
     "manage_subscription": "Gérer l'abonnement",
     "version": "Version"
   },
@@ -81,7 +81,7 @@
     "title": "Débloquer TaroCarta Premium",
     "subtitle": "Accès complet à chaque carte, tirage et lecture IA",
     "features": [
-      "Jusqu’à 12 lectures IA chaque jour",
+      "Jusqu’à 10 lectures IA chaque jour",
       "Aucune publicité",
       "Croix celtique et tirage Relation",
       "Lectures accordées à la phase de la lune",
@@ -112,7 +112,7 @@
     "retry": "Réessayer",
     "boundary_title": "Les étoiles sont voilées",
     "share_unavailable": "Le partage n'est pas disponible sur cet appareil.",
-    "premium_limit": "Vous avez utilisé vos 12 lectures du jour. De nouvelles lectures seront disponibles demain.",
+    "premium_limit": "Vous avez utilisé vos 10 lectures du jour. De nouvelles lectures seront disponibles demain.",
     "title": "Erreur"
   },
   "accessibility": {
@@ -454,7 +454,7 @@
   },
   "locked": {
     "title": "Votre lecture gratuite du jour est utilisée",
-    "subtitle": "Premium offre jusqu’à 12 lectures IA sans publicité par jour",
+    "subtitle": "Premium offre jusqu’à 10 lectures IA sans publicité par jour",
     "cta": "Débloquer avec Premium",
     "come_back": "ou revenez demain pour votre prochaine lecture gratuite",
     "teaser_1": "Vos cartes annoncent un tournant qui se prépare en silence depuis un moment. Ce qui ressemblait à un retard était en réalité une préparation.",
