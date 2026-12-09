@@ -13,6 +13,9 @@ import { initPurchases, syncCustomerInfo } from '@services/purchaseService';
 import { isReminderEnabled, scheduleDailyReminder } from '@services/notificationService';
 import { useSettingsStore } from '@store/useSettingsStore';
 import { colors } from '@constants/colors';
+import { ScreenErrorBoundary } from '@components/ui/ScreenErrorBoundary';
+
+export { ScreenErrorBoundary as ErrorBoundary };
 
 Sentry.init({
   dsn: process.env.EXPO_PUBLIC_SENTRY_DSN,

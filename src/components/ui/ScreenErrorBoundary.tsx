@@ -5,7 +5,7 @@ import { MysticText } from './MysticText';
 import { GoldButton } from './GoldButton';
 
 /** Route-level error boundary used by expo-router screens. */
-export function ScreenErrorBoundary({ retry }: ErrorBoundaryProps) {
+export function ScreenErrorBoundary({ error, retry }: ErrorBoundaryProps) {
   const { t } = useTranslation();
 
   return (
@@ -18,6 +18,9 @@ export function ScreenErrorBoundary({ retry }: ErrorBoundaryProps) {
       </MysticText>
       <MysticText variant="muted" size="sm" style={{ textAlign: 'center' }}>
         {t('errors.generic')}
+      </MysticText>
+      <MysticText variant="muted" size="xs" style={{ textAlign: 'center', opacity: 0.6 }}>
+        {error.message}
       </MysticText>
       <GoldButton label={t('errors.retry')} onPress={() => void retry()} />
     </View>
