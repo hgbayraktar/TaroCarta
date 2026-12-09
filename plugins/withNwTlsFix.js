@@ -1,71 +1,57 @@
 /**
- * withNwTlsFix.js
+ * Expo config plugin that calls nw_tls_create_options() at the start of
+ * application:didFinishLaunchingWithOptions:, before RevenueCat or any
+ * URLSession is configured.
  *
- * Expo config plugin that injects nw_tls_create_options() into the iOS
- * AppDelegate BEFORE any URLSessionConfiguration or Purchases.configure()
- * is called.
+ * Why: Network.framework bug on iOS 26/27 (Xcode 26 builds) can abort when the
+ * TLS stack is first initialised lazily. Warming it early avoids the crash.
+ * Ref: Apple Developer Forums thread 787365.
  *
- * Root cause: Apple bug in Network.framework on iOS 26/27 built with Xcode 26
- * causes URLSessionConfiguration init to crash (EXC_CRASH SIGABRT) when the
- * TLS stack has not been initialised yet. RevenueCat's Purchases.configure()
- * triggers this. Calling nw_tls_create_options() early warm-starts the TLS
- * stack and prevents the crash.
- *
- * References:
- *   - Apple Developer Forums thread 787365 (Quinn "The Eskimo!" / Apple DTS)
- *   - RevenueCat iOS 26 crash workaround docs
+ * Handles both Swift (Expo SDK 53+ template) and Objective-C AppDelegates.
  */
-
 const { withAppDelegate } = require('@expo/config-plugins');
 
-const withNwTlsFix = (config) => {
-  return withAppDelegate(config, (config) => {
-    const contents = config.modResults.contents;
+function insertAfterLastImport(contents, importRegex, importLine) {
+  const matches = [...contents.matchAll(importRegex)];
+  if (matches.length === 0) return importLine + '\n' + contents;
+  const last = matches[matches.length - 1];
+  const end = last.index + last[0].length;
+  return contents.slice(0, end) + '\n' + importLine + contents.slice(end);
+}
 
-    // ── 1. Add #import <Network/Network.h> after the last existing #import ──
-    const importLine = '#import <Network/Network.h>';
+function injectAtMethodStart(contents, markerRegex, callLine) {
+  const match = markerRegex.exec(contents);
+  if (!match) {
+    throw new Error('[withNwTlsFix] didFinishLaunchingWithOptions not found in AppDelegate');
+  }
+  const braceIdx = contents.indexOf('{', match.index);
+  return contents.slice(0, braceIdx + 1) + '\n    ' + callLine + contents.slice(braceIdx + 1);
+}
 
-    if (!contents.includes(importLine)) {
-      // Insert after the last #import line
-      const lastImportIdx = contents.lastIndexOf('#import ');
-      if (lastImportIdx !== -1) {
-        const endOfLine = contents.indexOf('\n', lastImportIdx);
-        config.modResults.contents =
-          contents.slice(0, endOfLine + 1) +
-          importLine + '\n' +
-          contents.slice(endOfLine + 1);
-      } else {
-        // Fallback: prepend at the top
-        config.modResults.contents = importLine + '\n' + contents;
-      }
+const withNwTlsFix = (config) =>
+  withAppDelegate(config, (config) => {
+    let contents = config.modResults.contents;
+    if (contents.includes('nw_tls_create_options()')) return config;
+
+    if (config.modResults.language === 'swift') {
+      contents = insertAfterLastImport(contents, /^import [^\n]+$/gm, 'import Network');
+      contents = injectAtMethodStart(
+        contents,
+        /func application\(\s*_ application: UIApplication,\s*didFinishLaunchingWithOptions/,
+        '_ = nw_tls_create_options()'
+      );
+    } else {
+      contents = insertAfterLastImport(contents, /^#import [^\n]+$/gm, '#import <Network/Network.h>');
+      contents = injectAtMethodStart(
+        contents,
+        /application:\(UIApplication \*\)application didFinishLaunchingWithOptions:/,
+        'nw_tls_create_options();'
+      );
     }
 
-    // Work with the (possibly updated) contents for the next injection
-    const updated = config.modResults.contents;
-
-    // ── 2. Inject nw_tls_create_options() at the start of didFinishLaunching ──
-    const callLine = '  nw_tls_create_options();';
-
-    if (!updated.includes('nw_tls_create_options()')) {
-      // Match the opening of application:didFinishLaunchingWithOptions:
-      const marker =
-        'application:(UIApplication *)application didFinishLaunchingWithOptions:';
-
-      const markerIdx = updated.indexOf(marker);
-      if (markerIdx !== -1) {
-        // Find the opening brace { of the method body
-        const braceIdx = updated.indexOf('{', markerIdx);
-        if (braceIdx !== -1) {
-          config.modResults.contents =
-            updated.slice(0, braceIdx + 1) +
-            '\n' + callLine +
-            updated.slice(braceIdx + 1);
-        }
-      }
-    }
-
+    config.modResults.contents = contents;
     return config;
   });
-};
 
 module.exports = withNwTlsFix;
+module.exports._test = { insertAfterLastImport, injectAtMethodStart };
