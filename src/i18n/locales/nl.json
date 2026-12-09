@@ -10,7 +10,7 @@
     "premium_active": "Premium Actief",
     "renews": "Verlengt:",
     "free_plan": "Gratis Plan",
-    "free_description": "1 gratis AI-lezing per dag. Upgrade voor onbeperkte lezingen, premium leggingen en geen advertenties.",
+    "free_description": "1 gratis AI-lezing per dag. Upgrade voor maximaal 12 lezingen per dag, premium leggingen en geen advertenties.",
     "manage_subscription": "Abonnement beheren",
     "version": "Versie"
   },
@@ -81,7 +81,7 @@
     "title": "TaroCarta Premium ontgrendelen",
     "subtitle": "Volledige toegang tot elke kaart, spread en AI-lezing",
     "features": [
-      "Onbeperkte AI-lezingen, zonder wachten",
+      "Tot 12 AI-lezingen per dag",
       "Nooit advertenties",
       "Keltisch Kruis & Relatielegging",
       "Lezingen afgestemd op de maanfase",
@@ -96,7 +96,14 @@
     "privacy_policy": "Privacybeleid",
     "terms_of_use": "Gebruiksvoorwaarden",
     "restore_success": "Je aankopen zijn hersteld.",
-    "terms_android": "Automatisch verlengd tenzij 24 uur voor afloop opgezegd. Beheren via Google Play-abonnementen."
+    "terms_android": "Automatisch verlengd tenzij 24 uur voor afloop opgezegd. Beheren via Google Play-abonnementen.",
+    "plan_monthly": "Maandelijks",
+    "plan_quarterly": "3 maanden",
+    "plan_annual": "Jaarlijks",
+    "per_month": "{{price}} / maand",
+    "save": "BESPAAR {{pct}}%",
+    "best_value": "BESTE KEUZE",
+    "prices_unavailable": "Prijzen konden niet worden geladen. Controleer je verbinding en probeer het opnieuw."
   },
   "errors": {
     "ai_failed": "Kan het orakel niet bereiken. Probeer het opnieuw.",
@@ -104,7 +111,9 @@
     "generic": "Er is iets misgegaan. Probeer het opnieuw.",
     "retry": "Opnieuw proberen",
     "boundary_title": "De sterren zijn bewolkt",
-    "share_unavailable": "Delen is niet beschikbaar op dit apparaat."
+    "share_unavailable": "Delen is niet beschikbaar op dit apparaat.",
+    "premium_limit": "Je hebt je 12 lezingen van vandaag gebruikt. Morgen kun je weer verder.",
+    "title": "Fout"
   },
   "accessibility": {
     "card_face_down": "Omgekeerde tarotkaart. Tik om te onthullen.",
@@ -444,7 +453,7 @@
   },
   "locked": {
     "title": "Je gratis lezing van vandaag is gebruikt",
-    "subtitle": "Premium geeft onbeperkte AI-lezingen zonder advertenties",
+    "subtitle": "Premium geeft tot 12 AI-lezingen per dag zonder advertenties",
     "cta": "Ontgrendel met Premium",
     "come_back": "of kom morgen terug voor je volgende gratis lezing",
     "teaser_1": "Je kaarten wijzen op een keerpunt dat al een tijd stil aan het groeien is. Wat als vertraging voelde, was eigenlijk voorbereiding.",

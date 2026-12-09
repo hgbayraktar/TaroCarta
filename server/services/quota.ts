@@ -53,6 +53,20 @@ export function grantRewardBonus(installId: string, transactionId: string, now =
   return true;
 }
 
+/**
+ * Premium fair-use cap, keyed by the RevenueCat user so rotating install ids cannot raise it.
+ * The app's paywall and locale texts promise this number; change them together.
+ */
+export const PREMIUM_READINGS_PER_DAY = 12;
+
+export function premiumAllowed(rcUser: string, now = new Date()): boolean {
+  return usedToday(`premium:${rcUser}`, now) < PREMIUM_READINGS_PER_DAY;
+}
+
+export function recordPremiumUse(rcUser: string, now = new Date()): void {
+  recordUse(`premium:${rcUser}`, now);
+}
+
 /** Whether a free reading is allowed for this install on this network today. */
 export function freeAllowed(installId: string, ip: string, now = new Date()): boolean {
   const allowance = FREE_AI_READINGS_PER_DAY + usedToday(`bonus:${installId}`, now);

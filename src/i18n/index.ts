@@ -50,19 +50,34 @@ function resolveInitialLanguage(): SupportedLanguage {
   return isSupported(stored) ? stored : detectDeviceLanguage();
 }
 
-/** Applies layout direction. Returns true when the change needs an app restart to take effect. */
+/**
+ * Stores the layout direction natively. RTL only takes effect after the JS app reloads, so this
+ * returns true when a reload is needed. expo-localization's supportsRTL is off on purpose: it
+ * resets the direction to the device locale on every launch, overriding the in-app choice.
+ */
 function applyDirection(code: SupportedLanguage): boolean {
   const shouldBeRTL = isRTLLanguage(code);
   I18nManager.allowRTL(shouldBeRTL);
-  if (I18nManager.isRTL !== shouldBeRTL) {
-    I18nManager.forceRTL(shouldBeRTL);
-    return true;
+  I18nManager.forceRTL(shouldBeRTL);
+  return I18nManager.isRTL !== shouldBeRTL;
+}
+
+/** Reloads the JS app so a new layout direction applies at once. */
+export async function reloadForDirection(): Promise<void> {
+  try {
+    const Updates = await import('expo-updates');
+    await Updates.reloadAsync();
+  } catch {
+    // reload unavailable (e.g. Expo Go): the direction applies on the next launch
   }
-  return false;
 }
 
 const initialLanguage = resolveInitialLanguage();
-applyDirection(initialLanguage);
+// The device language decides the first launch; reload once so RTL layout is right from the start.
+if (applyDirection(initialLanguage) && getString(STORAGE_KEYS.rtlReloaded) !== initialLanguage) {
+  setString(STORAGE_KEYS.rtlReloaded, initialLanguage);
+  void reloadForDirection();
+}
 
 void i18n.use(initReactI18next).init({
   resources: {
@@ -80,11 +95,16 @@ void i18n.use(initReactI18next).init({
   interpolation: { escapeValue: false },
 });
 
-/** Changes and persists the app language. Returns true when a restart is required for RTL/LTR. */
-export async function changeAppLanguage(code: SupportedLanguage): Promise<boolean> {
+/** Changes and persists the app language; reloads the app when the text direction flips. */
+export async function changeAppLanguage(code: SupportedLanguage, reload = true): Promise<void> {
   setString(STORAGE_KEYS.language, code);
   await i18n.changeLanguage(code);
-  return applyDirection(code);
+  if (applyDirection(code) && reload) await reloadForDirection();
+}
+
+/** Reloads when the stored direction differs from the running layout (e.g. after onboarding). */
+export async function ensureDirection(): Promise<void> {
+  if (applyDirection(currentLanguage())) await reloadForDirection();
 }
 
 export function currentLanguage(): SupportedLanguage {

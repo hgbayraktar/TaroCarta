@@ -4,7 +4,7 @@ import { z } from 'zod';
 import { interpretCards } from '../services/claudeService';
 import { requireApiSecret } from '../middleware/auth';
 import { cardNameFromId } from '../data/cards';
-import { freeAllowed, isPremium, recordFreeUse } from '../services/quota';
+import { freeAllowed, isPremium, premiumAllowed, recordFreeUse, recordPremiumUse } from '../services/quota';
 
 const INSTALL_ID_PATTERN = /^[A-Za-z0-9$_:.-]{8,100}$/;
 
@@ -133,13 +133,18 @@ aiRouter.post(
       res.status(429).json({ error: 'Daily free reading used', code: 'free_limit' });
       return;
     }
+    if (premium && !premiumAllowed(rcUser)) {
+      res.status(429).json({ error: 'Daily premium readings used', code: 'premium_limit' });
+      return;
+    }
 
     try {
       const interpretation = await interpretCards({
         ...parsed,
         moonPhase: premium && 'moonPhase' in parsed ? parsed.moonPhase : undefined,
       });
-      if (!premium) recordFreeUse(installId, ip);
+      if (premium) recordPremiumUse(rcUser);
+      else recordFreeUse(installId, ip);
       res.json({ interpretation });
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Interpretation failed';

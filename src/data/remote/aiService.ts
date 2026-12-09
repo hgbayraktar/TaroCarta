@@ -30,6 +30,13 @@ export interface InterpretResponse {
   interpretation: string;
 }
 
+/** Server says today's premium fair-use readings are used. */
+export class PremiumLimitError extends Error {
+  constructor() {
+    super('premium_limit');
+  }
+}
+
 /** Server says today's free AI reading is already used. */
 export class FreeLimitError extends Error {
   constructor() {
@@ -72,6 +79,7 @@ export class AIService {
       if (!response.ok) {
         const error = (await response.json().catch(() => ({}))) as { error?: string; code?: string };
         if (error.code === 'free_limit') throw new FreeLimitError();
+        if (error.code === 'premium_limit') throw new PremiumLimitError();
         throw new Error(error.error ?? 'Interpretation failed');
       }
 

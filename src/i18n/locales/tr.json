@@ -73,7 +73,7 @@
     "premium_active": "Premium Aktif",
     "renews": "Yenileme:",
     "free_plan": "Ücretsiz Plan",
-    "free_description": "Günde 1 ücretsiz yapay zekâ yorumu. Sınırsız yorum, premium açılımlar ve reklamsız deneyim için yükseltin.",
+    "free_description": "Günde 1 ücretsiz yapay zekâ yorumu. Günde 12 yoruma kadar, premium açılımlar ve reklamsız deneyim için yükseltin.",
     "manage_subscription": "Aboneliği Yönet",
     "version": "Sürüm"
   },
@@ -81,7 +81,7 @@
     "title": "TaroCarta Premium'u Aç",
     "subtitle": "Her kart, açılım ve yapay zeka okumasına tam erişim",
     "features": [
-      "Sınırsız yapay zekâ yorumu, beklemek yok",
+      "Her gün 12 yapay zekâ yorumuna kadar",
       "Hiç reklam yok",
       "Kelt Haçı ve İlişki açılımları",
       "Ay fazına göre kişisel yorumlar",
@@ -96,7 +96,14 @@
     "privacy_policy": "Gizlilik Politikası",
     "terms_of_use": "Kullanım Koşulları",
     "restore_success": "Satın alımlarınız geri yüklendi.",
-    "terms_android": "Abonelik, mevcut dönemin bitiminden en az 24 saat önce iptal edilmezse otomatik yenilenir. Google Play aboneliklerinden yönetebilirsiniz."
+    "terms_android": "Abonelik, mevcut dönemin bitiminden en az 24 saat önce iptal edilmezse otomatik yenilenir. Google Play aboneliklerinden yönetebilirsiniz.",
+    "plan_monthly": "Aylık",
+    "plan_quarterly": "3 aylık",
+    "plan_annual": "Yıllık",
+    "per_month": "{{price}} / ay",
+    "save": "%{{pct}} TASARRUF",
+    "best_value": "EN AVANTAJLI",
+    "prices_unavailable": "Fiyatlar yüklenemedi. Lütfen bağlantını kontrol edip tekrar dene."
   },
   "errors": {
     "ai_failed": "Kâhine ulaşılamadı. Lütfen tekrar deneyin.",
@@ -104,7 +111,9 @@
     "generic": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
     "retry": "Tekrar Dene",
     "boundary_title": "Yıldızlar bulutlandı",
-    "share_unavailable": "Bu cihazda paylaşım kullanılamıyor."
+    "share_unavailable": "Bu cihazda paylaşım kullanılamıyor.",
+    "premium_limit": "Bugünkü 12 yorum hakkını kullandın. Yeni yorumlar yarın açılır.",
+    "title": "Hata"
   },
   "accessibility": {
     "card_face_down": "Yüzü kapalı tarot kartı. Açmak için dokunun.",
@@ -444,7 +453,7 @@
   },
   "locked": {
     "title": "Bugünkü ücretsiz yorumunu kullandın",
-    "subtitle": "Premium ile sınırsız ve reklamsız yapay zekâ yorumu",
+    "subtitle": "Premium ile günde 12 reklamsız yapay zekâ yorumuna kadar",
     "cta": "Premium'la Kilidi Aç",
     "come_back": "ya da yarın yeni ücretsiz yorumun için tekrar gel",
     "teaser_1": "Çektiğin kartlar bir süredir sessizce olgunlaşan bir dönüm noktasına işaret ediyor. Gecikme gibi görünen şey aslında bir hazırlıktı.",

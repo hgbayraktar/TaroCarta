@@ -23,7 +23,7 @@ import { showInterstitialBeforeReading } from '@services/interstitialAd';
 import { showRewardedAd, isRewardedAvailable } from '@services/rewardedAd';
 import { getInstallId } from '@services/purchaseService';
 import { shareViewAsImage } from '@services/shareImage';
-import { FreeLimitError } from '@data/remote/aiService';
+import { FreeLimitError, PremiumLimitError } from '@data/remote/aiService';
 import { AdBanner } from '@components/ui/AdBanner';
 import { ScreenErrorBoundary } from '@components/ui/ScreenErrorBoundary';
 
@@ -150,7 +150,7 @@ export default function SpreadsScreen() {
         consumeReading();
         setLocked(true);
       } else {
-        setError(t('errors.ai_failed'));
+        setError(t(e instanceof PremiumLimitError ? 'errors.premium_limit' : 'errors.ai_failed'));
       }
     } finally {
       setIsLoadingAI(false);

@@ -73,7 +73,7 @@
     "premium_active": "Premium Active",
     "renews": "Renews",
     "free_plan": "Free Plan",
-    "free_description": "1 free AI reading per day. Upgrade for unlimited readings, premium spreads and no ads.",
+    "free_description": "1 free AI reading per day. Upgrade for up to 12 readings a day, premium spreads and no ads.",
     "manage_subscription": "Manage Subscription",
     "version": "Version"
   },
@@ -81,7 +81,7 @@
     "title": "Unlock TaroCarta Premium",
     "subtitle": "Full access to every card, spread, and AI reading",
     "features": [
-      "Unlimited AI readings, no waiting",
+      "Up to 12 AI readings every day",
       "No ads, ever",
       "Celtic Cross & Relationship spreads",
       "Readings tuned to the current moon phase",
@@ -96,7 +96,14 @@
     "privacy_policy": "Privacy Policy",
     "terms_of_use": "Terms of Use",
     "restore_success": "Your purchases have been restored.",
-    "terms_android": "Subscription auto-renews unless cancelled at least 24 hours before the end of the current period. Manage in Google Play subscriptions."
+    "terms_android": "Subscription auto-renews unless cancelled at least 24 hours before the end of the current period. Manage in Google Play subscriptions.",
+    "plan_monthly": "Monthly",
+    "plan_quarterly": "3 months",
+    "plan_annual": "Yearly",
+    "per_month": "{{price}} / month",
+    "save": "SAVE {{pct}}%",
+    "best_value": "BEST VALUE",
+    "prices_unavailable": "Prices could not be loaded. Please check your connection and try again."
   },
   "errors": {
     "ai_failed": "Could not connect to the oracle. Please try again.",
@@ -104,7 +111,9 @@
     "generic": "Something went wrong. Please try again.",
     "retry": "Try Again",
     "boundary_title": "The stars are clouded",
-    "share_unavailable": "Sharing is not available on this device."
+    "share_unavailable": "Sharing is not available on this device.",
+    "premium_limit": "You've used today's 12 readings. New readings open tomorrow.",
+    "title": "Error"
   },
   "accessibility": {
     "card_face_down": "Face-down tarot card. Tap to reveal.",
@@ -444,7 +453,7 @@
   },
   "locked": {
     "title": "Today's free reading is used",
-    "subtitle": "Premium unlocks unlimited, ad-free AI readings",
+    "subtitle": "Premium gives you up to 12 ad-free AI readings a day",
     "cta": "Unlock with Premium",
     "come_back": "or come back tomorrow for your next free reading",
     "teaser_1": "The cards you drew point to a turning point that has been quietly building for a while. What felt like a delay was in fact preparation.",

@@ -103,6 +103,30 @@ export async function syncCustomerInfo() {
   }
 }
 
+export interface StorePrice {
+  /** Localized price with currency, as the store charges it. */
+  priceString: string;
+  price: number;
+  currencyCode: string;
+}
+
+/** Store prices by product id from the current offering; empty when the store is unreachable. */
+export async function getPlanPrices(): Promise<Record<string, StorePrice>> {
+  const Purchases = await getRC();
+  if (!Purchases) return {};
+  try {
+    const offerings = await Purchases.getOfferings();
+    const prices: Record<string, StorePrice> = {};
+    for (const pkg of offerings.current?.availablePackages ?? []) {
+      const { identifier, priceString, price, currencyCode } = pkg.product;
+      prices[identifier] = { priceString, price, currencyCode };
+    }
+    return prices;
+  } catch {
+    return {};
+  }
+}
+
 export async function purchasePlan(revenueCatId: string): Promise<boolean> {
   const Purchases = await getRC();
   if (!Purchases) {

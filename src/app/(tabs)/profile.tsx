@@ -81,10 +81,7 @@ export default function SettingsScreen() {
   async function handleLanguageChange(code: SupportedLanguage) {
     if (code === i18n.language) return;
     await Haptics.selectionAsync();
-    const needsRestart = await changeAppLanguage(code);
-    if (needsRestart) {
-      Alert.alert('', t('settings.restart_required'));
-    }
+    await changeAppLanguage(code);
     if (reminderEnabled) {
       await scheduleDailyReminder(t('notification.daily_title'), t('notification.daily_body'));
     }
@@ -156,7 +153,7 @@ export default function SettingsScreen() {
                 </MysticText>
                 {activePlan && (
                   <MysticText variant="muted" size="sm" className="text-center">
-                    {activePlan.priceUSD} / {activePlan.period}
+                    {t(activePlan.labelKey)}
                   </MysticText>
                 )}
                 {expiresAt && (

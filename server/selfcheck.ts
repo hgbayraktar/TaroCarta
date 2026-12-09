@@ -4,7 +4,7 @@ import { FREE_AI_READINGS_PER_DAY, FREE_PER_IP_PER_DAY, freeAllowed, isPremium, 
 import { stripMarkdown } from './services/claudeService';
 import { generateKeyPairSync, createSign } from 'node:crypto';
 import { verifyRewardQuery } from './services/adReward';
-import { grantRewardBonus, MAX_REWARDED_PER_DAY } from './services/quota';
+import { grantRewardBonus, MAX_REWARDED_PER_DAY, PREMIUM_READINGS_PER_DAY, premiumAllowed, recordPremiumUse } from './services/quota';
 
 async function main() {
   const day1 = new Date('2026-12-09T10:00:00Z');
@@ -49,6 +49,14 @@ async function main() {
   assert.equal(freeAllowed('reward-user', '7.7.7.7', day1), true, 'bonus allows one more');
   for (let i = 1; i < MAX_REWARDED_PER_DAY; i++) grantRewardBonus('reward-user', `tx-b${i}`, day1);
   assert.equal(grantRewardBonus('reward-user', 'tx-over', day1), false, 'daily bonus cap');
+
+  // Premium fair-use cap follows the RevenueCat user, whatever install id is sent.
+  for (let i = 0; i < PREMIUM_READINGS_PER_DAY; i++) {
+    assert.equal(premiumAllowed('rc-user-1', day1), true);
+    recordPremiumUse('rc-user-1', day1);
+  }
+  assert.equal(premiumAllowed('rc-user-1', day1), false, 'premium daily cap');
+  assert.equal(premiumAllowed('rc-user-1', day2), true, 'premium cap resets next day');
 
   const md = '# İşinizle İlgili\n\n**Geçmiş:** Beş *önemli* kart.\n- madde\n\n\n\nSon.';
   assert.equal(stripMarkdown(md), 'Geçmiş: Beş önemli kart.\nmadde\n\nSon.');

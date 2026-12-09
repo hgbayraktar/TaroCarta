@@ -10,7 +10,7 @@
     "premium_active": "Premium Aktiv",
     "renews": "Verlängert sich:",
     "free_plan": "Kostenloser Plan",
-    "free_description": "1 kostenlose KI-Deutung pro Tag. Upgrade für unbegrenzte Deutungen, Premium-Legungen und keine Werbung.",
+    "free_description": "1 kostenlose KI-Deutung pro Tag. Upgrade für bis zu 12 Deutungen täglich, Premium-Legungen und keine Werbung.",
     "manage_subscription": "Abonnement verwalten",
     "version": "Version"
   },
@@ -81,7 +81,7 @@
     "title": "TaroCarta Premium freischalten",
     "subtitle": "Voller Zugang zu jeder Karte, Spread und KI-Lesung",
     "features": [
-      "Unbegrenzte KI-Deutungen ohne Warten",
+      "Bis zu 12 KI-Deutungen jeden Tag",
       "Niemals Werbung",
       "Keltisches Kreuz & Beziehungslegung",
       "Deutungen passend zur Mondphase",
@@ -96,7 +96,14 @@
     "privacy_policy": "Datenschutzrichtlinie",
     "terms_of_use": "Nutzungsbedingungen",
     "restore_success": "Deine Käufe wurden wiederhergestellt.",
-    "terms_android": "Automatisch verlängert, sofern nicht mindestens 24 Stunden vor Ende des Zeitraums gekündigt. Verwalten unter Google Play-Abos."
+    "terms_android": "Automatisch verlängert, sofern nicht mindestens 24 Stunden vor Ende des Zeitraums gekündigt. Verwalten unter Google Play-Abos.",
+    "plan_monthly": "Monatlich",
+    "plan_quarterly": "3 Monate",
+    "plan_annual": "Jährlich",
+    "per_month": "{{price}} / Monat",
+    "save": "{{pct}} % SPAREN",
+    "best_value": "BESTER WERT",
+    "prices_unavailable": "Preise konnten nicht geladen werden. Bitte prüfe deine Verbindung und versuche es erneut."
   },
   "errors": {
     "ai_failed": "Das Orakel konnte nicht erreicht werden. Bitte versuchen Sie es erneut.",
@@ -104,7 +111,9 @@
     "generic": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
     "retry": "Erneut versuchen",
     "boundary_title": "Die Sterne sind verhangen",
-    "share_unavailable": "Teilen ist auf diesem Gerät nicht verfügbar."
+    "share_unavailable": "Teilen ist auf diesem Gerät nicht verfügbar.",
+    "premium_limit": "Du hast heute alle 12 Deutungen genutzt. Morgen gibt es neue.",
+    "title": "Fehler"
   },
   "accessibility": {
     "card_face_down": "Verdeckte Tarotkarte. Tippen zum Enthüllen.",
@@ -444,7 +453,7 @@
   },
   "locked": {
     "title": "Deine kostenlose Deutung für heute ist verbraucht",
-    "subtitle": "Mit Premium: unbegrenzte KI-Deutungen ohne Werbung",
+    "subtitle": "Mit Premium: bis zu 12 werbefreie KI-Deutungen pro Tag",
     "cta": "Mit Premium freischalten",
     "come_back": "oder komm morgen für deine nächste kostenlose Deutung wieder",
     "teaser_1": "Deine Karten zeigen auf einen Wendepunkt, der sich schon länger still vorbereitet. Was sich wie Verzögerung anfühlte, war in Wahrheit Vorbereitung.",

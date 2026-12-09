@@ -1,38 +1,18 @@
 export interface Plan {
   id: 'monthly' | 'quarterly' | 'annual';
   revenueCatId: string;
-  priceUSD: string;
-  period: string;
-  perMonthUSD: string;
-  savingsPct?: number;
+  /** Billing period length; used to show a per-month price and the saving against monthly. */
+  months: number;
+  /** i18n key of the plan name. */
+  labelKey: string;
   highlighted?: boolean;
 }
 
+// Prices come from the store at runtime (localized, with the right currency); never hardcode them.
 export const PLANS: Plan[] = [
-  {
-    id: 'monthly',
-    revenueCatId: 'tarocarta_monthly',
-    priceUSD: '$4.99',
-    period: 'month',
-    perMonthUSD: '$4.99',
-  },
-  {
-    id: 'quarterly',
-    revenueCatId: 'tarocarta_quarterly',
-    priceUSD: '$9.99',
-    period: '3 months',
-    perMonthUSD: '$3.33',
-    savingsPct: 33,
-  },
-  {
-    id: 'annual',
-    revenueCatId: 'tarocarta_annual',
-    priceUSD: '$19.99',
-    period: 'year',
-    perMonthUSD: '$1.67',
-    savingsPct: 67,
-    highlighted: true,
-  },
+  { id: 'monthly', revenueCatId: 'tarocarta_monthly', months: 1, labelKey: 'paywall.plan_monthly' },
+  { id: 'quarterly', revenueCatId: 'tarocarta_quarterly', months: 3, labelKey: 'paywall.plan_quarterly' },
+  { id: 'annual', revenueCatId: 'tarocarta_annual', months: 12, labelKey: 'paywall.plan_annual', highlighted: true },
 ];
 
 export const FREE_LIMITS = {
@@ -41,3 +21,4 @@ export const FREE_LIMITS = {
   /** Extra readings per day from rewarded ads; must match MAX_REWARDED_PER_DAY on the server. */
   rewardedPerDay: 2,
 };
+

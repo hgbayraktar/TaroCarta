@@ -32,12 +32,7 @@
           "delayAppMeasurementInit": true
         }
       ],
-      [
-        "expo-localization",
-        {
-          "supportsRTL": true
-        }
-      ],
+      "expo-localization",
       "expo-sqlite",
       "expo-sharing",
       "expo-secure-store"

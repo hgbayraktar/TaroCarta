@@ -10,7 +10,7 @@
     "premium_active": "Premium Actif",
     "renews": "Renouvellement :",
     "free_plan": "Plan Gratuit",
-    "free_description": "1 lecture IA gratuite par jour. Passez à Premium pour des lectures illimitées, des tirages premium et zéro publicité.",
+    "free_description": "1 lecture IA gratuite par jour. Passez à Premium pour jusqu’à 12 lectures par jour, des tirages premium et zéro publicité.",
     "manage_subscription": "Gérer l'abonnement",
     "version": "Version"
   },
@@ -81,7 +81,7 @@
     "title": "Débloquer TaroCarta Premium",
     "subtitle": "Accès complet à chaque carte, tirage et lecture IA",
     "features": [
-      "Lectures IA illimitées, sans attente",
+      "Jusqu’à 12 lectures IA chaque jour",
       "Aucune publicité",
       "Croix celtique et tirage Relation",
       "Lectures accordées à la phase de la lune",
@@ -96,7 +96,14 @@
     "privacy_policy": "Politique de confidentialité",
     "terms_of_use": "Conditions d'utilisation",
     "restore_success": "Vos achats ont été restaurés.",
-    "terms_android": "Renouvellement automatique sauf annulation 24h avant la fin de la période. Gérer dans les abonnements Google Play."
+    "terms_android": "Renouvellement automatique sauf annulation 24h avant la fin de la période. Gérer dans les abonnements Google Play.",
+    "plan_monthly": "Mensuel",
+    "plan_quarterly": "3 mois",
+    "plan_annual": "Annuel",
+    "per_month": "{{price}} / mois",
+    "save": "−{{pct}} %",
+    "best_value": "MEILLEURE OFFRE",
+    "prices_unavailable": "Impossible de charger les prix. Vérifiez votre connexion et réessayez."
   },
   "errors": {
     "ai_failed": "Impossible de contacter l'oracle. Veuillez réessayer.",
@@ -104,7 +111,9 @@
     "generic": "Une erreur s'est produite. Veuillez réessayer.",
     "retry": "Réessayer",
     "boundary_title": "Les étoiles sont voilées",
-    "share_unavailable": "Le partage n'est pas disponible sur cet appareil."
+    "share_unavailable": "Le partage n'est pas disponible sur cet appareil.",
+    "premium_limit": "Vous avez utilisé vos 12 lectures du jour. De nouvelles lectures seront disponibles demain.",
+    "title": "Erreur"
   },
   "accessibility": {
     "card_face_down": "Carte de tarot face cachée. Touchez pour révéler.",
@@ -444,7 +453,7 @@
   },
   "locked": {
     "title": "Votre lecture gratuite du jour est utilisée",
-    "subtitle": "Premium débloque des lectures IA illimitées et sans publicité",
+    "subtitle": "Premium offre jusqu’à 12 lectures IA sans publicité par jour",
     "cta": "Débloquer avec Premium",
     "come_back": "ou revenez demain pour votre prochaine lecture gratuite",
     "teaser_1": "Vos cartes annoncent un tournant qui se prépare en silence depuis un moment. Ce qui ressemblait à un retard était en réalité une préparation.",

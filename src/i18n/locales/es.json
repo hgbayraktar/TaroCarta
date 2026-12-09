@@ -73,7 +73,7 @@
     "premium_active": "Premium activo",
     "renews": "Se renueva",
     "free_plan": "Plan gratuito",
-    "free_description": "1 lectura gratis con IA al día. Hazte Premium para lecturas ilimitadas, tiradas premium y sin anuncios.",
+    "free_description": "1 lectura gratis con IA al día. Hazte Premium para hasta 12 lecturas al día, tiradas premium y sin anuncios.",
     "manage_subscription": "Gestionar suscripción",
     "version": "Versión"
   },
@@ -81,7 +81,7 @@
     "title": "Desbloquea TaroCarta Premium",
     "subtitle": "Acceso completo a todas las cartas, tiradas y lecturas con IA",
     "features": [
-      "Lecturas con IA ilimitadas, sin esperas",
+      "Hasta 12 lecturas con IA cada día",
       "Sin anuncios, nunca",
       "Tiradas de Cruz Celta y Relación",
       "Lecturas en sintonía con la fase lunar",
@@ -96,7 +96,14 @@
     "terms_android": "La suscripción se renueva automáticamente salvo que se cancele al menos 24 horas antes del final del periodo actual. Gestiónala en Suscripciones de Google Play.",
     "privacy_policy": "Política de privacidad",
     "terms_of_use": "Condiciones de uso",
-    "restore_success": "Tus compras se han restaurado."
+    "restore_success": "Tus compras se han restaurado.",
+    "plan_monthly": "Mensual",
+    "plan_quarterly": "3 meses",
+    "plan_annual": "Anual",
+    "per_month": "{{price}} / mes",
+    "save": "AHORRA {{pct}} %",
+    "best_value": "MEJOR VALOR",
+    "prices_unavailable": "No se pudieron cargar los precios. Revisa tu conexión e inténtalo de nuevo."
   },
   "errors": {
     "ai_failed": "No se pudo conectar con el oráculo. Inténtalo de nuevo.",
@@ -104,7 +111,9 @@
     "generic": "Algo salió mal. Inténtalo de nuevo.",
     "retry": "Reintentar",
     "boundary_title": "Las estrellas están nubladas",
-    "share_unavailable": "No se puede compartir en este dispositivo."
+    "share_unavailable": "No se puede compartir en este dispositivo.",
+    "premium_limit": "Has usado tus 12 lecturas de hoy. Mañana tendrás nuevas lecturas.",
+    "title": "Error"
   },
   "accessibility": {
     "card_face_down": "Carta de tarot boca abajo. Toca para revelarla.",
@@ -444,7 +453,7 @@
   },
   "locked": {
     "title": "Ya usaste tu lectura gratis de hoy",
-    "subtitle": "Premium desbloquea lecturas con IA ilimitadas y sin anuncios",
+    "subtitle": "Premium te da hasta 12 lecturas con IA al día, sin anuncios",
     "cta": "Desbloquear con Premium",
     "come_back": "o vuelve mañana para tu próxima lectura gratis",
     "teaser_1": "Las cartas que sacaste señalan un punto de inflexión que se ha ido gestando en silencio. Lo que parecía un retraso era, en realidad, una preparación.",

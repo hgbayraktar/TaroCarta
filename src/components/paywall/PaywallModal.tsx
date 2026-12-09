@@ -1,5 +1,5 @@
 import { View, Modal, ScrollView, TouchableOpacity, ActivityIndicator, Alert, Linking, Platform } from 'react-native';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 const PRIVACY_POLICY_URL = 'https://tarocarta.com/privacy';
@@ -9,7 +9,7 @@ import { MysticText } from '../ui/MysticText';
 import { GoldButton } from '../ui/GoldButton';
 import { colors } from '../../constants/colors';
 import { PLANS } from '../../constants/plans';
-import { purchasePlan, restorePurchases } from '../../services/purchaseService';
+import { getPlanPrices, purchasePlan, restorePurchases, type StorePrice } from '../../services/purchaseService';
 
 interface PaywallModalProps {
   visible: boolean;
@@ -17,15 +17,25 @@ interface PaywallModalProps {
   onSuccess?: () => void;
 }
 
-const PLAN_LABELS: Record<string, { period: string; badge?: string }> = {
-  monthly: { period: '/month' },
-  quarterly: { period: '/3 mo', badge: 'SAVE 33%' },
-  annual: { period: '/year', badge: 'BEST VALUE' },
-};
+function formatMoney(amount: number, currencyCode: string, locale: string): string {
+  try {
+    return new Intl.NumberFormat(locale, { style: 'currency', currency: currencyCode }).format(amount);
+  } catch {
+    return `${amount.toFixed(2)} ${currencyCode}`;
+  }
+}
 
 export function PaywallModal({ visible, onClose, onSuccess }: PaywallModalProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [selectedId, setSelectedId] = useState<string>('annual');
+  const [prices, setPrices] = useState<Record<string, StorePrice> | null>(null);
+
+  useEffect(() => {
+    if (visible) void getPlanPrices().then(setPrices);
+  }, [visible]);
+
+  const monthlyPrice = prices?.[PLANS[0]!.revenueCatId]?.price;
+  const pricesMissing = prices !== null && Object.keys(prices).length === 0;
   const [loading, setLoading] = useState(false);
   const [restoring, setRestoring] = useState(false);
 
@@ -40,7 +50,7 @@ export function PaywallModal({ visible, onClose, onSuccess }: PaywallModalProps)
         onClose();
       }
     } catch {
-      Alert.alert('Error', t('errors.generic'));
+      Alert.alert(t('errors.title'), t('errors.generic'));
     } finally {
       setLoading(false);
     }
@@ -57,7 +67,7 @@ export function PaywallModal({ visible, onClose, onSuccess }: PaywallModalProps)
         Alert.alert('', t('paywall.restore_none'));
       }
     } catch {
-      Alert.alert('Error', t('errors.generic'));
+      Alert.alert(t('errors.title'), t('errors.generic'));
     } finally {
       setRestoring(false);
     }
@@ -107,9 +117,23 @@ export function PaywallModal({ visible, onClose, onSuccess }: PaywallModalProps)
 
             {/* Plans */}
             <View style={{ gap: 10, marginBottom: 24 }}>
+              {pricesMissing && (
+                <MysticText variant="muted" size="xs" style={{ textAlign: 'center' }}>
+                  {t('paywall.prices_unavailable')}
+                </MysticText>
+              )}
               {PLANS.map((plan) => {
-                const meta = PLAN_LABELS[plan.id]!;
+                const store = prices?.[plan.revenueCatId];
                 const isSelected = selectedId === plan.id;
+                const savingPct =
+                  store && monthlyPrice && plan.months > 1
+                    ? Math.round((1 - store.price / (monthlyPrice * plan.months)) * 100)
+                    : 0;
+                const badge = plan.highlighted
+                  ? t('paywall.best_value')
+                  : savingPct > 0
+                    ? t('paywall.save', { pct: savingPct })
+                    : null;
                 return (
                   <TouchableOpacity
                     key={plan.id}
@@ -150,14 +174,19 @@ export function PaywallModal({ visible, onClose, onSuccess }: PaywallModalProps)
                       </View>
                       <View>
                         <MysticText variant={isSelected ? 'gold' : 'body'} size="sm">
-                          {plan.priceUSD}{meta.period}
+                          {t(plan.labelKey)}
+                          {store ? ` · ${store.priceString}` : ''}
                         </MysticText>
-                        <MysticText variant="muted" size="xs">
-                          {plan.perMonthUSD}/month
-                        </MysticText>
+                        {store && plan.months > 1 && (
+                          <MysticText variant="muted" size="xs">
+                            {t('paywall.per_month', {
+                              price: formatMoney(store.price / plan.months, store.currencyCode, i18n.language),
+                            })}
+                          </MysticText>
+                        )}
                       </View>
                     </View>
-                    {meta.badge && (
+                    {badge && (
                       <View
                         style={{
                           backgroundColor: colors.gold,
@@ -171,7 +200,7 @@ export function PaywallModal({ visible, onClose, onSuccess }: PaywallModalProps)
                           size="xs"
                           style={{ color: colors.background, fontFamily: 'Lato_700Bold' }}
                         >
-                          {meta.badge}
+                          {badge}
                         </MysticText>
                       </View>
                     )}

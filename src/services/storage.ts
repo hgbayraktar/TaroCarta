@@ -10,6 +10,7 @@ export const STORAGE_KEYS = {
   streakLastDay: 'streak_last_day',
   streakCount: 'streak_count',
   streakBest: 'streak_best',
+  rtlReloaded: 'rtl_reloaded',
 } as const;
 
 type StorageKey = (typeof STORAGE_KEYS)[keyof typeof STORAGE_KEYS];

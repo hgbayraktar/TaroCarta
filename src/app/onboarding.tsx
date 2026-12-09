@@ -1,4 +1,4 @@
-import { View, TouchableOpacity, Platform, Alert, ScrollView, I18nManager } from 'react-native';
+import { View, TouchableOpacity, Platform, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { useEffect, useState } from 'react';
@@ -22,7 +22,7 @@ import {
   LANGUAGE_OPTIONS,
   changeAppLanguage,
   currentLanguage,
-  isRTLLanguage,
+  ensureDirection,
   type SupportedLanguage,
 } from '../i18n';
 
@@ -99,7 +99,8 @@ export default function OnboardingScreen() {
   async function handleSelectLanguage(code: SupportedLanguage) {
     await Haptics.selectionAsync();
     setLanguage(code);
-    await changeAppLanguage(code);
+    // Text direction switches when onboarding ends, so the flow is not restarted midway.
+    await changeAppLanguage(code, false);
   }
 
   function handleLanguageContinue() {
@@ -128,9 +129,7 @@ export default function OnboardingScreen() {
     } finally {
       setFinishing(false);
       completeOnboarding();
-      if (I18nManager.isRTL !== isRTLLanguage(language)) {
-        Alert.alert('', t('settings.restart_required'));
-      }
+      void ensureDirection();
     }
   }
 
