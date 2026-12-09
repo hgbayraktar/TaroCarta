@@ -29,7 +29,7 @@ app.use(
 app.use(express.json({ limit: '5kb' }));
 
 app.get('/health', (_req, res) => {
-  res.json({ status: 'ok', version: 4, timestamp: new Date().toISOString() });
+  res.json({ status: 'ok', version: 5, timestamp: new Date().toISOString() });
 });
 
 app.use('/api', aiRouter);
