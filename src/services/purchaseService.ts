@@ -1,3 +1,4 @@
+import { Platform } from 'react-native';
 import { useSubscriptionStore } from '../store/useSubscriptionStore';
 
 const ENTITLEMENT_ID = 'premium';
@@ -21,7 +22,6 @@ export async function initPurchases() {
   const Purchases = await getRC();
   if (!Purchases) return;
 
-  const { Platform } = await import('react-native');
   const apiKey =
     Platform.OS === 'ios'
       ? process.env.EXPO_PUBLIC_RC_IOS_KEY
