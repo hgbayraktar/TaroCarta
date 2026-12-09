@@ -13,12 +13,9 @@ rewardsRouter.get(
     const rawQuery = req.originalUrl.split('?')[1] ?? '';
     try {
       const reward = await verifyRewardCallback(rawQuery);
-      if (!reward) {
-        res.status(400).json({ error: 'Invalid signature' });
-        return;
-      }
-      grantRewardBonus(reward.userId, reward.transactionId);
-      res.json({ ok: true });
+      // AdMob's URL check sends unsigned test requests and needs HTTP 200; unverified calls grant nothing.
+      if (reward) grantRewardBonus(reward.userId, reward.transactionId);
+      res.json({ ok: true, granted: !!reward });
     } catch (err) {
       console.error('[reward] verification failed', err instanceof Error ? err.message : err);
       res.status(500).json({ error: 'Verification unavailable' });
