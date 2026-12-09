@@ -3,6 +3,8 @@
  * Never blocks the reading: on any failure, timeout or missing ad unit it resolves and the
  * reading continues.
  */
+import { Platform } from 'react-native';
+
 const LOAD_TIMEOUT_MS = 8000;
 
 export async function showInterstitialBeforeReading(): Promise<void> {
@@ -11,7 +13,9 @@ export async function showInterstitialBeforeReading(): Promise<void> {
     const mod = await import('react-native-google-mobile-ads');
     const unitId = __DEV__
       ? mod.TestIds.INTERSTITIAL
-      : process.env.EXPO_PUBLIC_ADMOB_IOS_INTERSTITIAL_ID;
+      : Platform.OS === 'android'
+        ? process.env.EXPO_PUBLIC_ADMOB_ANDROID_INTERSTITIAL_ID
+        : process.env.EXPO_PUBLIC_ADMOB_IOS_INTERSTITIAL_ID;
     if (!unitId) return;
 
     await mod.default().initialize();

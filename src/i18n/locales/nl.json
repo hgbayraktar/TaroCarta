@@ -10,7 +10,7 @@
     "premium_active": "Premium Actief",
     "renews": "Verlengt:",
     "free_plan": "Gratis Plan",
-    "free_description": "3 gratis AI-lezingen per dag. Upgrade voor onbeperkte lezingen, premium leggingen en geen advertenties.",
+    "free_description": "1 gratis AI-lezing per dag. Upgrade voor onbeperkte lezingen, premium leggingen en geen advertenties.",
     "manage_subscription": "Abonnement beheren",
     "version": "Versie"
   },
@@ -95,7 +95,8 @@
     "terms": "Automatisch verlengd tenzij 24 uur voor afloop opgezegd. Beheren via App Store-accountinstellingen.",
     "privacy_policy": "Privacybeleid",
     "terms_of_use": "Gebruiksvoorwaarden",
-    "restore_success": "Je aankopen zijn hersteld."
+    "restore_success": "Je aankopen zijn hersteld.",
+    "terms_android": "Automatisch verlengd tenzij 24 uur voor afloop opgezegd. Beheren via Google Play-abonnementen."
   },
   "errors": {
     "ai_failed": "Kan het orakel niet bereiken. Probeer het opnieuw.",
@@ -243,7 +244,7 @@
     "daily_body": "Open TaroCarta voor uw dagelijkse tarotlezing",
     "reminder": "Dagelijkse herinnering",
     "reminder_on": "U wordt elke dag om 9:00 herinnerd",
-    "permission_denied": "Meldingen staan uit. Zet ze aan in iOS-instellingen om je dagelijkse herinnering te ontvangen."
+    "permission_denied": "Meldingen staan uit. Zet ze aan in de instellingen van je toestel om je dagelijkse herinnering te ontvangen."
   },
   "relationship": {
     "title": "Relatielering",

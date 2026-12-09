@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { View } from 'react-native';
+import { Platform, View } from 'react-native';
 import { useSubscriptionStore } from '../../store/useSubscriptionStore';
 import { colors } from '../../constants/colors';
 
@@ -22,7 +22,9 @@ function loadAdMob(): Promise<boolean> {
           BannerAdSizeConst = mod.BannerAdSize;
           bannerUnitId = __DEV__
             ? mod.TestIds.BANNER
-            : (process.env.EXPO_PUBLIC_ADMOB_IOS_BANNER_ID ?? mod.TestIds.BANNER);
+            : ((Platform.OS === 'android'
+                ? process.env.EXPO_PUBLIC_ADMOB_ANDROID_BANNER_ID
+                : process.env.EXPO_PUBLIC_ADMOB_IOS_BANNER_ID) ?? null);
           resolve(true);
         } catch {
           resolve(false);
@@ -44,7 +46,7 @@ export function AdBanner() {
     });
   }, [isPremium]);
 
-  if (isPremium || !adsReady || !BannerAdComp) return null;
+  if (isPremium || !adsReady || !BannerAdComp || !bannerUnitId) return null;
 
   const BannerAd = BannerAdComp;
   return (

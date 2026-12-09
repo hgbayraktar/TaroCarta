@@ -4,13 +4,13 @@ import { z } from 'zod';
 import { interpretCards } from '../services/claudeService';
 import { requireApiSecret } from '../middleware/auth';
 import { cardNameFromId } from '../data/cards';
-import { FREE_AI_READINGS_PER_DAY, isPremium, recordUse, usedToday } from '../services/quota';
+import { freeAllowed, isPremium, recordFreeUse } from '../services/quota';
 
 const INSTALL_ID_PATTERN = /^[A-Za-z0-9$_:.-]{8,100}$/;
 
 export const aiRouter = Router();
 
-const SUPPORTED_LANGUAGES = ['en', 'tr', 'de', 'fr', 'nl', 'ar', 'fa'] as const;
+const SUPPORTED_LANGUAGES = ['en', 'tr', 'de', 'fr', 'nl', 'es', 'ar', 'fa'] as const;
 const SPREAD_TYPES = ['daily', 'single', 'three_card', 'celtic_cross', 'relationship'] as const;
 const CARD_ID_PATTERN = /^(major|wands|cups|swords|pentacles)[-_]\d{2}$/i;
 const SAFE_TEXT_PATTERN = /^[\p{L}\p{N}\s'’&,.()-]+$/u;
@@ -103,10 +103,14 @@ aiRouter.post(
 
     // Older builds send no install id: fall back to the client IP.
     const headerId = req.header('x-install-id');
-    const installId = headerId && INSTALL_ID_PATTERN.test(headerId) ? headerId : `ip:${req.ip ?? 'unknown'}`;
-    const premium = await isPremium(installId, req.header('x-premium') === '1');
+    const ip = req.ip ?? 'unknown';
+    const installId = headerId && INSTALL_ID_PATTERN.test(headerId) ? headerId : `ip:${ip}`;
+    // Premium is checked against the RevenueCat app user id; older builds sent it as the install id.
+    const rcHeader = req.header('x-rc-user');
+    const rcUser = rcHeader && INSTALL_ID_PATTERN.test(rcHeader) ? rcHeader : installId;
+    const premium = await isPremium(rcUser, req.header('x-premium') === '1');
 
-    if (!premium && usedToday(installId) >= FREE_AI_READINGS_PER_DAY) {
+    if (!premium && !freeAllowed(installId, ip)) {
       res.status(429).json({ error: 'Daily free reading used', code: 'free_limit' });
       return;
     }
@@ -116,7 +120,7 @@ aiRouter.post(
         ...parsed,
         moonPhase: premium && 'moonPhase' in parsed ? parsed.moonPhase : undefined,
       });
-      if (!premium) recordUse(installId);
+      if (!premium) recordFreeUse(installId, ip);
       res.json({ interpretation });
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Interpretation failed';

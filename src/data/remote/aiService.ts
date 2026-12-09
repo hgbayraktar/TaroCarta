@@ -22,6 +22,7 @@ export interface InterpretRequest {
 
 export interface InterpretContext {
   installId: string;
+  revenueCatUserId?: string;
   isPremium: boolean;
 }
 
@@ -54,6 +55,7 @@ export class AIService {
       'X-Install-Id': context.installId,
       'X-Premium': context.isPremium ? '1' : '0',
     };
+    if (context.revenueCatUserId) headers['X-RC-User'] = context.revenueCatUserId;
     if (API_SECRET) headers['Authorization'] = `Bearer ${API_SECRET}`;
 
     const controller = new AbortController();

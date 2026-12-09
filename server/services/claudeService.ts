@@ -11,6 +11,7 @@ const LANGUAGE_NAMES: Record<string, string> = {
   de: 'German',
   fr: 'French',
   nl: 'Dutch',
+  es: 'Spanish',
   ar: 'Arabic',
   fa: 'Persian (Farsi)',
 };

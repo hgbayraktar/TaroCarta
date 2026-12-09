@@ -73,7 +73,7 @@
     "premium_active": "Premium Active",
     "renews": "Renews",
     "free_plan": "Free Plan",
-    "free_description": "3 free AI readings per day. Upgrade for unlimited readings, premium spreads and no ads.",
+    "free_description": "1 free AI reading per day. Upgrade for unlimited readings, premium spreads and no ads.",
     "manage_subscription": "Manage Subscription",
     "version": "Version"
   },
@@ -95,7 +95,8 @@
     "terms": "Subscription auto-renews unless cancelled at least 24 hours before the end of the current period. Manage in App Store account settings.",
     "privacy_policy": "Privacy Policy",
     "terms_of_use": "Terms of Use",
-    "restore_success": "Your purchases have been restored."
+    "restore_success": "Your purchases have been restored.",
+    "terms_android": "Subscription auto-renews unless cancelled at least 24 hours before the end of the current period. Manage in Google Play subscriptions."
   },
   "errors": {
     "ai_failed": "Could not connect to the oracle. Please try again.",
@@ -401,7 +402,7 @@
     "daily_body": "Open TaroCarta for your daily tarot reading",
     "reminder": "Daily Reminder",
     "reminder_on": "You'll be reminded at 9:00 AM",
-    "permission_denied": "Notifications are disabled. Enable them in iOS Settings to receive your daily reminder."
+    "permission_denied": "Notifications are disabled. Enable them in your device settings to receive your daily reminder."
   },
   "relationship": {
     "title": "Relationship Reading",

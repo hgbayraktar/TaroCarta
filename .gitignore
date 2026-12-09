@@ -46,3 +46,6 @@ server/.env
 # generated native folders
 /ios
 /android
+
+# Google Play upload key (never commit)
+google-play-service-account.json

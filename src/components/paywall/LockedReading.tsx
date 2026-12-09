@@ -1,5 +1,5 @@
 import { View, StyleSheet } from 'react-native';
-import { BlurView } from 'expo-blur';
+import { LockBlur } from '../ui/LockBlur';
 import { useTranslation } from 'react-i18next';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { MysticText } from '../ui/MysticText';
@@ -30,7 +30,7 @@ export function LockedReading({ onUnlock }: LockedReadingProps) {
             {t('locked.teaser_3')}
           </MysticText>
         </View>
-        <BlurView intensity={28} tint="dark" style={StyleSheet.absoluteFill} />
+        <LockBlur intensity={28} />
         <View style={StyleSheet.absoluteFill} className="items-center justify-center px-6 gap-2">
           <MysticText variant="gold" size="xl">✧</MysticText>
           <MysticText variant="heading" size="md" className="text-center">

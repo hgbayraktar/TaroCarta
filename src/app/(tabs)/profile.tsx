@@ -1,4 +1,4 @@
-import { View, ScrollView, TouchableOpacity, Linking, Alert, TextInput, Switch } from 'react-native';
+import { View, ScrollView, TouchableOpacity, Linking, Alert, TextInput, Switch, Platform } from 'react-native';
 import type { ReactNode } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -24,7 +24,10 @@ import { getBirthCardKey } from '../../utils/numerology';
 import { LANGUAGE_OPTIONS, changeAppLanguage, type SupportedLanguage } from '../../i18n';
 
 const APP_VERSION = Constants.expoConfig?.version ?? '1.0.0';
-const MANAGE_SUB_URL = 'itms-apps://apps.apple.com/account/subscriptions';
+const MANAGE_SUB_URL =
+  Platform.OS === 'android'
+    ? 'https://play.google.com/store/account/subscriptions'
+    : 'itms-apps://apps.apple.com/account/subscriptions';
 const ABOUT_URL = 'https://tarocarta.com';
 const PRIVACY_URL = 'https://tarocarta.com/privacy';
 const TERMS_URL = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';

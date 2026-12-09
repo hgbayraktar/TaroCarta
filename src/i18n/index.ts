@@ -7,11 +7,12 @@ import tr from './locales/tr.json';
 import de from './locales/de.json';
 import fr from './locales/fr.json';
 import nl from './locales/nl.json';
+import es from './locales/es.json';
 import ar from './locales/ar.json';
 import fa from './locales/fa.json';
 import { getString, setString, STORAGE_KEYS } from '../services/storage';
 
-export const SUPPORTED_LANGUAGES = ['en', 'tr', 'de', 'fr', 'nl', 'ar', 'fa'] as const;
+export const SUPPORTED_LANGUAGES = ['en', 'tr', 'de', 'fr', 'nl', 'es', 'ar', 'fa'] as const;
 export type SupportedLanguage = (typeof SUPPORTED_LANGUAGES)[number];
 
 export const LANGUAGE_OPTIONS: { code: SupportedLanguage; label: string; flag: string }[] = [
@@ -22,6 +23,7 @@ export const LANGUAGE_OPTIONS: { code: SupportedLanguage; label: string; flag: s
   { code: 'de', label: 'Deutsch', flag: '🇩🇪' },
   { code: 'fr', label: 'Français', flag: '🇫🇷' },
   { code: 'nl', label: 'Nederlands', flag: '🇳🇱' },
+  { code: 'es', label: 'Español', flag: '🇪🇸' },
 ];
 
 const RTL_LANGUAGES: readonly SupportedLanguage[] = ['ar', 'fa'];
@@ -69,6 +71,7 @@ void i18n.use(initReactI18next).init({
     de: { translation: de },
     fr: { translation: fr },
     nl: { translation: nl },
+    es: { translation: es },
     ar: { translation: ar },
     fa: { translation: fa },
   },

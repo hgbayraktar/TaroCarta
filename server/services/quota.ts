@@ -6,6 +6,12 @@
  */
 
 export const FREE_AI_READINGS_PER_DAY = 1;
+/**
+ * The app's API secret can be extracted from the bundle and install ids can be faked, so free
+ * readings are also capped per network address and across all users: a hard ceiling on daily cost.
+ */
+export const FREE_PER_IP_PER_DAY = 10;
+export const FREE_GLOBAL_PER_DAY = Number(process.env['FREE_GLOBAL_PER_DAY'] ?? 2000);
 const ENTITLEMENT_ID = 'premium';
 const PREMIUM_CACHE_MS = 10 * 60 * 1000;
 
@@ -28,6 +34,21 @@ export function recordUse(installId: string, now = new Date()): void {
   if (usage.size > 100_000) {
     for (const [key, value] of usage) if (value.day !== day) usage.delete(key);
   }
+}
+
+/** Whether a free reading is allowed for this install on this network today. */
+export function freeAllowed(installId: string, ip: string, now = new Date()): boolean {
+  return (
+    usedToday(installId, now) < FREE_AI_READINGS_PER_DAY &&
+    usedToday(`net:${ip}`, now) < FREE_PER_IP_PER_DAY &&
+    usedToday('global', now) < FREE_GLOBAL_PER_DAY
+  );
+}
+
+export function recordFreeUse(installId: string, ip: string, now = new Date()): void {
+  recordUse(installId, now);
+  recordUse(`net:${ip}`, now);
+  recordUse('global', now);
 }
 
 /**

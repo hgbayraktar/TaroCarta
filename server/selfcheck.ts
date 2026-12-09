@@ -1,6 +1,6 @@
 /** Run: npx ts-node selfcheck.ts */
 import assert from 'node:assert/strict';
-import { FREE_AI_READINGS_PER_DAY, isPremium, recordUse, usedToday } from './services/quota';
+import { FREE_AI_READINGS_PER_DAY, FREE_PER_IP_PER_DAY, freeAllowed, isPremium, recordFreeUse, recordUse, usedToday } from './services/quota';
 import { stripMarkdown } from './services/claudeService';
 
 async function main() {
@@ -11,6 +11,14 @@ async function main() {
   assert.equal(usedToday('install-abc', day1), FREE_AI_READINGS_PER_DAY);
   assert.equal(usedToday('install-abc', day2), 0, 'quota resets next day');
   assert.equal(usedToday('install-xyz', day1), 0, 'quota is per install');
+
+  assert.equal(freeAllowed('install-abc', '9.9.9.9', day1), false, 'used install is blocked');
+  for (let i = 0; i < FREE_PER_IP_PER_DAY; i++) {
+    assert.equal(freeAllowed(`fake-install-${i}`, '5.5.5.5', day1), true);
+    recordFreeUse(`fake-install-${i}`, '5.5.5.5', day1);
+  }
+  assert.equal(freeAllowed('fresh-install-1', '5.5.5.5', day1), false, 'faked ids capped per ip');
+  assert.equal(freeAllowed('fresh-install-1', '6.6.6.6', day1), true, 'other networks unaffected');
 
   delete process.env['REVENUECAT_SECRET_KEY'];
   assert.equal(await isPremium('install-abc', false), false);

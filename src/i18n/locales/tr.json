@@ -73,7 +73,7 @@
     "premium_active": "Premium Aktif",
     "renews": "Yenileme:",
     "free_plan": "Ücretsiz Plan",
-    "free_description": "Günde 3 ücretsiz yapay zekâ okuması. Sınırsız okuma, premium açılımlar ve reklamsız deneyim için yükseltin.",
+    "free_description": "Günde 1 ücretsiz yapay zekâ yorumu. Sınırsız yorum, premium açılımlar ve reklamsız deneyim için yükseltin.",
     "manage_subscription": "Aboneliği Yönet",
     "version": "Sürüm"
   },
@@ -95,7 +95,8 @@
     "terms": "Abonelik, mevcut dönemin bitiminden en az 24 saat önce iptal edilmezse otomatik yenilenir. App Store hesap ayarlarından yönetebilirsiniz.",
     "privacy_policy": "Gizlilik Politikası",
     "terms_of_use": "Kullanım Koşulları",
-    "restore_success": "Satın alımlarınız geri yüklendi."
+    "restore_success": "Satın alımlarınız geri yüklendi.",
+    "terms_android": "Abonelik, mevcut dönemin bitiminden en az 24 saat önce iptal edilmezse otomatik yenilenir. Google Play aboneliklerinden yönetebilirsiniz."
   },
   "errors": {
     "ai_failed": "Kâhine ulaşılamadı. Lütfen tekrar deneyin.",
@@ -401,7 +402,7 @@
     "daily_body": "TaroCarta'yı açın ve günlük okumanızı yapın",
     "reminder": "Günlük Hatırlatıcı",
     "reminder_on": "Sabah 9:00'da hatırlatılacaksınız",
-    "permission_denied": "Bildirimler kapalı. Günlük hatırlatıcıyı almak için iOS Ayarları'ndan açın."
+    "permission_denied": "Bildirimler kapalı. Günlük hatırlatıcıyı almak için cihaz ayarlarından açın."
   },
   "relationship": {
     "title": "İlişki Okuması",

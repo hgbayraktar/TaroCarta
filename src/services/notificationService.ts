@@ -1,3 +1,5 @@
+import { Platform } from 'react-native';
+
 const DAILY_IDENTIFIER = 'tarocarta_daily_reminder';
 
 async function getNotifications() {
@@ -6,6 +8,13 @@ async function getNotifications() {
 
 export async function requestNotificationPermission(): Promise<boolean> {
   const Notifications = await getNotifications();
+  if (Platform.OS === 'android') {
+    // Android 13+ only shows the permission prompt once a channel exists.
+    await Notifications.setNotificationChannelAsync('default', {
+      name: 'Daily reminder',
+      importance: Notifications.AndroidImportance.DEFAULT,
+    });
+  }
   const { status } = await Notifications.requestPermissionsAsync();
   return status === 'granted';
 }

@@ -10,7 +10,7 @@
     "premium_active": "Premium Aktiv",
     "renews": "Verlängert sich:",
     "free_plan": "Kostenloser Plan",
-    "free_description": "3 kostenlose KI-Deutungen pro Tag. Upgrade für unbegrenzte Deutungen, Premium-Legungen und keine Werbung.",
+    "free_description": "1 kostenlose KI-Deutung pro Tag. Upgrade für unbegrenzte Deutungen, Premium-Legungen und keine Werbung.",
     "manage_subscription": "Abonnement verwalten",
     "version": "Version"
   },
@@ -95,7 +95,8 @@
     "terms": "Automatisch verlängert, sofern nicht mindestens 24 Stunden vor Ende des Zeitraums gekündigt. Verwalten in App Store-Kontoeinstellungen.",
     "privacy_policy": "Datenschutzrichtlinie",
     "terms_of_use": "Nutzungsbedingungen",
-    "restore_success": "Deine Käufe wurden wiederhergestellt."
+    "restore_success": "Deine Käufe wurden wiederhergestellt.",
+    "terms_android": "Automatisch verlängert, sofern nicht mindestens 24 Stunden vor Ende des Zeitraums gekündigt. Verwalten unter Google Play-Abos."
   },
   "errors": {
     "ai_failed": "Das Orakel konnte nicht erreicht werden. Bitte versuchen Sie es erneut.",
@@ -243,7 +244,7 @@
     "daily_body": "Öffnen Sie TaroCarta für Ihre tägliche Tarot-Lesung",
     "reminder": "Tägliche Erinnerung",
     "reminder_on": "Sie werden täglich um 9:00 Uhr erinnert",
-    "permission_denied": "Mitteilungen sind deaktiviert. Aktiviere sie in den iOS-Einstellungen, um deine tägliche Erinnerung zu erhalten."
+    "permission_denied": "Mitteilungen sind deaktiviert. Aktiviere sie in den Geräteeinstellungen, um deine tägliche Erinnerung zu erhalten."
   },
   "relationship": {
     "title": "Beziehungslesung",

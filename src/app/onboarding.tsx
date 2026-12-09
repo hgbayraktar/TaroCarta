@@ -111,7 +111,9 @@ export default function OnboardingScreen() {
       setSlideIndex(slideIndex + 1);
       return;
     }
-    setStep('tracking');
+    // The tracking explainer is about the iOS App Tracking prompt; Android has none.
+    if (Platform.OS === 'ios') setStep('tracking');
+    else void handleFinish();
   }
 
   async function handleFinish() {

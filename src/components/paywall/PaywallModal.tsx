@@ -1,4 +1,4 @@
-import { View, Modal, ScrollView, TouchableOpacity, ActivityIndicator, Alert, Linking } from 'react-native';
+import { View, Modal, ScrollView, TouchableOpacity, ActivityIndicator, Alert, Linking, Platform } from 'react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -216,7 +216,7 @@ export function PaywallModal({ visible, onClose, onSuccess }: PaywallModalProps)
               size="xs"
               style={{ textAlign: 'center', marginTop: 12, lineHeight: 16 }}
             >
-              {t('paywall.terms')}
+              {t(Platform.OS === 'android' ? 'paywall.terms_android' : 'paywall.terms')}
             </MysticText>
           </ScrollView>
         </View>

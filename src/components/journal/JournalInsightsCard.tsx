@@ -1,5 +1,5 @@
 import { View, StyleSheet, TouchableOpacity } from 'react-native';
-import { BlurView } from 'expo-blur';
+import { LockBlur } from '../ui/LockBlur';
 import { useTranslation } from 'react-i18next';
 import { MysticText } from '../ui/MysticText';
 import type { JournalInsights } from '../../utils/journalInsights';
@@ -45,7 +45,7 @@ export function JournalInsightsCard({ insights, isPremium, onUnlock }: JournalIn
       </View>
       {!isPremium && (
         <>
-          <BlurView intensity={30} tint="dark" style={StyleSheet.absoluteFill} />
+          <LockBlur intensity={30} />
           <TouchableOpacity
             onPress={onUnlock}
             accessibilityRole="button"

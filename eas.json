@@ -22,6 +22,9 @@
       },
       "ios": {
         "buildConfiguration": "Release"
+      },
+      "android": {
+        "buildType": "app-bundle"
       }
     },
     "simulator": {
@@ -36,6 +39,11 @@
       "ios": {
         "appleId": "hgbayraktar@icloud.com",
         "ascAppId": "6771319274"
+      },
+      "android": {
+        "serviceAccountKeyPath": "./google-play-service-account.json",
+        "track": "internal",
+        "releaseStatus": "draft"
       }
     }
   }

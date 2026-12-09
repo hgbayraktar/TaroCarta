@@ -39,7 +39,8 @@
         }
       ],
       "expo-sqlite",
-      "expo-sharing"
+      "expo-sharing",
+      "expo-secure-store"
     ],
     "scheme": "tarocarta",
     "experiments": {
@@ -49,6 +50,13 @@
       "router": {},
       "eas": {
         "projectId": "36f85f2b-1fd8-4d25-9beb-384fabf8fabe"
+      }
+    },
+    "android": {
+      "package": "com.tarocarta.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#0D1117"
       }
     }
   }

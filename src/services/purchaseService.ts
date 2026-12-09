@@ -1,4 +1,6 @@
 import { Platform } from 'react-native';
+import * as Application from 'expo-application';
+import * as SecureStore from 'expo-secure-store';
 import { useSubscriptionStore } from '../store/useSubscriptionStore';
 import { getString, setString, STORAGE_KEYS } from './storage';
 
@@ -33,26 +35,50 @@ export async function initPurchases() {
   await Purchases.configure({ apiKey });
 }
 
+const KEYCHAIN_INSTALL_ID = 'tarocarta_install_id';
+
+function randomId(): string {
+  return `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 12)}`;
+}
+
 /**
- * Stable id the server uses for the free daily quota. The RevenueCat app user id is preferred
- * so the server can verify premium status; otherwise a random id is kept on the device.
+ * Device id the server uses for the free daily quota. It survives reinstalling the app:
+ * the iOS Keychain is kept after uninstall, and the Android ID is stable per signing key.
  */
 export async function getInstallId(): Promise<string> {
-  const Purchases = await getRC();
-  if (Purchases) {
-    try {
-      const id: string = await Purchases.getAppUserID();
-      if (id) return id;
-    } catch {
-      // not configured yet; fall through to the local id
+  const cached = getString(STORAGE_KEYS.installId);
+  if (cached?.startsWith('dev_')) return cached;
+
+  let deviceId: string | null = null;
+  try {
+    if (Platform.OS === 'android') {
+      deviceId = Application.getAndroidId();
+    } else {
+      deviceId = await SecureStore.getItemAsync(KEYCHAIN_INSTALL_ID);
+      if (!deviceId) {
+        deviceId = randomId();
+        await SecureStore.setItemAsync(KEYCHAIN_INSTALL_ID, deviceId, {
+          keychainAccessible: SecureStore.AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY,
+        });
+      }
     }
+  } catch {
+    // secure storage unavailable: a local id still limits use until reinstall
   }
-  let id = getString(STORAGE_KEYS.installId);
-  if (!id) {
-    id = `local_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 12)}`;
-    setString(STORAGE_KEYS.installId, id);
-  }
+  const id = deviceId ? `dev_${deviceId}` : `local_${randomId()}`;
+  setString(STORAGE_KEYS.installId, id);
   return id;
+}
+
+/** RevenueCat app user id, which the server uses to verify premium status. */
+export async function getRevenueCatUserId(): Promise<string | undefined> {
+  const Purchases = await getRC();
+  if (!Purchases) return undefined;
+  try {
+    return (await Purchases.getAppUserID()) || undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 export async function syncCustomerInfo() {

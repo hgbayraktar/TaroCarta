@@ -1,7 +1,7 @@
 import i18n from '../../i18n';
 import type { AIService } from '../../data/remote/aiService';
 import type { DrawnCard, SpreadType } from '../entities/Reading';
-import { getInstallId } from '../../services/purchaseService';
+import { getInstallId, getRevenueCatUserId } from '../../services/purchaseService';
 import { useSubscriptionStore } from '../../store/useSubscriptionStore';
 import { getMoonPhase } from '../../utils/moonPhase';
 
@@ -31,7 +31,7 @@ export class GetAIInterpretation {
         language: request.language,
         moonPhase: isPremium ? i18n.t(getMoonPhase().nameKey, { lng: 'en' }) : undefined,
       },
-      { installId: await getInstallId(), isPremium }
+      { installId: await getInstallId(), revenueCatUserId: await getRevenueCatUserId(), isPremium }
     );
   }
 }

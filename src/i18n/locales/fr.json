@@ -10,7 +10,7 @@
     "premium_active": "Premium Actif",
     "renews": "Renouvellement :",
     "free_plan": "Plan Gratuit",
-    "free_description": "3 lectures IA gratuites par jour. Passez à Premium pour des lectures illimitées, des tirages premium et zéro publicité.",
+    "free_description": "1 lecture IA gratuite par jour. Passez à Premium pour des lectures illimitées, des tirages premium et zéro publicité.",
     "manage_subscription": "Gérer l'abonnement",
     "version": "Version"
   },
@@ -95,7 +95,8 @@
     "terms": "Renouvellement automatique sauf annulation 24h avant la fin de la période. Gérer dans les paramètres du compte App Store.",
     "privacy_policy": "Politique de confidentialité",
     "terms_of_use": "Conditions d'utilisation",
-    "restore_success": "Vos achats ont été restaurés."
+    "restore_success": "Vos achats ont été restaurés.",
+    "terms_android": "Renouvellement automatique sauf annulation 24h avant la fin de la période. Gérer dans les abonnements Google Play."
   },
   "errors": {
     "ai_failed": "Impossible de contacter l'oracle. Veuillez réessayer.",
@@ -243,7 +244,7 @@
     "daily_body": "Ouvrez TaroCarta pour votre lecture tarot quotidienne",
     "reminder": "Rappel quotidien",
     "reminder_on": "Vous serez rappelé à 9h00",
-    "permission_denied": "Les notifications sont désactivées. Activez-les dans les Réglages iOS pour recevoir votre rappel quotidien."
+    "permission_denied": "Les notifications sont désactivées. Activez-les dans les réglages de l'appareil pour recevoir votre rappel quotidien."
   },
   "relationship": {
     "title": "Lecture de relation",
