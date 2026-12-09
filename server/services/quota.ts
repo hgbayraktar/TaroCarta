@@ -32,7 +32,7 @@ export function recordUse(installId: string, now = new Date()): void {
 
 /**
  * Checks the RevenueCat entitlement for an app user id.
- * Without REVENUECAT_SECRET_KEY the claim cannot be verified, so it is trusted (logged once).
+ * Fails closed: without REVENUECAT_SECRET_KEY a premium claim cannot be verified, so it is refused.
  */
 let warnedNoKey = false;
 export async function isPremium(installId: string, claimed: boolean): Promise<boolean> {
@@ -40,11 +40,12 @@ export async function isPremium(installId: string, claimed: boolean): Promise<bo
   const key = process.env['REVENUECAT_SECRET_KEY'];
   if (!key) {
     if (!warnedNoKey) {
-      console.warn('[quota] REVENUECAT_SECRET_KEY not set: premium claims are trusted without verification');
+      console.error('[quota] REVENUECAT_SECRET_KEY not set: premium claims are refused until it is added');
       warnedNoKey = true;
     }
-    return true;
+    return false;
   }
+  if (installId.startsWith('ip:') || installId.startsWith('local_')) return false;
 
   const cached = premiumCache.get(installId);
   if (cached && Date.now() - cached.checkedAt < PREMIUM_CACHE_MS) return cached.premium;
