@@ -45,7 +45,7 @@ export function GoldButton({ label, onPress, loading = false, disabled = false, 
       className="items-center justify-center rounded-xl bg-gold px-8 py-4 min-h-[52px] min-w-[48px]"
     >
       {loading ? (
-        <ActivityIndicator color="#0D1117" />
+        <ActivityIndicator color="#110D24" />
       ) : (
         <Text className="font-body-bold text-md text-background">
           {label}

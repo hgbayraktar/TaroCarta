@@ -21,6 +21,8 @@ import { scheduleDailyReminder, cancelDailyReminder, isReminderEnabled } from '@
 import { PLANS, FREE_LIMITS } from '@constants/plans';
 import { colors } from '@constants/colors';
 import { getBirthCardKey } from '../../utils/numerology';
+import { CARD_BACK_IDS, CardBackArt } from '@components/cards/CardBackArt';
+import { useSettingsStore } from '@store/useSettingsStore';
 import { LANGUAGE_OPTIONS, changeAppLanguage, type SupportedLanguage } from '../../i18n';
 
 const APP_VERSION = Constants.expoConfig?.version ?? '1.0.0';
@@ -63,6 +65,8 @@ export default function SettingsScreen() {
   const [reminderEnabled, setReminderEnabled] = useState(false);
   const [reminderLoading, setReminderLoading] = useState(false);
 
+  const cardBack = useSettingsStore((s) => s.cardBack);
+  const setCardBack = useSettingsStore((s) => s.setCardBack);
   const activePlan = PLANS.find((p) => p.revenueCatId === activePlanId);
 
   useEffect(() => {
@@ -210,6 +214,50 @@ export default function SettingsScreen() {
                 );
               })}
             </View>
+          </Animated.View>
+
+          {/* Card back */}
+          <Animated.View
+            entering={FadeInDown.duration(700).delay(140)}
+            className="bg-surface border border-border rounded-2xl p-5 mb-6 gap-3"
+          >
+            <MysticText variant="gold" size="md" className="text-center">
+              {t('settings.card_back')}
+            </MysticText>
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 12, paddingHorizontal: 4 }}>
+              {CARD_BACK_IDS.map((id) => {
+                const selected = cardBack === id;
+                return (
+                  <TouchableOpacity
+                    key={id}
+                    onPress={() => {
+                      void Haptics.selectionAsync();
+                      setCardBack(id);
+                    }}
+                    accessibilityRole="radio"
+                    accessibilityState={{ selected }}
+                    accessibilityLabel={t(`card_backs.${id}`)}
+                    className="items-center gap-2"
+                  >
+                    <View
+                      style={{
+                        width: 64,
+                        height: 109,
+                        borderRadius: 8,
+                        overflow: 'hidden',
+                        borderWidth: selected ? 2 : 1,
+                        borderColor: selected ? colors.gold : colors.border,
+                      }}
+                    >
+                      <CardBackArt design={id} />
+                    </View>
+                    <MysticText variant={selected ? 'gold' : 'muted'} size="xs">
+                      {t(`card_backs.${id}`)}
+                    </MysticText>
+                  </TouchableOpacity>
+                );
+              })}
+            </ScrollView>
           </Animated.View>
 
           {/* Birth card */}

@@ -8,16 +8,16 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        background: '#0D1117',
-        surface: '#161B22',
-        surfaceAlt: '#1C2333',
+        background: '#110D24',
+        surface: '#1A1433',
+        surfaceAlt: '#251940',
         gold: '#C9A84C',
         goldLight: '#E8C96A',
-        purple: '#9B7FD4',
+        purple: '#8B5CF6',
         purpleLight: '#B9A0E8',
         text: '#F0E6D3',
         textMuted: '#8B8FA8',
-        border: '#2D3748',
+        border: '#3A2E5C',
       },
       fontFamily: {
         heading: ['Cinzel_400Regular', 'serif'],

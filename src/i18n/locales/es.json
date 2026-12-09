@@ -446,7 +446,8 @@
     "restart_required": "Cierra y vuelve a abrir la app para aplicar la nueva dirección del texto.",
     "upgrade": "Hazte Premium",
     "about": "Acerca de TaroCarta",
-    "support": "Contactar con soporte"
+    "support": "Contactar con soporte",
+    "card_back": "Reverso de las cartas"
   },
   "streak": {
     "days": "Racha de {{count}} días"
@@ -478,5 +479,12 @@
     "suit_pentacles": "Los Oros encabezan tus lecturas: el trabajo, el dinero y la estabilidad están en primer plano.",
     "locked_title": "Descubre tus patrones personales de tarot",
     "locked_cta": "Toca para desbloquear con Premium"
+  },
+  "card_backs": {
+    "classic": "Clásico",
+    "celestial": "Celestial",
+    "cosmic": "Cósmico",
+    "botanical": "Botánico",
+    "amethyst": "Amatista"
   }
 }

@@ -288,7 +288,8 @@
     "restart_required": "Veuillez fermer puis rouvrir l'app pour appliquer le nouveau sens d'écriture.",
     "upgrade": "Passer à Premium",
     "about": "À propos de TaroCarta",
-    "support": "Contacter le support"
+    "support": "Contacter le support",
+    "card_back": "Dos des cartes"
   },
   "meanings": {
     "major_00_upright": "Nouveaux départs, spontanéité, un acte de foi",
@@ -478,5 +479,12 @@
     "suit_pentacles": "Les Deniers dominent : travail, argent et stabilité sont au premier plan.",
     "locked_title": "Découvrez vos motifs de tarot personnels",
     "locked_cta": "Touchez pour débloquer avec Premium"
+  },
+  "card_backs": {
+    "classic": "Classique",
+    "celestial": "Céleste",
+    "cosmic": "Cosmique",
+    "botanical": "Botanique",
+    "amethyst": "Améthyste"
   }
 }

@@ -446,7 +446,8 @@
     "restart_required": "Yeni yazı yönünü uygulamak için lütfen uygulamayı kapatıp yeniden açın.",
     "upgrade": "Premium'a Yükselt",
     "about": "TaroCarta Hakkında",
-    "support": "Destek ile İletişim"
+    "support": "Destek ile İletişim",
+    "card_back": "Kart arkası"
   },
   "streak": {
     "days": "{{count}} gün seri"
@@ -478,5 +479,12 @@
     "suit_pentacles": "Okumalarında Tılsımlar öne çıkıyor: iş, para ve istikrar odakta.",
     "locked_title": "Kişisel tarot örüntülerini keşfet",
     "locked_cta": "Premium'la açmak için dokun"
+  },
+  "card_backs": {
+    "classic": "Klasik",
+    "celestial": "Göksel",
+    "cosmic": "Kozmik",
+    "botanical": "Botanik",
+    "amethyst": "Ametist"
   }
 }

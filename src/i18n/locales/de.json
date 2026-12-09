@@ -288,7 +288,8 @@
     "restart_required": "Bitte schließe die App und öffne sie erneut, um die neue Textrichtung anzuwenden.",
     "upgrade": "Auf Premium upgraden",
     "about": "Über TaroCarta",
-    "support": "Support kontaktieren"
+    "support": "Support kontaktieren",
+    "card_back": "Kartenrückseite"
   },
   "meanings": {
     "major_00_upright": "Neubeginn, Spontaneität, ein Sprung ins Vertrauen",
@@ -478,5 +479,12 @@
     "suit_pentacles": "Münzen führen: Arbeit, Geld und Stabilität stehen im Fokus.",
     "locked_title": "Entdecke deine persönlichen Tarot-Muster",
     "locked_cta": "Tippen, um mit Premium freizuschalten"
+  },
+  "card_backs": {
+    "classic": "Klassisch",
+    "celestial": "Himmlisch",
+    "cosmic": "Kosmisch",
+    "botanical": "Botanisch",
+    "amethyst": "Amethyst"
   }
 }

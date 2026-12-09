@@ -11,6 +11,8 @@ import Animated, {
 import * as Haptics from 'expo-haptics';
 import { MysticText } from '../ui/MysticText';
 import { colors } from '@constants/colors';
+import { useSettingsStore } from '@store/useSettingsStore';
+import { CardBackArt } from './CardBackArt';
 
 interface TarotCardProps {
   cardId: string;
@@ -27,16 +29,12 @@ const CARD_SIZES = {
   md: { width: 104, height: 176 },
 } as const;
 
-/** SVG-style geometric back face pattern */
-function CardBack({ compact }: { compact: boolean }) {
+/** Face-down side in the design the user picked in their profile. */
+function CardBack() {
+  const design = useSettingsStore((s) => s.cardBack);
   return (
     <View style={styles.face}>
-      <View style={styles.backOuter}>
-        <View style={styles.backInner}>
-          <View style={[styles.backDiamond, compact && styles.backDiamondCompact]} />
-          <MysticText variant="gold" size={compact ? 'lg' : 'xxl'} style={styles.backGlyph}>✦</MysticText>
-        </View>
-      </View>
+      <CardBackArt design={design} />
     </View>
   );
 }
@@ -133,7 +131,7 @@ export function TarotCard({
       style={dimensions}
     >
       <Animated.View style={[styles.cardFace, dimensions, backStyle]}>
-        <CardBack compact={compact} />
+        <CardBack />
       </Animated.View>
       <Animated.View style={[styles.cardFace, dimensions, styles.cardFaceAbsolute, frontStyle]}>
         <CardFront cardId={cardId} cardName={cardName} isReversed={isReversed} compact={compact} />
@@ -164,39 +162,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  backOuter: {
-    width: '80%',
-    height: '82%',
-    borderWidth: 1,
-    borderColor: colors.gold + '60',
-    borderRadius: 8,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  backInner: {
-    width: '81%',
-    height: '86%',
-    borderWidth: 1,
-    borderColor: colors.purple + '80',
-    borderRadius: 4,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  backDiamond: {
-    position: 'absolute',
-    width: 60,
-    height: 60,
-    borderWidth: 1,
-    borderColor: colors.gold + '40',
-    transform: [{ rotate: '45deg' }],
-  },
-  backDiamondCompact: {
-    width: 30,
-    height: 30,
-  },
-  backGlyph: {
-    opacity: 0.8,
-  },
   art: {
     ...StyleSheet.absoluteFillObject,
     width: '100%',
@@ -210,7 +175,7 @@ const styles = StyleSheet.create({
     bottom: 0,
     paddingVertical: 4,
     paddingHorizontal: 4,
-    backgroundColor: 'rgba(13,17,23,0.82)',
+    backgroundColor: 'rgba(17,13,36,0.82)',
     borderTopWidth: 1,
     borderTopColor: colors.gold + '60',
   },

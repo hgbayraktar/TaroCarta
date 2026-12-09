@@ -7,7 +7,7 @@ import { BlurView } from 'expo-blur';
  */
 export function LockBlur({ intensity }: { intensity: number }) {
   if (Platform.OS === 'android') {
-    return <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(13,17,23,0.95)' }]} />;
+    return <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(17,13,36,0.95)' }]} />;
   }
   return <BlurView intensity={intensity} tint="dark" style={StyleSheet.absoluteFill} />;
 }

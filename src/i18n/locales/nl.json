@@ -288,7 +288,8 @@
     "restart_required": "Sluit de app en open hem opnieuw om de nieuwe tekstrichting toe te passen.",
     "upgrade": "Upgrade naar Premium",
     "about": "Over TaroCarta",
-    "support": "Contact met support"
+    "support": "Contact met support",
+    "card_back": "Kaartachterkant"
   },
   "meanings": {
     "major_00_upright": "Nieuw begin, spontaniteit, een sprong in het diepe",
@@ -478,5 +479,12 @@
     "suit_pentacles": "Pentakels voeren de boventoon: werk, geld en stabiliteit staan in de focus.",
     "locked_title": "Ontdek je persoonlijke tarotpatronen",
     "locked_cta": "Tik om te ontgrendelen met Premium"
+  },
+  "card_backs": {
+    "classic": "Klassiek",
+    "celestial": "Hemels",
+    "cosmic": "Kosmisch",
+    "botanical": "Botanisch",
+    "amethyst": "Amethist"
   }
 }

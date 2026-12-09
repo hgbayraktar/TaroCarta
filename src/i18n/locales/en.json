@@ -446,7 +446,8 @@
     "restart_required": "Please close and reopen the app to apply the new text direction.",
     "upgrade": "Upgrade to Premium",
     "about": "About TaroCarta",
-    "support": "Contact Support"
+    "support": "Contact Support",
+    "card_back": "Card back"
   },
   "streak": {
     "days": "{{count}}-day streak"
@@ -478,5 +479,12 @@
     "suit_pentacles": "Pentacles lead your readings: work, money and stability are in focus.",
     "locked_title": "Discover your personal tarot patterns",
     "locked_cta": "Tap to unlock with Premium"
+  },
+  "card_backs": {
+    "classic": "Classic",
+    "celestial": "Celestial",
+    "cosmic": "Cosmic",
+    "botanical": "Botanical",
+    "amethyst": "Amethyst"
   }
 }
