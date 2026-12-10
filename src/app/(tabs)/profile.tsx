@@ -21,6 +21,8 @@ import { scheduleDailyReminder, cancelDailyReminder, isReminderEnabled } from '@
 import { PLANS, FREE_LIMITS } from '@constants/plans';
 import { colors } from '@constants/colors';
 import { getBirthCardKey } from '../../utils/numerology';
+import { parseBirthDate, sunSignIndex, zodiacSign } from '../../utils/astrology';
+import { router } from 'expo-router';
 import { CARD_BACK_IDS, CardBackArt } from '@components/cards/CardBackArt';
 import { useSettingsStore } from '@store/useSettingsStore';
 import { LANGUAGE_OPTIONS, changeAppLanguage, type SupportedLanguage } from '../../i18n';
@@ -57,10 +59,13 @@ export default function SettingsScreen() {
   const [paywallVisible, setPaywallVisible] = useState(false);
   const [restoring, setRestoring] = useState(false);
 
-  const [birthDay, setBirthDay] = useState('');
-  const [birthMonth, setBirthMonth] = useState('');
-  const [birthYear, setBirthYear] = useState('');
-  const [birthCardKey, setBirthCardKey] = useState<string | null>(null);
+  const storedBirth = useSettingsStore((s) => s.birthDate);
+  const setBirthDate = useSettingsStore((s) => s.setBirthDate);
+  const savedBirth = parseBirthDate(storedBirth);
+  const [birthDay, setBirthDay] = useState(savedBirth ? String(savedBirth.getDate()) : '');
+  const [birthMonth, setBirthMonth] = useState(savedBirth ? String(savedBirth.getMonth() + 1) : '');
+  const [birthYear, setBirthYear] = useState(savedBirth ? String(savedBirth.getFullYear()) : '');
+  const [birthError, setBirthError] = useState(false);
 
   const [reminderEnabled, setReminderEnabled] = useState(false);
   const [reminderLoading, setReminderLoading] = useState(false);
@@ -74,12 +79,15 @@ export default function SettingsScreen() {
   }, []);
 
   function handleComputeBirthCard() {
-    const d = parseInt(birthDay, 10);
-    const m = parseInt(birthMonth, 10);
-    const y = parseInt(birthYear, 10);
-    if (!d || !m || !y || y < 1900 || y > new Date().getFullYear() || m < 1 || m > 12 || d < 1 || d > 31) return;
-    const date = new Date(y, m - 1, d);
-    setBirthCardKey(getBirthCardKey(date));
+    const iso = `${birthYear.padStart(4, '0')}-${birthMonth.padStart(2, '0')}-${birthDay.padStart(2, '0')}`;
+    const date = parseBirthDate(iso);
+    if (!date || date.getFullYear() < 1900 || date > new Date()) {
+      setBirthError(true);
+      return;
+    }
+    setBirthError(false);
+    setBirthDate(iso);
+    router.push('/birth');
   }
 
   async function handleLanguageChange(code: SupportedLanguage) {
@@ -266,10 +274,10 @@ export default function SettingsScreen() {
             className="bg-surface border border-border rounded-2xl p-5 mb-6 gap-4"
           >
             <MysticText variant="gold" size="md" className="text-center">
-              {t('birth.title')}
+              {t('astro.title')}
             </MysticText>
             <MysticText variant="muted" size="xs" className="text-center">
-              {t('birth.subtitle')}
+              {t('astro.subtitle')}
             </MysticText>
 
             <View className="flex-row gap-2 justify-center">
@@ -311,20 +319,28 @@ export default function SettingsScreen() {
               </View>
             </View>
 
-            <TouchableOpacity
-              onPress={handleComputeBirthCard}
-              className="py-2 border border-border rounded-xl items-center"
-            >
-              <MysticText variant="muted" size="sm">{t('birth.enter_date')}</MysticText>
-            </TouchableOpacity>
+            {birthError && (
+              <MysticText size="xs" className="text-center" style={{ color: '#F87171' }}>
+                {t('astro.invalid_date')}
+              </MysticText>
+            )}
+            <GoldButton label={t('astro.save')} onPress={handleComputeBirthCard} />
 
-            {birthCardKey && (
-              <View className="items-center gap-1 mt-2">
-                <MysticText variant="muted" size="xs">{t('birth.your_card')}</MysticText>
-                <MysticText variant="gold" size="md" className="text-center">
-                  ✦ {t(birthCardKey)}
-                </MysticText>
-              </View>
+            {savedBirth && (
+              <TouchableOpacity
+                onPress={() => router.push('/birth')}
+                activeOpacity={0.8}
+                className="flex-row items-center gap-3 p-3 rounded-2xl bg-surfaceAlt border border-gold/40"
+              >
+                <MysticText style={{ fontSize: 30 }}>{zodiacSign(sunSignIndex(savedBirth)).symbol}</MysticText>
+                <View className="flex-1">
+                  <MysticText variant="gold" size="sm">
+                    {t(`astro.signs.${zodiacSign(sunSignIndex(savedBirth)).key}`)} · {t(getBirthCardKey(savedBirth))}
+                  </MysticText>
+                  <MysticText variant="muted" size="xs">{t('astro.profile_cta')}</MysticText>
+                </View>
+                <MysticText variant="gold" size="md">›</MysticText>
+              </TouchableOpacity>
             )}
           </Animated.View>
 

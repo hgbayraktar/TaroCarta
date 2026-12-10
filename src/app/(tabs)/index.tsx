@@ -31,6 +31,8 @@ import { getInstallId } from '@services/purchaseService';
 import { shareViewAsImage } from '@services/shareImage';
 import { FreeLimitError, PremiumLimitError } from '@data/remote/aiService';
 import { useStreakStore } from '@store/useStreakStore';
+import { useSettingsStore } from '@store/useSettingsStore';
+import { parseBirthDate, sunSignIndex, zodiacSign } from '../../utils/astrology';
 import { AdBanner } from '@components/ui/AdBanner';
 import { NoteModal } from '@components/journal/NoteModal';
 import { ScreenErrorBoundary } from '@components/ui/ScreenErrorBoundary';
@@ -94,6 +96,8 @@ export default function HomeScreen() {
   const [watchingAd, setWatchingAd] = useState(false);
   const storyRef = useRef<View>(null);
   const { current: streak, checkIn } = useStreakStore();
+  const birth = parseBirthDate(useSettingsStore((s) => s.birthDate));
+  const birthSign = birth ? sunSignIndex(birth) : null;
 
   const remaining = Math.max(0, FREE_LIMITS.readingsPerDay - readingsToday);
 
@@ -238,13 +242,23 @@ export default function HomeScreen() {
             <MysticText variant="heading" size="xl" className="text-center mb-4">
               {t('home.title')}
             </MysticText>
-            <View className="flex-row items-center justify-center gap-2">
+            <View className="flex-row flex-wrap items-center justify-center gap-2">
               <MoonPhaseWidget />
               {streak > 0 && (
                 <View className="flex-row items-center gap-1 mb-3 px-3 py-1.5 rounded-full bg-surface/60 border border-gold/40">
                   <MysticText size="sm">🔥</MysticText>
                   <MysticText variant="gold" size="xs">{t('streak.days', { count: streak })}</MysticText>
                 </View>
+              )}
+              {birthSign !== null && (
+                <TouchableOpacity
+                  onPress={() => router.push('/birth')}
+                  accessibilityRole="button"
+                  className="flex-row items-center gap-1 mb-3 px-3 py-1.5 rounded-full bg-purple/30 border border-purple/60"
+                >
+                  <MysticText size="sm" style={{ color: colors.text }}>{zodiacSign(birthSign).symbol}</MysticText>
+                  <MysticText size="xs" style={{ color: colors.purpleLight }}>{t('astro.home_chip')}</MysticText>
+                </TouchableOpacity>
               )}
             </View>
           </Animated.View>

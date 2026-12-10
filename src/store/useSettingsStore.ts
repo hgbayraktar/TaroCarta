@@ -7,6 +7,9 @@ interface SettingsStore {
   completeOnboarding: () => void;
   cardBack: CardBackId;
   setCardBack: (id: CardBackId) => void;
+  /** Birth date as YYYY-MM-DD, kept on the device only. */
+  birthDate: string | null;
+  setBirthDate: (value: string) => void;
 }
 
 function storedCardBack(): CardBackId {
@@ -24,5 +27,10 @@ export const useSettingsStore = create<SettingsStore>((set) => ({
   setCardBack: (id) => {
     setString(STORAGE_KEYS.cardBack, id);
     set({ cardBack: id });
+  },
+  birthDate: getString(STORAGE_KEYS.birthDate),
+  setBirthDate: (value) => {
+    setString(STORAGE_KEYS.birthDate, value);
+    set({ birthDate: value });
   },
 }));
