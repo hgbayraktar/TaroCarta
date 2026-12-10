@@ -632,5 +632,70 @@
       "6": "Yeni bir işe başlamadan önce birini bitir.",
       "7": "Dinlenmeye zaman ayır; bu da verimliliktir."
     }
+  },
+  "mooncenter": {
+    "title": "Ay Merkezi",
+    "subtitle": "Gökyüzünden canlı",
+    "illumination": "Aydınlanma",
+    "cycle_day": "Döngünün {{day}}. günü",
+    "next_new": "Sonraki Yeni Ay",
+    "next_full": "Sonraki Dolunay",
+    "days_left": "Kalan gün",
+    "energy": "Bu evrenin enerjisi",
+    "question": "Düşünme sorusu",
+    "ritual": "Küçük ritüel",
+    "cycle": "Ay döngüsü",
+    "now": "Şimdi",
+    "tap_hint": "Okumak için bir evreye dokun",
+    "phases": {
+      "new": {
+        "theme": "Yeni başlangıçlar",
+        "meaning": "Gökyüzü karanlık ve döngü yeniden başlıyor. Tohum ekmek için sessiz bir an: niyetlerini belirle ve bu ay neyi büyütmek istediğine karar ver.",
+        "question": "Gerçekten neye başlamak istiyorum?",
+        "ritual": "Üç niyetini kâğıda yaz ve dolunaya kadar sakla."
+      },
+      "waxing_crescent": {
+        "theme": "Niyetler ve hedefler",
+        "meaning": "İlk ince ışık beliriyor. Niyetlerin küçük, somut adımlara ve biraz inanca ihtiyaç duyuyor.",
+        "question": "Bugün hangi küçük adımı atabilirim?",
+        "ritual": "Bir niyet seç ve yatmadan önce ilk adımını at."
+      },
+      "first_quarter": {
+        "theme": "Harekete geçme",
+        "meaning": "Ay'ın yarısı aydınlık. Engeller şimdi ortaya çıkar ve ne kadar istediğini sınar. Karar ver ve harekete geç.",
+        "question": "Beni ne durduruyor ve bunu nasıl aşabilirim?",
+        "ritual": "Ertelediğin bir işi bitir."
+      },
+      "waxing_gibbous": {
+        "theme": "Gelişim ve sabır",
+        "meaning": "Işık büyümeye devam ediyor. İnce ayar yap, düzelt ve sürece güven; hasat yakın.",
+        "question": "Çiçek açmadan önce neyin ince ayara ihtiyacı var?",
+        "ritual": "Niyetlerini gözden geçir ve birini güncelle."
+      },
+      "full": {
+        "theme": "Tamamlanma",
+        "meaning": "Ay tamamen aydınlık. Duygular yoğun, her şey gün yüzüne çıkıyor. Büyüyeni kutla ve net gör.",
+        "question": "Bu ay bana ne netleşti?",
+        "ritual": "Minnettar olduklarını ve bırakmaya hazır olduklarını yaz."
+      },
+      "waning_gibbous": {
+        "theme": "Şükran ve paylaşım",
+        "meaning": "Işık azalmaya başlıyor. Öğrendiklerini paylaş ve gelenler için şükret.",
+        "question": "Başkalarıyla neyi paylaşabilirim?",
+        "ritual": "Bu ay sana yardım eden birine teşekkür et."
+      },
+      "last_quarter": {
+        "theme": "Geçmişi bırakma",
+        "meaning": "Yine yarısı aydınlık, ama bu kez azalıyor. Artık işine yaramayan alışkanlıkları, düşünceleri ve eşyaları bırak.",
+        "question": "Neyi bırakmaya hazırım?",
+        "ritual": "Bir çekmeceyi, dosyayı ya da alışkanlığı temizle."
+      },
+      "waning_crescent": {
+        "theme": "Dinlenme ve yenilenme",
+        "meaning": "Karanlıktan önceki son ince hilal. Yavaşla, dinlen ve yeni döngüden önce enerjini topla.",
+        "question": "Dinlenmek ve toparlanmak için neye ihtiyacım var?",
+        "ritual": "Erken yat ve akşamı ekransız geçir."
+      }
+    }
   }
 }

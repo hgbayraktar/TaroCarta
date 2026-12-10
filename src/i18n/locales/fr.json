@@ -632,5 +632,70 @@
       "6": "Termine une tâche avant d'en commencer une autre.",
       "7": "Prends le temps de te reposer ; c'est aussi productif."
     }
+  },
+  "mooncenter": {
+    "title": "Centre lunaire",
+    "subtitle": "En direct du ciel",
+    "illumination": "Illumination",
+    "cycle_day": "Jour {{day}} du cycle",
+    "next_new": "Prochaine nouvelle lune",
+    "next_full": "Prochaine pleine lune",
+    "days_left": "Jours restants",
+    "energy": "Énergie de cette phase",
+    "question": "Question de réflexion",
+    "ritual": "Petit rituel",
+    "cycle": "Le cycle lunaire",
+    "now": "Maintenant",
+    "tap_hint": "Touche une phase pour en savoir plus",
+    "phases": {
+      "new": {
+        "theme": "Nouveaux départs",
+        "meaning": "Le ciel est sombre et le cycle recommence. Un moment calme pour semer : pose tes intentions et choisis ce que tu veux faire grandir ce mois-ci.",
+        "question": "Que veux-je vraiment commencer ?",
+        "ritual": "Écris trois intentions sur papier et garde-les jusqu'à la pleine lune."
+      },
+      "waxing_crescent": {
+        "theme": "Intentions et objectifs",
+        "meaning": "Le premier filet de lumière apparaît. Tes intentions ont besoin de petits pas concrets et d'un peu de foi.",
+        "question": "Quel petit pas puis-je faire aujourd'hui ?",
+        "ritual": "Choisis une intention et pose un premier geste avant de dormir."
+      },
+      "first_quarter": {
+        "theme": "Passer à l'action",
+        "meaning": "La moitié de la Lune est éclairée. Les obstacles apparaissent et testent ta motivation. Décide et agis.",
+        "question": "Qu'est-ce qui me retient, et comment le dépasser ?",
+        "ritual": "Termine une tâche que tu repousses."
+      },
+      "waxing_gibbous": {
+        "theme": "Croissance et patience",
+        "meaning": "La lumière continue de grandir. Affine, ajuste et fais confiance au processus ; la récolte est proche.",
+        "question": "Qu'est-ce qui doit encore être ajusté avant d'éclore ?",
+        "ritual": "Relis tes intentions et ajuste-en une."
+      },
+      "full": {
+        "theme": "Accomplissement",
+        "meaning": "La Lune est pleinement éclairée. Les émotions sont fortes et tout se révèle. Célèbre ce qui a grandi et vois clair.",
+        "question": "Qu'est-ce qui est devenu clair pour moi ce mois-ci ?",
+        "ritual": "Note ce dont tu es reconnaissant(e) et ce que tu es prêt(e) à lâcher."
+      },
+      "waning_gibbous": {
+        "theme": "Gratitude et partage",
+        "meaning": "La lumière commence à décroître. Partage ce que tu as appris et remercie pour ce qui est venu.",
+        "question": "Que puis-je partager avec les autres ?",
+        "ritual": "Remercie quelqu'un qui t'a aidé(e) ce mois-ci."
+      },
+      "last_quarter": {
+        "theme": "Lâcher prise",
+        "meaning": "De nouveau à moitié éclairée, mais décroissante. Libère les habitudes, pensées et objets qui ne te servent plus.",
+        "question": "De quoi suis-je prêt(e) à me défaire ?",
+        "ritual": "Range un tiroir, un dossier ou une habitude."
+      },
+      "waning_crescent": {
+        "theme": "Repos et renouveau",
+        "meaning": "Le dernier mince croissant avant l'obscurité. Ralentis, repose-toi et recharge-toi avant le nouveau cycle.",
+        "question": "De quoi ai-je besoin pour me reposer et récupérer ?",
+        "ritual": "Couche-toi tôt et passe la soirée sans écran."
+      }
+    }
   }
 }

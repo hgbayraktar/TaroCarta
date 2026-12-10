@@ -64,9 +64,13 @@ export function moonLongitude(date: Date): number {
   const M = rad(134.963 + 13.064993 * d);
   const Ms = rad(357.529 + 0.98560028 * d);
   const D = rad(297.85 + 12.190749 * d);
+  const F = rad(93.272 + 13.22935 * d);
+  // Largest periodic terms of the lunar theory (Meeus, ch. 47).
   const lon =
-    L + 6.289 * Math.sin(M) - 1.274 * Math.sin(2 * D - M) + 0.658 * Math.sin(2 * D)
-    - 0.186 * Math.sin(Ms) - 0.059 * Math.sin(2 * D - 2 * M) - 0.057 * Math.sin(2 * D - M - Ms);
+    L + 6.289 * Math.sin(M) + 1.274 * Math.sin(2 * D - M) + 0.658 * Math.sin(2 * D)
+    + 0.214 * Math.sin(2 * M) - 0.186 * Math.sin(Ms) - 0.114 * Math.sin(2 * F)
+    + 0.059 * Math.sin(2 * D - 2 * M) + 0.057 * Math.sin(2 * D - Ms - M) + 0.053 * Math.sin(2 * D + M)
+    + 0.046 * Math.sin(2 * D - Ms) + 0.041 * Math.sin(M - Ms) - 0.035 * Math.sin(D) - 0.03 * Math.sin(M + Ms);
   return ((lon % 360) + 360) % 360;
 }
 

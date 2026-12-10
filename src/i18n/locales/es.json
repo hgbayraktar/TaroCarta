@@ -632,5 +632,70 @@
       "6": "Termina una tarea antes de empezar otra.",
       "7": "Date tiempo para descansar; también es productivo."
     }
+  },
+  "mooncenter": {
+    "title": "Centro lunar",
+    "subtitle": "En directo desde el cielo",
+    "illumination": "Iluminación",
+    "cycle_day": "Día {{day}} del ciclo",
+    "next_new": "Próxima luna nueva",
+    "next_full": "Próxima luna llena",
+    "days_left": "Días restantes",
+    "energy": "Energía de esta fase",
+    "question": "Pregunta para reflexionar",
+    "ritual": "Pequeño ritual",
+    "cycle": "El ciclo lunar",
+    "now": "Ahora",
+    "tap_hint": "Toca una fase para leer sobre ella",
+    "phases": {
+      "new": {
+        "theme": "Nuevos comienzos",
+        "meaning": "El cielo está oscuro y el ciclo vuelve a empezar. Un momento tranquilo para sembrar: fija intenciones y decide qué quieres hacer crecer este mes.",
+        "question": "¿Qué quiero empezar de verdad?",
+        "ritual": "Escribe tres intenciones en papel y guárdalas hasta la luna llena."
+      },
+      "waxing_crescent": {
+        "theme": "Intenciones y metas",
+        "meaning": "Aparece el primer hilo de luz. Tus intenciones necesitan pasos pequeños y concretos, y un poco de fe.",
+        "question": "¿Qué pequeño paso puedo dar hoy?",
+        "ritual": "Elige una intención y da un primer paso antes de dormir."
+      },
+      "first_quarter": {
+        "theme": "Pasar a la acción",
+        "meaning": "La mitad de la Luna está iluminada. Ahora surgen obstáculos que ponen a prueba cuánto lo deseas. Decide y actúa.",
+        "question": "¿Qué me frena y cómo puedo superarlo?",
+        "ritual": "Termina una tarea que vienes aplazando."
+      },
+      "waxing_gibbous": {
+        "theme": "Crecimiento y paciencia",
+        "meaning": "La luz sigue creciendo. Afina, ajusta y confía en el proceso; la cosecha está cerca.",
+        "question": "¿Qué necesita ajustes antes de florecer?",
+        "ritual": "Revisa tus intenciones y ajusta una de ellas."
+      },
+      "full": {
+        "theme": "Culminación",
+        "meaning": "La Luna está totalmente iluminada. Las emociones están a flor de piel y todo sale a la luz. Celebra lo que ha crecido y mira con claridad.",
+        "question": "¿Qué se me ha aclarado este mes?",
+        "ritual": "Escribe lo que agradeces y lo que estás listo para soltar."
+      },
+      "waning_gibbous": {
+        "theme": "Gratitud y compartir",
+        "meaning": "La luz empieza a menguar. Comparte lo que has aprendido y agradece lo que llegó.",
+        "question": "¿Qué puedo compartir con los demás?",
+        "ritual": "Da las gracias a alguien que te ayudó este mes."
+      },
+      "last_quarter": {
+        "theme": "Soltar",
+        "meaning": "De nuevo medio iluminada, ahora menguante. Suelta hábitos, pensamientos y cosas que ya no te sirven.",
+        "question": "¿De qué estoy listo para desprenderme?",
+        "ritual": "Ordena un cajón, una carpeta o un hábito."
+      },
+      "waning_crescent": {
+        "theme": "Descanso y renovación",
+        "meaning": "La última y fina luna menguante antes de la oscuridad. Baja el ritmo, descansa y recarga energía antes del nuevo ciclo.",
+        "question": "¿Qué necesito para descansar y recuperarme?",
+        "ritual": "Acuéstate temprano y pasa la noche sin pantallas."
+      }
+    }
   }
 }

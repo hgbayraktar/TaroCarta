@@ -632,5 +632,70 @@
       "6": "Finish one task before starting another.",
       "7": "Make time for rest; it is productive too."
     }
+  },
+  "mooncenter": {
+    "title": "Moon Center",
+    "subtitle": "Live from the sky",
+    "illumination": "Illumination",
+    "cycle_day": "Day {{day}} of the cycle",
+    "next_new": "Next New Moon",
+    "next_full": "Next Full Moon",
+    "days_left": "Days left",
+    "energy": "Energy of this phase",
+    "question": "Reflection question",
+    "ritual": "Small ritual",
+    "cycle": "The lunar cycle",
+    "now": "Now",
+    "tap_hint": "Tap a phase to read about it",
+    "phases": {
+      "new": {
+        "theme": "New beginnings",
+        "meaning": "The sky is dark and the cycle starts again. A quiet moment to plant seeds: set intentions and decide what you want to grow this month.",
+        "question": "What do I truly want to begin?",
+        "ritual": "Write three intentions on paper and keep them until the full moon."
+      },
+      "waxing_crescent": {
+        "theme": "Intentions & goals",
+        "meaning": "The first sliver of light appears. Your intentions need small, concrete steps and a little faith.",
+        "question": "Which small step can I take today?",
+        "ritual": "Choose one intention and take a first action before bedtime."
+      },
+      "first_quarter": {
+        "theme": "Taking action",
+        "meaning": "Half of the Moon is lit. Obstacles show up now and test how much you want it. Decide and act.",
+        "question": "What is holding me back, and how can I move past it?",
+        "ritual": "Clear one task you have been postponing."
+      },
+      "waxing_gibbous": {
+        "theme": "Growth & patience",
+        "meaning": "The light keeps growing. Refine, adjust and trust the process; the harvest is close.",
+        "question": "What needs fine-tuning before it can bloom?",
+        "ritual": "Review your intentions and adjust one of them."
+      },
+      "full": {
+        "theme": "Completion",
+        "meaning": "The Moon is fully lit. Emotions run high and things come to light. Celebrate what has grown and see clearly.",
+        "question": "What has become clear to me this month?",
+        "ritual": "Write down what you are grateful for and what you are ready to release."
+      },
+      "waning_gibbous": {
+        "theme": "Gratitude & sharing",
+        "meaning": "The light starts to fade. Share what you have learned and give thanks for what came.",
+        "question": "What can I share with others?",
+        "ritual": "Thank someone who helped you this month."
+      },
+      "last_quarter": {
+        "theme": "Letting go",
+        "meaning": "Half lit again, now decreasing. Release habits, thoughts and things that no longer serve you.",
+        "question": "What am I ready to let go of?",
+        "ritual": "Clear out one drawer, file or habit."
+      },
+      "waning_crescent": {
+        "theme": "Rest & renewal",
+        "meaning": "The last thin crescent before darkness. Slow down, rest and recharge before the new cycle.",
+        "question": "What do I need to rest and recover?",
+        "ritual": "Go to bed early and keep the evening screen-free."
+      }
+    }
   }
 }

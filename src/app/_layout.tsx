@@ -84,6 +84,7 @@ function RootLayout() {
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="journal/[id]" options={{ animation: 'slide_from_right' }} />
           <Stack.Screen name="birth" options={{ animation: 'slide_from_bottom' }} />
+          <Stack.Screen name="moon" options={{ animation: 'fade_from_bottom' }} />
         </Stack.Protected>
         <Stack.Protected guard={!onboardingComplete}>
           <Stack.Screen name="onboarding" />

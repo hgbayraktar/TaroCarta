@@ -632,5 +632,70 @@
       "6": "Beende eine Aufgabe, bevor du die nächste beginnst.",
       "7": "Nimm dir Zeit zum Ausruhen; auch das ist produktiv."
     }
+  },
+  "mooncenter": {
+    "title": "Mondzentrum",
+    "subtitle": "Live vom Himmel",
+    "illumination": "Beleuchtung",
+    "cycle_day": "Tag {{day}} des Zyklus",
+    "next_new": "Nächster Neumond",
+    "next_full": "Nächster Vollmond",
+    "days_left": "Noch Tage",
+    "energy": "Energie dieser Phase",
+    "question": "Frage zum Nachdenken",
+    "ritual": "Kleines Ritual",
+    "cycle": "Der Mondzyklus",
+    "now": "Jetzt",
+    "tap_hint": "Tippe auf eine Phase, um mehr zu lesen",
+    "phases": {
+      "new": {
+        "theme": "Neubeginn",
+        "meaning": "Der Himmel ist dunkel und der Zyklus beginnt von vorn. Ein stiller Moment zum Säen: Setze Absichten und entscheide, was in diesem Monat wachsen soll.",
+        "question": "Was möchte ich wirklich beginnen?",
+        "ritual": "Schreibe drei Absichten auf und bewahre sie bis zum Vollmond auf."
+      },
+      "waxing_crescent": {
+        "theme": "Absichten & Ziele",
+        "meaning": "Der erste schmale Lichtstreif erscheint. Deine Absichten brauchen kleine, konkrete Schritte und etwas Vertrauen.",
+        "question": "Welchen kleinen Schritt kann ich heute gehen?",
+        "ritual": "Wähle eine Absicht und tu vor dem Schlafengehen den ersten Schritt."
+      },
+      "first_quarter": {
+        "theme": "Ins Handeln kommen",
+        "meaning": "Der halbe Mond ist beleuchtet. Jetzt tauchen Hindernisse auf und prüfen, wie sehr du es willst. Entscheide und handle.",
+        "question": "Was hält mich zurück, und wie komme ich daran vorbei?",
+        "ritual": "Erledige eine Aufgabe, die du aufgeschoben hast."
+      },
+      "waxing_gibbous": {
+        "theme": "Wachstum & Geduld",
+        "meaning": "Das Licht wächst weiter. Verfeinere, justiere nach und vertraue dem Prozess; die Ernte ist nah.",
+        "question": "Was braucht noch Feinschliff, bevor es aufblühen kann?",
+        "ritual": "Prüfe deine Absichten und passe eine davon an."
+      },
+      "full": {
+        "theme": "Vollendung",
+        "meaning": "Der Mond ist voll beleuchtet. Gefühle sind intensiv und Dinge kommen ans Licht. Feiere, was gewachsen ist, und sieh klar.",
+        "question": "Was ist mir in diesem Monat klar geworden?",
+        "ritual": "Schreib auf, wofür du dankbar bist und was du loslassen willst."
+      },
+      "waning_gibbous": {
+        "theme": "Dankbarkeit & Teilen",
+        "meaning": "Das Licht beginnt zu schwinden. Teile, was du gelernt hast, und sei dankbar für das, was kam.",
+        "question": "Was kann ich mit anderen teilen?",
+        "ritual": "Bedanke dich bei jemandem, der dir diesen Monat geholfen hat."
+      },
+      "last_quarter": {
+        "theme": "Loslassen",
+        "meaning": "Wieder halb beleuchtet, nun abnehmend. Lass Gewohnheiten, Gedanken und Dinge los, die dir nicht mehr dienen.",
+        "question": "Wovon bin ich bereit, mich zu lösen?",
+        "ritual": "Räume eine Schublade, einen Ordner oder eine Gewohnheit auf."
+      },
+      "waning_crescent": {
+        "theme": "Ruhe & Erneuerung",
+        "meaning": "Die letzte schmale Sichel vor der Dunkelheit. Werde langsamer, ruhe dich aus und tanke auf vor dem neuen Zyklus.",
+        "question": "Was brauche ich, um mich auszuruhen und zu erholen?",
+        "ritual": "Geh früh schlafen und verbringe den Abend ohne Bildschirm."
+      }
+    }
   }
 }

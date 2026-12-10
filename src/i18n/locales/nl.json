@@ -632,5 +632,70 @@
       "6": "Maak één taak af voordat je aan de volgende begint.",
       "7": "Neem tijd om te rusten; ook dat is productief."
     }
+  },
+  "mooncenter": {
+    "title": "Maancentrum",
+    "subtitle": "Live uit de hemel",
+    "illumination": "Verlichting",
+    "cycle_day": "Dag {{day}} van de cyclus",
+    "next_new": "Volgende nieuwe maan",
+    "next_full": "Volgende volle maan",
+    "days_left": "Dagen te gaan",
+    "energy": "Energie van deze fase",
+    "question": "Reflectievraag",
+    "ritual": "Klein ritueel",
+    "cycle": "De maancyclus",
+    "now": "Nu",
+    "tap_hint": "Tik op een fase om meer te lezen",
+    "phases": {
+      "new": {
+        "theme": "Nieuw begin",
+        "meaning": "De hemel is donker en de cyclus begint opnieuw. Een stil moment om te zaaien: stel intenties en kies wat je deze maand wilt laten groeien.",
+        "question": "Waar wil ik echt aan beginnen?",
+        "ritual": "Schrijf drie intenties op papier en bewaar ze tot volle maan."
+      },
+      "waxing_crescent": {
+        "theme": "Intenties en doelen",
+        "meaning": "Het eerste smalle streepje licht verschijnt. Je intenties vragen om kleine, concrete stappen en een beetje vertrouwen.",
+        "question": "Welke kleine stap kan ik vandaag zetten?",
+        "ritual": "Kies één intentie en zet voor het slapengaan een eerste stap."
+      },
+      "first_quarter": {
+        "theme": "In actie komen",
+        "meaning": "De helft van de Maan is verlicht. Nu duiken obstakels op die testen hoe graag je het wilt. Beslis en handel.",
+        "question": "Wat houdt me tegen, en hoe kom ik daar voorbij?",
+        "ritual": "Rond één taak af die je hebt uitgesteld."
+      },
+      "waxing_gibbous": {
+        "theme": "Groei en geduld",
+        "meaning": "Het licht blijft groeien. Verfijn, stel bij en vertrouw op het proces; de oogst is dichtbij.",
+        "question": "Wat moet nog bijgeschaafd worden voordat het kan bloeien?",
+        "ritual": "Bekijk je intenties en pas er één aan."
+      },
+      "full": {
+        "theme": "Voltooiing",
+        "meaning": "De Maan is volledig verlicht. Emoties zijn sterk en dingen komen aan het licht. Vier wat gegroeid is en kijk helder.",
+        "question": "Wat is me deze maand duidelijk geworden?",
+        "ritual": "Schrijf op waar je dankbaar voor bent en wat je wilt loslaten."
+      },
+      "waning_gibbous": {
+        "theme": "Dankbaarheid en delen",
+        "meaning": "Het licht begint af te nemen. Deel wat je hebt geleerd en wees dankbaar voor wat er kwam.",
+        "question": "Wat kan ik met anderen delen?",
+        "ritual": "Bedank iemand die je deze maand heeft geholpen."
+      },
+      "last_quarter": {
+        "theme": "Loslaten",
+        "meaning": "Weer half verlicht, nu afnemend. Laat gewoontes, gedachten en spullen los die je niet meer dienen.",
+        "question": "Wat ben ik klaar om los te laten?",
+        "ritual": "Ruim één la, map of gewoonte op."
+      },
+      "waning_crescent": {
+        "theme": "Rust en vernieuwing",
+        "meaning": "De laatste dunne sikkel voor de duisternis. Vertraag, rust uit en laad op voor de nieuwe cyclus.",
+        "question": "Wat heb ik nodig om te rusten en te herstellen?",
+        "ritual": "Ga vroeg slapen en houd de avond schermvrij."
+      }
+    }
   }
 }
