@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Platform, View } from 'react-native';
 import { useSubscriptionStore } from '../../store/useSubscriptionStore';
 import { colors } from '../../constants/colors';
+import { initAds } from '../../services/adsInit';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 let BannerAdComp: any = null;
@@ -17,7 +18,7 @@ function loadAdMob(): Promise<boolean> {
         try {
           // @ts-ignore — installed at EAS build time
           const mod = await import('react-native-google-mobile-ads');
-          await mod.default().initialize();
+          if (!(await initAds(mod))) return resolve(false);
           BannerAdComp = mod.BannerAd;
           BannerAdSizeConst = mod.BannerAdSize;
           bannerUnitId = __DEV__

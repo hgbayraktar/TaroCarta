@@ -1,4 +1,5 @@
 import { Platform } from 'react-native';
+import { initAds } from './adsInit';
 
 /**
  * "Watch an ad for one more reading". The install id is passed to AdMob server-side verification,
@@ -26,7 +27,7 @@ export async function showRewardedAd(installId: string): Promise<boolean> {
     const unitId = rewardedUnitId(mod.TestIds.REWARDED);
     if (!unitId) return false;
 
-    await mod.default().initialize();
+    if (!(await initAds(mod))) return false;
     const ad = mod.RewardedAd.createForAdRequest(unitId, {
       serverSideVerificationOptions: { userId: installId },
     });

@@ -17,6 +17,7 @@ import Animated, {
 import { AnimatedBackground } from '@components/ui/AnimatedBackground';
 import { MysticText } from '@components/ui/MysticText';
 import { MoonDisc } from '@components/ui/MoonDisc';
+import Svg, { Circle, Defs, RadialGradient, Stop } from 'react-native-svg';
 import { ScreenErrorBoundary } from '@components/ui/ScreenErrorBoundary';
 import { colors } from '@constants/colors';
 import { getMoonPhase, nextMoonEvent, MOON_PHASES, MOON_EMOJI, type MoonPhaseKey } from '../utils/moonPhase';
@@ -55,24 +56,20 @@ function Halo() {
     opacity: 0.25 + pulse.value * 0.25,
     transform: [{ scale: 1 + pulse.value * 0.08 }],
   }));
+  const d = MOON_SIZE + 70;
   return (
-    <Animated.View
-      pointerEvents="none"
-      style={[
-        {
-          position: 'absolute',
-          width: MOON_SIZE + 70,
-          height: MOON_SIZE + 70,
-          borderRadius: (MOON_SIZE + 70) / 2,
-          backgroundColor: colors.purple,
-          shadowColor: colors.goldLight,
-          shadowOpacity: 0.9,
-          shadowRadius: 40,
-          shadowOffset: { width: 0, height: 0 },
-        },
-        style,
-      ]}
-    />
+    <Animated.View pointerEvents="none" style={[{ position: 'absolute', width: d, height: d }, style]}>
+      <Svg width={d} height={d}>
+        <Defs>
+          <RadialGradient id="halo" cx="50%" cy="50%" r="50%">
+            <Stop offset="0.55" stopColor={colors.goldLight} stopOpacity={0.55} />
+            <Stop offset="0.75" stopColor={colors.purple} stopOpacity={0.3} />
+            <Stop offset="1" stopColor={colors.purple} stopOpacity={0} />
+          </RadialGradient>
+        </Defs>
+        <Circle cx={d / 2} cy={d / 2} r={d / 2} fill="url(#halo)" />
+      </Svg>
+    </Animated.View>
   );
 }
 

@@ -4,6 +4,7 @@
  * reading continues.
  */
 import { Platform } from 'react-native';
+import { initAds } from './adsInit';
 
 const LOAD_TIMEOUT_MS = 8000;
 
@@ -18,7 +19,7 @@ export async function showInterstitialBeforeReading(): Promise<void> {
         : process.env.EXPO_PUBLIC_ADMOB_IOS_INTERSTITIAL_ID;
     if (!unitId) return;
 
-    await mod.default().initialize();
+    if (!(await initAds(mod))) return;
     const ad = mod.InterstitialAd.createForAdRequest(unitId);
 
     await new Promise<void>((resolve) => {
