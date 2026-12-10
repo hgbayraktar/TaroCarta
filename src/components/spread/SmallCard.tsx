@@ -22,9 +22,12 @@ interface SmallCardProps {
   positionLabel: string;
   onPress: () => void;
   accessibilityLabel: string;
+  /** Card width; height keeps the tarot ratio. */
+  width?: number;
 }
 
-export function SmallCard({ cardId, isRevealed, isReversed, cardName, positionLabel, onPress, accessibilityLabel }: SmallCardProps) {
+export function SmallCard({ cardId, isRevealed, isReversed, cardName, positionLabel, onPress, accessibilityLabel, width = W }: SmallCardProps) {
+  const size = { width, height: (width * H) / W };
   const rotation = useSharedValue(isRevealed ? 1 : 0);
 
   const frontStyle = useAnimatedStyle(() => ({
@@ -47,19 +50,19 @@ export function SmallCard({ cardId, isRevealed, isReversed, cardName, positionLa
 
   return (
     <View className="items-center gap-1">
-      <MysticText variant="muted" size="xs" style={{ textAlign: 'center', maxWidth: W + 8 }}>
+      <MysticText variant="muted" size="xs" style={{ textAlign: 'center', maxWidth: width + 8 }}>
         {positionLabel}
       </MysticText>
       <Pressable
         onPress={handlePress}
         accessibilityLabel={accessibilityLabel}
         accessibilityRole="button"
-        style={styles.container}
+        style={size}
       >
-        <Animated.View style={[styles.face, backStyle, styles.back]}>
+        <Animated.View style={[styles.face, size, backStyle]}>
           <MysticText variant="gold" size="sm">✦</MysticText>
         </Animated.View>
-        <Animated.View style={[styles.face, styles.absolute, frontStyle, styles.front]}>
+        <Animated.View style={[styles.face, size, styles.absolute, frontStyle]}>
           <CardFront cardId={cardId} cardName={cardName} isReversed={isReversed} compact />
         </Animated.View>
       </Pressable>

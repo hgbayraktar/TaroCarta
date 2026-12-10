@@ -1,7 +1,8 @@
 import Anthropic from '@anthropic-ai/sdk';
 
 const MODEL = 'claude-haiku-4-5';
-const MAX_TOKENS = 1024;
+// Twelve-card spreads need room for every position.
+const MAX_TOKENS = 1600;
 
 const anthropic = new Anthropic({ apiKey: process.env['ANTHROPIC_API_KEY'] });
 
@@ -22,6 +23,13 @@ const SPREAD_NAMES: Record<string, string> = {
   three_card: 'Three-Card Spread (Past / Present / Future)',
   celtic_cross: 'Celtic Cross (10 cards)',
   relationship: 'Relationship Spread (5 cards)',
+  love: 'Love Reading', soulmate: 'Soulmate Spread', ex_lover: 'Ex-Lover Spread', marriage: 'Marriage Spread',
+  career: 'Career Spread', money: 'Money and Abundance Spread', decision: 'Decision Spread (two options)',
+  horseshoe: 'Horseshoe Spread', pentagram: 'Pentagram Spread (spirit and the four elements)',
+  new_moon: 'New Moon Intention Spread', full_moon: 'Full Moon Release Spread', zodiac: 'Zodiac Houses Spread (12 cards)',
+  mind_body_spirit: 'Mind, Body and Spirit Spread', self_discovery: 'Self-Discovery Spread', shadow_work: 'Shadow Work Spread',
+  life_path: 'Life Path Spread', dream: 'Dream Interpretation Spread', weekly: 'Weekly Spread (one card per day)',
+  monthly: 'Monthly Spread (one card per week)', year_ahead: 'Year Ahead Spread (one card per month)',
 };
 
 const SYSTEM_PROMPT = `You are a wise, supportive tarot reader with deep knowledge of symbolism and psychology.

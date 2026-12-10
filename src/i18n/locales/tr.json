@@ -697,5 +697,439 @@
         "ritual": "Erken yat ve akşamı ekransız geçir."
       }
     }
+  },
+  "catalog": {
+    "explore_kicker": "TaroCarta",
+    "explore_title": "Kartların Dünyası",
+    "explore_subtitle": "Bugün neyi keşfetmek istersin?",
+    "spread_count": "Açılım: {{count}}",
+    "back": "Tüm kategoriler",
+    "preview": "Kart dizilimi",
+    "free": "Ücretsiz",
+    "change": "Başka açılım seç",
+    "explore_cta": "Tüm açılımları keşfet",
+    "free_badge": "Ücretsiz",
+    "categories": {
+      "love": {
+        "name": "Aşk ve İlişkiler",
+        "desc": "Kalp, bağlar ve ruh eşleri"
+      },
+      "career": {
+        "name": "Para ve Kariyer",
+        "desc": "İş, hedefler ve bolluk"
+      },
+      "future": {
+        "name": "Gelecek ve Kararlar",
+        "desc": "Seçimler ve önündekiler"
+      },
+      "moon": {
+        "name": "Ay ve Astroloji",
+        "desc": "Ay döngüleri ve burçlar"
+      },
+      "self": {
+        "name": "Kendini Keşfet",
+        "desc": "Zihin, gölge ve amaç"
+      },
+      "time": {
+        "name": "Zaman Açılımları",
+        "desc": "Haftan, ayın ve yılın"
+      },
+      "classic": {
+        "name": "Klasik Açılımlar",
+        "desc": "Tek kart, üç kart, Kelt Haçı"
+      },
+      "oracle": {
+        "name": "Kehanet Araçları",
+        "desc": "Runlar ve sarkaç, kart gerekmez"
+      }
+    },
+    "spreads": {
+      "single": {
+        "desc": "Tek kart, tek net mesaj"
+      },
+      "three_card": {
+        "desc": "Geçmiş, şimdi ve gelecek bir bakışta"
+      },
+      "celtic_cross": {
+        "desc": "En derin klasik on kartlık okuma"
+      },
+      "relationship": {
+        "desc": "İki kişi arasındaki dinamik"
+      },
+      "love": {
+        "name": "Aşk Açılımı",
+        "desc": "Kalbin ve ilişkin nerede duruyor"
+      },
+      "soulmate": {
+        "name": "Ruh Eşi",
+        "desc": "Aradığın aşk"
+      },
+      "ex_lover": {
+        "name": "Eski Sevgili",
+        "desc": "Kapanış, dersler ve yola devam"
+      },
+      "marriage": {
+        "name": "Evlilik",
+        "desc": "Bir birlikteliğin temeli ve geleceği"
+      },
+      "career": {
+        "name": "Kariyer",
+        "desc": "Yolun, güçlü yanların ve fırsatların"
+      },
+      "money": {
+        "name": "Para ve Bolluk",
+        "desc": "Zenginlikle ilişkin"
+      },
+      "decision": {
+        "name": "Karar Verme",
+        "desc": "İki seçeneği netlikle tart"
+      },
+      "horseshoe": {
+        "name": "At Nalı",
+        "desc": "Geçmişten sonuca yedi adım"
+      },
+      "pentagram": {
+        "name": "Pentagram",
+        "desc": "Ruh ve dört element"
+      },
+      "new_moon": {
+        "name": "Yeni Ay",
+        "desc": "Yeni döngü için niyet belirle"
+      },
+      "full_moon": {
+        "name": "Dolunay",
+        "desc": "Bırak, kutla ve net gör"
+      },
+      "zodiac": {
+        "name": "Burç Evleri",
+        "desc": "On iki ev, hayatın her alanı"
+      },
+      "mind_body_spirit": {
+        "name": "Zihin, Beden ve Ruh",
+        "desc": "Bütün benliğine bir bak"
+      },
+      "self_discovery": {
+        "name": "Kendini Keşfet",
+        "desc": "Yeteneklerin, korkuların ve sıradaki adımın"
+      },
+      "shadow_work": {
+        "name": "Gölge Çalışması",
+        "desc": "Gizli yanınla tanış ve onu kucakla"
+      },
+      "life_path": {
+        "name": "Yaşam Yolu",
+        "desc": "Kökler, amaç ve yeni bölüm"
+      },
+      "dream": {
+        "name": "Rüya Yorumu",
+        "desc": "Rüyan sana ne anlatıyor"
+      },
+      "weekly": {
+        "name": "Haftalık Tarot",
+        "desc": "Haftanın her günü için bir kart"
+      },
+      "monthly": {
+        "name": "Aylık Tarot",
+        "desc": "Önündeki her haftanın enerjisi"
+      },
+      "year_ahead": {
+        "name": "Önümüzdeki Yıl",
+        "desc": "Her ay için bir kart"
+      }
+    },
+    "positions": {
+      "love": [
+        "Şu anki kalbin",
+        "Onun duyguları",
+        "Sizi bağlayan",
+        "Aşkı engelleyen",
+        "İlişkinin yönü"
+      ],
+      "soulmate": [
+        "Aşkta sen",
+        "Aradığın",
+        "Ruh eşinin enerjisi",
+        "Nerede karşılaşacaksınız",
+        "Bırakman gereken",
+        "Yol için rehberlik"
+      ],
+      "ex_lover": [
+        "Neden bitti",
+        "Hâlâ taşıdığın",
+        "Onun şimdiki duyguları",
+        "Ders",
+        "Önündeki yol"
+      ],
+      "marriage": [
+        "Sen",
+        "Partnerin",
+        "Ortak temel",
+        "Güçlü yanlar",
+        "Zorluklar",
+        "Ev ve aile",
+        "Birlikte gelecek"
+      ],
+      "career": [
+        "Mevcut durum",
+        "Güçlü yanların",
+        "Engeller",
+        "Gizli fırsat",
+        "Sonuç"
+      ],
+      "money": [
+        "Maddi durum",
+        "Para bakış açın",
+        "Bolluğu engelleyen",
+        "Fırsat",
+        "Tavsiye"
+      ],
+      "decision": [
+        "Durum",
+        "A seçeneği",
+        "B seçeneği",
+        "Bilmen gereken",
+        "Tavsiye"
+      ],
+      "horseshoe": [
+        "Geçmiş",
+        "Şimdi",
+        "Gizli etkiler",
+        "Engeller",
+        "Çevrendekiler",
+        "En iyi hamle",
+        "Sonuç"
+      ],
+      "pentagram": [
+        "Ruh",
+        "Hava, düşüncelerin",
+        "Ateş, tutkun",
+        "Su, duyguların",
+        "Toprak, maddi dünya"
+      ],
+      "new_moon": [
+        "Belirlenecek niyet",
+        "Onu destekleyen",
+        "İlk adım"
+      ],
+      "full_moon": [
+        "Gün yüzüne çıkan",
+        "Bırakılacak",
+        "Kutlanacak"
+      ],
+      "zodiac": [
+        "1. ev, benlik",
+        "2. ev, para ve değerler",
+        "3. ev, iletişim",
+        "4. ev, yuva ve aile",
+        "5. ev, aşk ve yaratıcılık",
+        "6. ev, iş ve sağlık",
+        "7. ev, ortaklıklar",
+        "8. ev, dönüşüm",
+        "9. ev, seyahat ve inançlar",
+        "10. ev, kariyer",
+        "11. ev, dostlar ve umutlar",
+        "12. ev, bilinçaltı"
+      ],
+      "mind_body_spirit": [
+        "Zihin",
+        "Beden",
+        "Ruh"
+      ],
+      "self_discovery": [
+        "Kim olduğun",
+        "Seni harekete geçiren",
+        "Gizli yeteneğin",
+        "Korkun",
+        "İhtiyacın",
+        "Sıradaki adımın"
+      ],
+      "shadow_work": [
+        "Gölgen",
+        "Nereden geliyor",
+        "Nasıl ortaya çıkıyor",
+        "Neyi koruyor",
+        "Gizli armağanı",
+        "Onu nasıl kucaklarsın"
+      ],
+      "life_path": [
+        "Köklerin",
+        "Yeteneklerin",
+        "Zorlukların",
+        "Amacın",
+        "Şimdiki evre",
+        "Yeni bölüm",
+        "Rehberlik"
+      ],
+      "dream": [
+        "Rüyanın mesajı",
+        "Ardındaki duygular",
+        "Ortaya çıkardığı",
+        "Gündelik hayatla bağı",
+        "Rehberlik"
+      ],
+      "monthly": [
+        "1. hafta",
+        "2. hafta",
+        "3. hafta",
+        "4. hafta"
+      ],
+      "weekly": [
+        "Pazartesi",
+        "Salı",
+        "Çarşamba",
+        "Perşembe",
+        "Cuma",
+        "Cumartesi",
+        "Pazar"
+      ],
+      "year_ahead": [
+        "1. ay",
+        "2. ay",
+        "3. ay",
+        "4. ay",
+        "5. ay",
+        "6. ay",
+        "7. ay",
+        "8. ay",
+        "9. ay",
+        "10. ay",
+        "11. ay",
+        "12. ay"
+      ]
+    }
+  },
+  "rune": {
+    "title": "Rün Kehaneti",
+    "subtitle": "Kadim İskandinav sembolleri",
+    "hint": "Sorunu aklında tut, sonra çek.",
+    "draw_one": "Bir rün çek",
+    "draw_three": "Üç rün çek",
+    "again": "Yeniden çek",
+    "runes": {
+      "fehu": {
+        "keyword": "Bereket",
+        "meaning": "Bolluk sana doğru akıyor. Kazandığının değerini bil ve akıllıca paylaş."
+      },
+      "uruz": {
+        "keyword": "Güç",
+        "meaning": "Ham enerji ve sağlık senden yana. Aşmak için gücüne güven."
+      },
+      "thurisaz": {
+        "keyword": "Koruma",
+        "meaning": "Kapıda bir sınav var. Dur, sınırlarını koru ve dikkatle hareket et."
+      },
+      "ansuz": {
+        "keyword": "Mesaj",
+        "meaning": "Dikkatle dinle: bilgelik sözlerle, bir öğütle ya da bir işaretle geliyor."
+      },
+      "raidho": {
+        "keyword": "Yolculuk",
+        "meaning": "Hareket ve ilerleme: bir seyahat, yeni bir yön ya da ileri bir adım."
+      },
+      "kenaz": {
+        "keyword": "İçgörü",
+        "meaning": "Karanlıkta bir meşale. Yaratıcılık ve netlik yolunu aydınlatıyor."
+      },
+      "gebo": {
+        "keyword": "Armağan",
+        "meaning": "Vermek ve almak arasında denge. Bir ortaklık ya da cömert bir alışveriş."
+      },
+      "wunjo": {
+        "keyword": "Neşe",
+        "meaning": "Uyum, mutluluk ve aidiyet duygusu yakın."
+      },
+      "hagalaz": {
+        "keyword": "Sarsıntı",
+        "meaning": "Ani değişim zemini temizliyor. Şimdi kırılan, yeniye yer açıyor."
+      },
+      "nauthiz": {
+        "keyword": "İhtiyaç",
+        "meaning": "Kısıtlama sabrı öğretir. Gerçekten neye ihtiyacın olduğuna odaklan."
+      },
+      "isa": {
+        "keyword": "Durgunluk",
+        "meaning": "Şimdilik her şey donmuş. Dur, dinlen ve buzların çözülmesini bekle."
+      },
+      "jera": {
+        "keyword": "Hasat",
+        "meaning": "Sabır karşılığını veriyor. Ektiklerin kendi zamanında olgunlaşıyor."
+      },
+      "eihwaz": {
+        "keyword": "Dayanıklılık",
+        "meaning": "Derin kökler seni taşıyor. Değişim sırasında sağlam dur."
+      },
+      "perthro": {
+        "keyword": "Gizem",
+        "meaning": "Bilinmeyen devrede. Kadere güven ve sürprizlere yer bırak."
+      },
+      "algiz": {
+        "keyword": "Kalkan",
+        "meaning": "Korunuyor ve yönlendiriliyorsun. Sezgilerini izle."
+      },
+      "sowilo": {
+        "keyword": "Başarı",
+        "meaning": "Güneş senin için parlıyor: zafer, canlılık ve özgüven."
+      },
+      "tiwaz": {
+        "keyword": "Cesaret",
+        "meaning": "Onurla ve cesaretle davran. Adalet senden yana."
+      },
+      "berkano": {
+        "keyword": "Büyüme",
+        "meaning": "Yeni başlangıçlar, şefkat ve fikirler için verimli toprak."
+      },
+      "ehwaz": {
+        "keyword": "Ortaklık",
+        "meaning": "Güven ve takım çalışması seni ileri taşıyor."
+      },
+      "mannaz": {
+        "keyword": "İnsanlık",
+        "meaning": "Kendine ve başkaları arasındaki yerine bak. Topluluk seni destekliyor."
+      },
+      "laguz": {
+        "keyword": "Sezgi",
+        "meaning": "Akışa bırak. Duyguların ve rüyaların mesaj taşıyor."
+      },
+      "ingwaz": {
+        "keyword": "Doğurganlık",
+        "meaning": "Yeni büyümeden önce sessiz bir mola. Bir şey doğmak üzere."
+      },
+      "dagaz": {
+        "keyword": "Atılım",
+        "meaning": "Gecenin ardından şafak: bir dönüm noktası ve yeni bir farkındalık."
+      },
+      "othala": {
+        "keyword": "Miras",
+        "meaning": "Yuva, kökler ve gerçekten sana ait olan. Gücünü kökenlerinden al."
+      }
+    }
+  },
+  "pendulum": {
+    "title": "Sarkaç",
+    "subtitle": "Evet mi, hayır mı?",
+    "hint": "Net bir evet-hayır sorusuna odaklan, sonra sarkacın sallanmasına izin ver.",
+    "placeholder": "Evet-hayır sorun…",
+    "ask": "Sarkaca sor",
+    "swinging": "Sarkaç hareket ediyor…",
+    "again": "Yeniden sor",
+    "disclaimer": "Düşünmek ve eğlenmek içindir.",
+    "answers": {
+      "yes": {
+        "title": "Evet",
+        "text": "Enerji açıkça olumlu."
+      },
+      "no": {
+        "title": "Hayır",
+        "text": "Enerji diğer yönü gösteriyor."
+      },
+      "maybe": {
+        "title": "Belki",
+        "text": "Sonuç hâlâ açık; seçimlerin onu şekillendirecek."
+      },
+      "later": {
+        "title": "Şimdi değil",
+        "text": "Cevap henüz hazır değil. Daha sonra yeniden sor."
+      }
+    }
   }
 }

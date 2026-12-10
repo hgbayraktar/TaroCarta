@@ -697,5 +697,439 @@
         "ritual": "Geh früh schlafen und verbringe den Abend ohne Bildschirm."
       }
     }
+  },
+  "catalog": {
+    "explore_kicker": "TaroCarta",
+    "explore_title": "Welt der Karten",
+    "explore_subtitle": "Was möchtest du heute erkunden?",
+    "spread_count": "Legungen: {{count}}",
+    "back": "Alle Kategorien",
+    "preview": "Kartenbild",
+    "free": "Kostenlos",
+    "change": "Andere Legung wählen",
+    "explore_cta": "Alle Legungen entdecken",
+    "free_badge": "Kostenlos",
+    "categories": {
+      "love": {
+        "name": "Liebe & Beziehungen",
+        "desc": "Herz, Bindungen und Seelenpartner"
+      },
+      "career": {
+        "name": "Geld & Karriere",
+        "desc": "Arbeit, Ziele und Fülle"
+      },
+      "future": {
+        "name": "Zukunft & Entscheidungen",
+        "desc": "Wahlmöglichkeiten und was kommt"
+      },
+      "moon": {
+        "name": "Mond & Astrologie",
+        "desc": "Mondzyklen und Tierkreis"
+      },
+      "self": {
+        "name": "Selbstentdeckung",
+        "desc": "Geist, Schatten und Bestimmung"
+      },
+      "time": {
+        "name": "Zeit-Legungen",
+        "desc": "Deine Woche, dein Monat, dein Jahr"
+      },
+      "classic": {
+        "name": "Klassische Legungen",
+        "desc": "Eine Karte, drei Karten, Keltisches Kreuz"
+      },
+      "oracle": {
+        "name": "Orakel-Werkzeuge",
+        "desc": "Runen und Pendel, ganz ohne Karten"
+      }
+    },
+    "spreads": {
+      "single": {
+        "desc": "Eine Karte, eine klare Botschaft"
+      },
+      "three_card": {
+        "desc": "Vergangenheit, Gegenwart und Zukunft auf einen Blick"
+      },
+      "celtic_cross": {
+        "desc": "Die tiefste klassische Legung mit zehn Karten"
+      },
+      "relationship": {
+        "desc": "Die Dynamik zwischen zwei Menschen"
+      },
+      "love": {
+        "name": "Liebeslegung",
+        "desc": "Wo dein Herz und eure Bindung stehen"
+      },
+      "soulmate": {
+        "name": "Seelenpartner",
+        "desc": "Die Liebe, nach der du suchst"
+      },
+      "ex_lover": {
+        "name": "Ex-Partner",
+        "desc": "Abschluss, Lektionen und Weitergehen"
+      },
+      "marriage": {
+        "name": "Ehe",
+        "desc": "Fundament und Zukunft einer Verbindung"
+      },
+      "career": {
+        "name": "Karriere",
+        "desc": "Dein Weg, deine Stärken und Chancen"
+      },
+      "money": {
+        "name": "Geld & Fülle",
+        "desc": "Deine Beziehung zum Wohlstand"
+      },
+      "decision": {
+        "name": "Entscheidung",
+        "desc": "Zwei Optionen klar abwägen"
+      },
+      "horseshoe": {
+        "name": "Hufeisen",
+        "desc": "Sieben Schritte von der Vergangenheit zum Ergebnis"
+      },
+      "pentagram": {
+        "name": "Pentagramm",
+        "desc": "Geist und die vier Elemente"
+      },
+      "new_moon": {
+        "name": "Neumond",
+        "desc": "Absichten für den neuen Zyklus"
+      },
+      "full_moon": {
+        "name": "Vollmond",
+        "desc": "Loslassen, feiern und klar sehen"
+      },
+      "zodiac": {
+        "name": "Tierkreishäuser",
+        "desc": "Zwölf Häuser, jeder Lebensbereich"
+      },
+      "mind_body_spirit": {
+        "name": "Geist, Körper & Seele",
+        "desc": "Ein Blick auf dein ganzes Selbst"
+      },
+      "self_discovery": {
+        "name": "Selbstentdeckung",
+        "desc": "Deine Gaben, Ängste und nächsten Schritte"
+      },
+      "shadow_work": {
+        "name": "Schattenarbeit",
+        "desc": "Deiner verborgenen Seite begegnen"
+      },
+      "life_path": {
+        "name": "Lebensweg",
+        "desc": "Wurzeln, Bestimmung und neues Kapitel"
+      },
+      "dream": {
+        "name": "Traumdeutung",
+        "desc": "Was dein Traum dir sagt"
+      },
+      "weekly": {
+        "name": "Wochen-Tarot",
+        "desc": "Eine Karte für jeden Wochentag"
+      },
+      "monthly": {
+        "name": "Monats-Tarot",
+        "desc": "Die Energie jeder kommenden Woche"
+      },
+      "year_ahead": {
+        "name": "Jahresvorschau",
+        "desc": "Eine Karte für jeden Monat"
+      }
+    },
+    "positions": {
+      "love": [
+        "Dein Herz jetzt",
+        "Seine/ihre Gefühle",
+        "Was euch verbindet",
+        "Was die Liebe blockiert",
+        "Wohin es geht"
+      ],
+      "soulmate": [
+        "Du in der Liebe",
+        "Was du suchst",
+        "Energie deines Seelenpartners",
+        "Wo ihr euch begegnet",
+        "Was du loslassen solltest",
+        "Rat für den Weg"
+      ],
+      "ex_lover": [
+        "Warum es endete",
+        "Was du noch trägst",
+        "Seine/ihre Gefühle jetzt",
+        "Die Lektion",
+        "Dein Weg nach vorn"
+      ],
+      "marriage": [
+        "Du",
+        "Dein Partner",
+        "Gemeinsames Fundament",
+        "Stärken",
+        "Herausforderungen",
+        "Zuhause und Familie",
+        "Gemeinsame Zukunft"
+      ],
+      "career": [
+        "Aktuelle Lage",
+        "Deine Stärken",
+        "Hindernisse",
+        "Verborgene Chance",
+        "Ergebnis"
+      ],
+      "money": [
+        "Finanzielle Lage",
+        "Deine Einstellung zu Geld",
+        "Was Fülle blockiert",
+        "Chance",
+        "Rat"
+      ],
+      "decision": [
+        "Die Situation",
+        "Option A",
+        "Option B",
+        "Was du wissen solltest",
+        "Rat"
+      ],
+      "horseshoe": [
+        "Vergangenheit",
+        "Gegenwart",
+        "Verborgene Einflüsse",
+        "Hindernisse",
+        "Menschen um dich",
+        "Bester Schritt",
+        "Ergebnis"
+      ],
+      "pentagram": [
+        "Geist",
+        "Luft, deine Gedanken",
+        "Feuer, dein Antrieb",
+        "Wasser, deine Gefühle",
+        "Erde, die materielle Welt"
+      ],
+      "new_moon": [
+        "Absicht",
+        "Was sie unterstützt",
+        "Erster Schritt"
+      ],
+      "full_moon": [
+        "Was ans Licht kam",
+        "Was du loslässt",
+        "Was du feierst"
+      ],
+      "zodiac": [
+        "1. Haus, das Selbst",
+        "2. Haus, Geld und Werte",
+        "3. Haus, Kommunikation",
+        "4. Haus, Heim und Familie",
+        "5. Haus, Liebe und Kreativität",
+        "6. Haus, Arbeit und Gesundheit",
+        "7. Haus, Partnerschaften",
+        "8. Haus, Wandlung",
+        "9. Haus, Reisen und Glaube",
+        "10. Haus, Beruf",
+        "11. Haus, Freunde und Hoffnungen",
+        "12. Haus, das Unbewusste"
+      ],
+      "mind_body_spirit": [
+        "Geist",
+        "Körper",
+        "Seele"
+      ],
+      "self_discovery": [
+        "Wer du bist",
+        "Was dich antreibt",
+        "Dein verborgenes Talent",
+        "Deine Angst",
+        "Was du brauchst",
+        "Dein nächster Schritt"
+      ],
+      "shadow_work": [
+        "Dein Schatten",
+        "Woher er kommt",
+        "Wie er sich zeigt",
+        "Was er schützt",
+        "Seine verborgene Gabe",
+        "Wie du ihn annimmst"
+      ],
+      "life_path": [
+        "Deine Wurzeln",
+        "Deine Gaben",
+        "Deine Herausforderungen",
+        "Deine Bestimmung",
+        "Aktuelle Phase",
+        "Nächstes Kapitel",
+        "Rat"
+      ],
+      "dream": [
+        "Botschaft des Traums",
+        "Gefühle dahinter",
+        "Was er enthüllt",
+        "Bezug zum Alltag",
+        "Rat"
+      ],
+      "monthly": [
+        "Woche 1",
+        "Woche 2",
+        "Woche 3",
+        "Woche 4"
+      ],
+      "weekly": [
+        "Montag",
+        "Dienstag",
+        "Mittwoch",
+        "Donnerstag",
+        "Freitag",
+        "Samstag",
+        "Sonntag"
+      ],
+      "year_ahead": [
+        "Monat 1",
+        "Monat 2",
+        "Monat 3",
+        "Monat 4",
+        "Monat 5",
+        "Monat 6",
+        "Monat 7",
+        "Monat 8",
+        "Monat 9",
+        "Monat 10",
+        "Monat 11",
+        "Monat 12"
+      ]
+    }
+  },
+  "rune": {
+    "title": "Runen-Orakel",
+    "subtitle": "Alte nordische Symbole",
+    "hint": "Halte deine Frage im Sinn und ziehe dann.",
+    "draw_one": "Eine Rune ziehen",
+    "draw_three": "Drei Runen ziehen",
+    "again": "Erneut ziehen",
+    "runes": {
+      "fehu": {
+        "keyword": "Wohlstand",
+        "meaning": "Fülle fließt dir zu. Schätze, was du verdient hast, und teile es weise."
+      },
+      "uruz": {
+        "keyword": "Stärke",
+        "meaning": "Urkraft und Gesundheit sind auf deiner Seite. Vertraue deiner Kraft."
+      },
+      "thurisaz": {
+        "keyword": "Schutz",
+        "meaning": "Eine Prüfung am Tor. Halte inne, wahre deine Grenzen und handle mit Bedacht."
+      },
+      "ansuz": {
+        "keyword": "Botschaft",
+        "meaning": "Hör genau hin: Weisheit kommt durch Worte, einen Rat oder ein Zeichen."
+      },
+      "raidho": {
+        "keyword": "Reise",
+        "meaning": "Bewegung und Fortschritt: eine Reise, eine neue Richtung oder ein Schritt nach vorn."
+      },
+      "kenaz": {
+        "keyword": "Erkenntnis",
+        "meaning": "Eine Fackel im Dunkeln. Kreativität und Klarheit erhellen den Weg."
+      },
+      "gebo": {
+        "keyword": "Gabe",
+        "meaning": "Gleichgewicht von Geben und Nehmen. Eine Partnerschaft oder ein großzügiger Austausch."
+      },
+      "wunjo": {
+        "keyword": "Freude",
+        "meaning": "Harmonie, Glück und Zugehörigkeit sind nah."
+      },
+      "hagalaz": {
+        "keyword": "Umbruch",
+        "meaning": "Plötzlicher Wandel räumt auf. Was jetzt zerbricht, schafft Platz für Neues."
+      },
+      "nauthiz": {
+        "keyword": "Not",
+        "meaning": "Einschränkung lehrt Geduld. Konzentriere dich auf das, was du wirklich brauchst."
+      },
+      "isa": {
+        "keyword": "Stillstand",
+        "meaning": "Gerade ist alles eingefroren. Ruhe dich aus und warte auf das Tauwetter."
+      },
+      "jera": {
+        "keyword": "Ernte",
+        "meaning": "Geduld zahlt sich aus. Was du gesät hast, reift zu seiner Zeit."
+      },
+      "eihwaz": {
+        "keyword": "Ausdauer",
+        "meaning": "Tiefe Wurzeln tragen dich. Bleib standhaft im Wandel."
+      },
+      "perthro": {
+        "keyword": "Geheimnis",
+        "meaning": "Das Unbekannte spielt mit. Vertraue dem Schicksal und lass Raum für Überraschungen."
+      },
+      "algiz": {
+        "keyword": "Schild",
+        "meaning": "Du bist beschützt und geführt. Folge deinem Instinkt."
+      },
+      "sowilo": {
+        "keyword": "Erfolg",
+        "meaning": "Die Sonne scheint auf dich: Sieg, Lebenskraft und Zuversicht."
+      },
+      "tiwaz": {
+        "keyword": "Mut",
+        "meaning": "Handle mit Ehre und Mut. Die Gerechtigkeit ist auf deiner Seite."
+      },
+      "berkano": {
+        "keyword": "Wachstum",
+        "meaning": "Neubeginn, Fürsorge und fruchtbarer Boden für Ideen."
+      },
+      "ehwaz": {
+        "keyword": "Partnerschaft",
+        "meaning": "Vertrauen und Teamwork bringen dich voran."
+      },
+      "mannaz": {
+        "keyword": "Menschlichkeit",
+        "meaning": "Betrachte dich und deinen Platz unter anderen. Gemeinschaft trägt dich."
+      },
+      "laguz": {
+        "keyword": "Intuition",
+        "meaning": "Lass dich treiben. Gefühle und Träume tragen Botschaften."
+      },
+      "ingwaz": {
+        "keyword": "Fruchtbarkeit",
+        "meaning": "Eine stille Pause vor neuem Wachstum. Etwas will geboren werden."
+      },
+      "dagaz": {
+        "keyword": "Durchbruch",
+        "meaning": "Morgendämmerung nach der Nacht: ein Wendepunkt und neues Bewusstsein."
+      },
+      "othala": {
+        "keyword": "Erbe",
+        "meaning": "Heimat, Wurzeln und was wirklich dir gehört. Schöpfe Kraft aus deiner Herkunft."
+      }
+    }
+  },
+  "pendulum": {
+    "title": "Pendel",
+    "subtitle": "Ja oder nein?",
+    "hint": "Konzentriere dich auf eine klare Ja-Nein-Frage und lass das Pendel schwingen.",
+    "placeholder": "Deine Ja-Nein-Frage…",
+    "ask": "Das Pendel fragen",
+    "swinging": "Das Pendel schwingt…",
+    "again": "Erneut fragen",
+    "disclaimer": "Zum Nachdenken und zur Unterhaltung.",
+    "answers": {
+      "yes": {
+        "title": "Ja",
+        "text": "Die Energie ist klar positiv."
+      },
+      "no": {
+        "title": "Nein",
+        "text": "Die Energie zeigt in die andere Richtung."
+      },
+      "maybe": {
+        "title": "Vielleicht",
+        "text": "Der Ausgang ist offen; deine Entscheidungen prägen ihn."
+      },
+      "later": {
+        "title": "Nicht jetzt",
+        "text": "Die Antwort ist noch nicht bereit. Frag später noch einmal."
+      }
+    }
   }
 }

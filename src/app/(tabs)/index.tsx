@@ -327,6 +327,13 @@ export default function HomeScreen() {
                 </TouchableOpacity>
               ))}
             </View>
+            <TouchableOpacity
+              onPress={() => router.push('/explore')}
+              accessibilityRole="button"
+              className="flex-row items-center justify-center gap-2 rounded-2xl border border-gold/60 bg-gold/10 py-4"
+            >
+              <MysticText variant="gold" size="sm">🔮 {t('catalog.explore_cta')} ›</MysticText>
+            </TouchableOpacity>
             {!isPremium && (
               <TouchableOpacity onPress={() => setPaywallVisible(true)} className="items-center py-2">
                 <MysticText variant="muted" size="xs" style={{ textAlign: 'center' }}>

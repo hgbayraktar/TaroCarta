@@ -697,5 +697,439 @@
         "ritual": "Go to bed early and keep the evening screen-free."
       }
     }
+  },
+  "catalog": {
+    "explore_kicker": "TaroCarta",
+    "explore_title": "World of Cards",
+    "explore_subtitle": "What would you like to explore today?",
+    "spread_count": "Spreads: {{count}}",
+    "back": "All categories",
+    "preview": "Card layout",
+    "free": "Free",
+    "categories": {
+      "love": {
+        "name": "Love & Relationships",
+        "desc": "Heart, bonds and soulmates"
+      },
+      "career": {
+        "name": "Money & Career",
+        "desc": "Work, goals and abundance"
+      },
+      "future": {
+        "name": "Future & Decisions",
+        "desc": "Choices and what lies ahead"
+      },
+      "moon": {
+        "name": "Moon & Astrology",
+        "desc": "Lunar cycles and the zodiac"
+      },
+      "self": {
+        "name": "Self-Discovery",
+        "desc": "Mind, shadow and purpose"
+      },
+      "time": {
+        "name": "Time Spreads",
+        "desc": "Your week, month and year"
+      },
+      "classic": {
+        "name": "Classic Spreads",
+        "desc": "Single card, three cards, Celtic Cross"
+      },
+      "oracle": {
+        "name": "Oracle Tools",
+        "desc": "Runes and the pendulum, no cards needed"
+      }
+    },
+    "spreads": {
+      "single": {
+        "desc": "One card, one clear message"
+      },
+      "three_card": {
+        "desc": "Past, present and future at a glance"
+      },
+      "celtic_cross": {
+        "desc": "The deepest classic ten-card reading"
+      },
+      "relationship": {
+        "desc": "The dynamics between two people"
+      },
+      "love": {
+        "name": "Love Reading",
+        "desc": "Where your heart and your bond stand"
+      },
+      "soulmate": {
+        "name": "Soulmate",
+        "desc": "The love you are looking for"
+      },
+      "ex_lover": {
+        "name": "Ex-Lover",
+        "desc": "Closure, lessons and moving on"
+      },
+      "marriage": {
+        "name": "Marriage",
+        "desc": "Foundations and future of a union"
+      },
+      "career": {
+        "name": "Career",
+        "desc": "Your path, strengths and chances"
+      },
+      "money": {
+        "name": "Money & Abundance",
+        "desc": "Your relationship with wealth"
+      },
+      "decision": {
+        "name": "Decision Making",
+        "desc": "Weigh two options with clarity"
+      },
+      "horseshoe": {
+        "name": "Horseshoe",
+        "desc": "Seven steps from past to outcome"
+      },
+      "pentagram": {
+        "name": "Pentagram",
+        "desc": "Spirit and the four elements"
+      },
+      "new_moon": {
+        "name": "New Moon",
+        "desc": "Set intentions for the new cycle"
+      },
+      "full_moon": {
+        "name": "Full Moon",
+        "desc": "Release, celebrate and see clearly"
+      },
+      "zodiac": {
+        "name": "Zodiac Houses",
+        "desc": "Twelve houses, every area of life"
+      },
+      "mind_body_spirit": {
+        "name": "Mind, Body & Spirit",
+        "desc": "Check in with your whole self"
+      },
+      "self_discovery": {
+        "name": "Self-Discovery",
+        "desc": "Your gifts, fears and next step"
+      },
+      "shadow_work": {
+        "name": "Shadow Work",
+        "desc": "Meet and embrace your hidden side"
+      },
+      "life_path": {
+        "name": "Life Path",
+        "desc": "Roots, purpose and the next chapter"
+      },
+      "dream": {
+        "name": "Dream Reading",
+        "desc": "What your dream is telling you"
+      },
+      "weekly": {
+        "name": "Weekly Tarot",
+        "desc": "A card for every day of the week"
+      },
+      "monthly": {
+        "name": "Monthly Tarot",
+        "desc": "The energy of each week ahead"
+      },
+      "year_ahead": {
+        "name": "Year Ahead",
+        "desc": "One card for every month"
+      }
+    },
+    "positions": {
+      "love": [
+        "Your heart now",
+        "Their feelings",
+        "What connects you",
+        "What blocks love",
+        "Where it is heading"
+      ],
+      "soulmate": [
+        "You in love",
+        "What you are seeking",
+        "Your soulmate's energy",
+        "Where you will meet",
+        "What to release",
+        "Guidance for the path"
+      ],
+      "ex_lover": [
+        "Why it ended",
+        "What you still carry",
+        "Their feelings now",
+        "The lesson",
+        "Your way forward"
+      ],
+      "marriage": [
+        "You",
+        "Your partner",
+        "Shared foundation",
+        "Strengths",
+        "Challenges",
+        "Home and family",
+        "Future together"
+      ],
+      "career": [
+        "Current situation",
+        "Your strengths",
+        "Obstacles",
+        "Hidden opportunity",
+        "Outcome"
+      ],
+      "money": [
+        "Financial situation",
+        "Money mindset",
+        "What blocks abundance",
+        "Opportunity",
+        "Advice"
+      ],
+      "decision": [
+        "The situation",
+        "Option A",
+        "Option B",
+        "What you need to know",
+        "Advice"
+      ],
+      "horseshoe": [
+        "Past",
+        "Present",
+        "Hidden influences",
+        "Obstacles",
+        "People around you",
+        "Best action",
+        "Outcome"
+      ],
+      "pentagram": [
+        "Spirit",
+        "Air, your thoughts",
+        "Fire, your drive",
+        "Water, your emotions",
+        "Earth, the material world"
+      ],
+      "new_moon": [
+        "Intention to set",
+        "What supports it",
+        "First step"
+      ],
+      "full_moon": [
+        "What has come to light",
+        "What to release",
+        "What to celebrate"
+      ],
+      "zodiac": [
+        "1st house, self",
+        "2nd house, money and values",
+        "3rd house, communication",
+        "4th house, home and family",
+        "5th house, love and creativity",
+        "6th house, work and health",
+        "7th house, partnerships",
+        "8th house, transformation",
+        "9th house, travel and beliefs",
+        "10th house, career",
+        "11th house, friends and hopes",
+        "12th house, the subconscious"
+      ],
+      "mind_body_spirit": [
+        "Mind",
+        "Body",
+        "Spirit"
+      ],
+      "self_discovery": [
+        "Who you are",
+        "What drives you",
+        "Your hidden talent",
+        "Your fear",
+        "What you need",
+        "Your next step"
+      ],
+      "shadow_work": [
+        "Your shadow",
+        "Where it comes from",
+        "How it shows up",
+        "What it protects",
+        "Its hidden gift",
+        "How to embrace it"
+      ],
+      "life_path": [
+        "Your roots",
+        "Your gifts",
+        "Your challenges",
+        "Your purpose",
+        "Current stage",
+        "Next chapter",
+        "Guidance"
+      ],
+      "dream": [
+        "The dream's message",
+        "Emotions behind it",
+        "What it reveals",
+        "Link to waking life",
+        "Guidance"
+      ],
+      "monthly": [
+        "Week 1",
+        "Week 2",
+        "Week 3",
+        "Week 4"
+      ],
+      "weekly": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "year_ahead": [
+        "Month 1",
+        "Month 2",
+        "Month 3",
+        "Month 4",
+        "Month 5",
+        "Month 6",
+        "Month 7",
+        "Month 8",
+        "Month 9",
+        "Month 10",
+        "Month 11",
+        "Month 12"
+      ]
+    },
+    "change": "Choose another spread",
+    "explore_cta": "Explore all spreads",
+    "free_badge": "Free"
+  },
+  "rune": {
+    "title": "Rune Oracle",
+    "subtitle": "Ancient Norse symbols",
+    "hint": "Hold your question in mind, then draw.",
+    "draw_one": "Draw a rune",
+    "draw_three": "Draw three runes",
+    "again": "Draw again",
+    "runes": {
+      "fehu": {
+        "keyword": "Wealth",
+        "meaning": "Abundance is flowing toward you. Value what you have earned and share it wisely."
+      },
+      "uruz": {
+        "keyword": "Strength",
+        "meaning": "Raw energy and health are on your side. Trust your power to push through."
+      },
+      "thurisaz": {
+        "keyword": "Protection",
+        "meaning": "A challenge at the gate. Pause, guard your boundaries and act with care."
+      },
+      "ansuz": {
+        "keyword": "Message",
+        "meaning": "Listen closely: wisdom arrives through words, advice or a sign."
+      },
+      "raidho": {
+        "keyword": "Journey",
+        "meaning": "Movement and progress: a trip, a new direction or a step forward."
+      },
+      "kenaz": {
+        "keyword": "Insight",
+        "meaning": "A torch in the dark. Creativity and clarity light the way."
+      },
+      "gebo": {
+        "keyword": "Gift",
+        "meaning": "Balance in giving and receiving. A partnership or a generous exchange."
+      },
+      "wunjo": {
+        "keyword": "Joy",
+        "meaning": "Harmony, happiness and a sense of belonging are near."
+      },
+      "hagalaz": {
+        "keyword": "Disruption",
+        "meaning": "Sudden change clears the ground. What breaks now makes room for the new."
+      },
+      "nauthiz": {
+        "keyword": "Need",
+        "meaning": "Constraint teaches patience. Focus on what you truly need."
+      },
+      "isa": {
+        "keyword": "Stillness",
+        "meaning": "Things are frozen for now. Pause, rest and wait for the thaw."
+      },
+      "jera": {
+        "keyword": "Harvest",
+        "meaning": "Patience pays off. What you planted is ripening in its own time."
+      },
+      "eihwaz": {
+        "keyword": "Endurance",
+        "meaning": "Deep roots carry you through. Stay steady during change."
+      },
+      "perthro": {
+        "keyword": "Mystery",
+        "meaning": "The unknown is at play. Trust fate and leave room for surprises."
+      },
+      "algiz": {
+        "keyword": "Shield",
+        "meaning": "You are protected and guided. Follow your instincts."
+      },
+      "sowilo": {
+        "keyword": "Success",
+        "meaning": "The sun shines on you: victory, vitality and confidence."
+      },
+      "tiwaz": {
+        "keyword": "Courage",
+        "meaning": "Act with honor and courage. Justice is on your side."
+      },
+      "berkano": {
+        "keyword": "Growth",
+        "meaning": "New beginnings, nurturing and fertile ground for ideas."
+      },
+      "ehwaz": {
+        "keyword": "Partnership",
+        "meaning": "Trust and teamwork move you forward."
+      },
+      "mannaz": {
+        "keyword": "Humanity",
+        "meaning": "Look at yourself and your place among others. Community supports you."
+      },
+      "laguz": {
+        "keyword": "Intuition",
+        "meaning": "Go with the flow. Your emotions and dreams carry messages."
+      },
+      "ingwaz": {
+        "keyword": "Fertility",
+        "meaning": "A quiet pause before new growth. Something is about to be born."
+      },
+      "dagaz": {
+        "keyword": "Breakthrough",
+        "meaning": "Dawn after the night: a turning point and fresh awareness."
+      },
+      "othala": {
+        "keyword": "Heritage",
+        "meaning": "Home, roots and what truly belongs to you. Draw strength from your origins."
+      }
+    }
+  },
+  "pendulum": {
+    "title": "Pendulum",
+    "subtitle": "Yes or no?",
+    "hint": "Focus on a clear yes-or-no question, then let the pendulum swing.",
+    "placeholder": "Your yes-or-no question…",
+    "ask": "Ask the pendulum",
+    "swinging": "The pendulum is moving…",
+    "again": "Ask again",
+    "answers": {
+      "yes": {
+        "title": "Yes",
+        "text": "The energy is clearly positive."
+      },
+      "no": {
+        "title": "No",
+        "text": "The energy points the other way."
+      },
+      "maybe": {
+        "title": "Maybe",
+        "text": "The outcome is still open; your choices will shape it."
+      },
+      "later": {
+        "title": "Not now",
+        "text": "The answer is not ready yet. Ask again later."
+      }
+    },
+    "disclaimer": "For reflection and entertainment."
   }
 }

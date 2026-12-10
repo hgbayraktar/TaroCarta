@@ -3,7 +3,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Animated, { FadeInDown } from 'react-native-reanimated';
-import { useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import * as Haptics from 'expo-haptics';
 
 import { AnimatedBackground } from '@components/ui/AnimatedBackground';
@@ -13,6 +13,7 @@ import { TarotCard } from '@components/cards/TarotCard';
 import { ThreeCardSpread } from '@components/spread/ThreeCardSpread';
 import { CelticCrossSpread } from '@components/spread/CelticCrossSpread';
 import { RelationshipSpread } from '@components/spread/RelationshipSpread';
+import { GeometricSpread, LayoutPreview } from '@components/spread/GeometricSpread';
 import { SpreadResult } from '@components/spread/SpreadResult';
 import { RevealedCardList } from '@components/spread/RevealedCardList';
 import { NoteModal } from '@components/journal/NoteModal';
@@ -95,11 +96,6 @@ export default function SpreadsScreen() {
     setJournalEntryId(null);
     setNoteSaved(false);
     setLocked(false);
-  }
-
-  async function handleSelectSpread(key: SpreadKey) {
-    await Haptics.selectionAsync();
-    setSpreadType(key);
   }
 
   function handleBegin() {
@@ -241,8 +237,12 @@ export default function SpreadsScreen() {
             onCardPress={handleCardPress}
           />
         );
-      default:
-        return null;
+      default: {
+        const layout = getSpread(reading?.spreadType)?.layout;
+        return layout ? (
+          <GeometricSpread cards={cards} layout={layout} revealedIndices={revealedIndices} onCardPress={handleCardPress} />
+        ) : null;
+      }
     }
   }
 
@@ -269,33 +269,31 @@ export default function SpreadsScreen() {
               entering={FadeInDown.duration(700).delay(150)}
               className="items-center w-full gap-5"
             >
-              <View className="flex-row gap-2 justify-center flex-wrap">
-                {SPREADS.map((s) => {
-                  const selected = spreadType === s.key;
-                  const locked = s.premium && !isPremium;
-                  return (
-                    <TouchableOpacity
-                      key={s.key}
-                      onPress={() => handleSelectSpread(s.key)}
-                      accessibilityRole="button"
-                      accessibilityState={{ selected }}
-                      className={`px-4 py-2 rounded-full border ${
-                        selected ? 'border-gold bg-gold/10' : 'border-border'
-                      }`}
-                    >
-                      <MysticText variant={selected ? 'gold' : 'muted'} size="xs">
-                        {t(s.labelKey)}
-                        {locked ? ' ✧' : ''}
-                      </MysticText>
-                    </TouchableOpacity>
-                  );
-                })}
+              <View className="w-full flex-row items-center gap-4 bg-surface/80 border border-border rounded-3xl p-4">
+                {currentSpread.layout && (
+                  <View className="w-20 h-20 rounded-2xl bg-surfaceAlt items-center justify-center">
+                    <LayoutPreview layout={currentSpread.layout} size={56} />
+                  </View>
+                )}
+                <View className="flex-1">
+                  <MysticText variant="body" size="sm">{t(currentSpread.descKey)}</MysticText>
+                  <MysticText variant="muted" size="xs" className="mt-1">
+                    {t('spread.card_count', { count: currentSpread.cardCount })}
+                    {currentSpread.premium && !isPremium ? ` · ✧ ${t('spread.premium_badge')}` : ''}
+                  </MysticText>
+                </View>
               </View>
 
-              <MysticText variant="muted" size="xs" style={{ textAlign: 'center' }}>
-                {t('spread.card_count', { count: currentSpread.cardCount })}
-                {currentSpread.premium && !isPremium ? ` · ${t('spread.premium_badge')}` : ''}
-              </MysticText>
+              <TouchableOpacity
+                onPress={() => {
+                  void Haptics.selectionAsync();
+                  router.push('/explore');
+                }}
+                accessibilityRole="button"
+                className="px-5 py-2.5 rounded-full border border-gold bg-gold/10"
+              >
+                <MysticText variant="gold" size="sm">✦ {t('catalog.change')}</MysticText>
+              </TouchableOpacity>
 
               <TextInput
                 value={question}

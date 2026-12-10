@@ -697,5 +697,439 @@
         "ritual": "Ga vroeg slapen en houd de avond schermvrij."
       }
     }
+  },
+  "catalog": {
+    "explore_kicker": "TaroCarta",
+    "explore_title": "Wereld van kaarten",
+    "explore_subtitle": "Wat wil je vandaag ontdekken?",
+    "spread_count": "Leggingen: {{count}}",
+    "back": "Alle categorieën",
+    "preview": "Kaartlegging",
+    "free": "Gratis",
+    "change": "Kies een andere legging",
+    "explore_cta": "Ontdek alle leggingen",
+    "free_badge": "Gratis",
+    "categories": {
+      "love": {
+        "name": "Liefde & relaties",
+        "desc": "Hart, banden en zielsverwanten"
+      },
+      "career": {
+        "name": "Geld & carrière",
+        "desc": "Werk, doelen en overvloed"
+      },
+      "future": {
+        "name": "Toekomst & beslissingen",
+        "desc": "Keuzes en wat er komt"
+      },
+      "moon": {
+        "name": "Maan & astrologie",
+        "desc": "Maancycli en de dierenriem"
+      },
+      "self": {
+        "name": "Zelfontdekking",
+        "desc": "Geest, schaduw en doel"
+      },
+      "time": {
+        "name": "Tijdleggingen",
+        "desc": "Je week, maand en jaar"
+      },
+      "classic": {
+        "name": "Klassieke leggingen",
+        "desc": "Eén kaart, drie kaarten, Keltisch Kruis"
+      },
+      "oracle": {
+        "name": "Orakelhulpmiddelen",
+        "desc": "Runen en de pendel, zonder kaarten"
+      }
+    },
+    "spreads": {
+      "single": {
+        "desc": "Eén kaart, één helder bericht"
+      },
+      "three_card": {
+        "desc": "Verleden, heden en toekomst in één oogopslag"
+      },
+      "celtic_cross": {
+        "desc": "De diepste klassieke legging met tien kaarten"
+      },
+      "relationship": {
+        "desc": "De dynamiek tussen twee mensen"
+      },
+      "love": {
+        "name": "Liefdeslegging",
+        "desc": "Waar je hart en je band staan"
+      },
+      "soulmate": {
+        "name": "Zielsverwant",
+        "desc": "De liefde die je zoekt"
+      },
+      "ex_lover": {
+        "name": "Ex-partner",
+        "desc": "Afsluiten, lessen en verdergaan"
+      },
+      "marriage": {
+        "name": "Huwelijk",
+        "desc": "Fundament en toekomst van een verbintenis"
+      },
+      "career": {
+        "name": "Carrière",
+        "desc": "Je pad, je sterke punten en kansen"
+      },
+      "money": {
+        "name": "Geld & overvloed",
+        "desc": "Je relatie met rijkdom"
+      },
+      "decision": {
+        "name": "Beslissing",
+        "desc": "Twee opties helder afwegen"
+      },
+      "horseshoe": {
+        "name": "Hoefijzer",
+        "desc": "Zeven stappen van verleden naar uitkomst"
+      },
+      "pentagram": {
+        "name": "Pentagram",
+        "desc": "Geest en de vier elementen"
+      },
+      "new_moon": {
+        "name": "Nieuwe maan",
+        "desc": "Intenties voor de nieuwe cyclus"
+      },
+      "full_moon": {
+        "name": "Volle maan",
+        "desc": "Loslaten, vieren en helder zien"
+      },
+      "zodiac": {
+        "name": "Huizen van de dierenriem",
+        "desc": "Twaalf huizen, elk levensgebied"
+      },
+      "mind_body_spirit": {
+        "name": "Geest, lichaam & ziel",
+        "desc": "Check in bij je hele zelf"
+      },
+      "self_discovery": {
+        "name": "Zelfontdekking",
+        "desc": "Je gaven, angsten en volgende stap"
+      },
+      "shadow_work": {
+        "name": "Schaduwwerk",
+        "desc": "Ontmoet en omarm je verborgen kant"
+      },
+      "life_path": {
+        "name": "Levenspad",
+        "desc": "Wortels, doel en het volgende hoofdstuk"
+      },
+      "dream": {
+        "name": "Droomduiding",
+        "desc": "Wat je droom je vertelt"
+      },
+      "weekly": {
+        "name": "Weektarot",
+        "desc": "Een kaart voor elke dag van de week"
+      },
+      "monthly": {
+        "name": "Maandtarot",
+        "desc": "De energie van elke komende week"
+      },
+      "year_ahead": {
+        "name": "Het komende jaar",
+        "desc": "Een kaart voor elke maand"
+      }
+    },
+    "positions": {
+      "love": [
+        "Je hart nu",
+        "Zijn/haar gevoelens",
+        "Wat jullie verbindt",
+        "Wat de liefde blokkeert",
+        "Waar het heen gaat"
+      ],
+      "soulmate": [
+        "Jij in de liefde",
+        "Wat je zoekt",
+        "Energie van je zielsverwant",
+        "Waar jullie elkaar ontmoeten",
+        "Wat je moet loslaten",
+        "Raad voor de weg"
+      ],
+      "ex_lover": [
+        "Waarom het eindigde",
+        "Wat je nog meedraagt",
+        "Zijn/haar gevoelens nu",
+        "De les",
+        "Jouw weg vooruit"
+      ],
+      "marriage": [
+        "Jij",
+        "Je partner",
+        "Gedeeld fundament",
+        "Sterke punten",
+        "Uitdagingen",
+        "Thuis en gezin",
+        "Samen de toekomst"
+      ],
+      "career": [
+        "Huidige situatie",
+        "Je sterke punten",
+        "Obstakels",
+        "Verborgen kans",
+        "Uitkomst"
+      ],
+      "money": [
+        "Financiële situatie",
+        "Je kijk op geld",
+        "Wat overvloed blokkeert",
+        "Kans",
+        "Advies"
+      ],
+      "decision": [
+        "De situatie",
+        "Optie A",
+        "Optie B",
+        "Wat je moet weten",
+        "Advies"
+      ],
+      "horseshoe": [
+        "Verleden",
+        "Heden",
+        "Verborgen invloeden",
+        "Obstakels",
+        "Mensen om je heen",
+        "Beste actie",
+        "Uitkomst"
+      ],
+      "pentagram": [
+        "Geest",
+        "Lucht, je gedachten",
+        "Vuur, je drive",
+        "Water, je emoties",
+        "Aarde, de materiële wereld"
+      ],
+      "new_moon": [
+        "Te stellen intentie",
+        "Wat haar steunt",
+        "Eerste stap"
+      ],
+      "full_moon": [
+        "Wat aan het licht kwam",
+        "Wat je loslaat",
+        "Wat je viert"
+      ],
+      "zodiac": [
+        "1e huis, het zelf",
+        "2e huis, geld en waarden",
+        "3e huis, communicatie",
+        "4e huis, thuis en gezin",
+        "5e huis, liefde en creativiteit",
+        "6e huis, werk en gezondheid",
+        "7e huis, partnerschappen",
+        "8e huis, transformatie",
+        "9e huis, reizen en overtuigingen",
+        "10e huis, carrière",
+        "11e huis, vrienden en hoop",
+        "12e huis, het onderbewuste"
+      ],
+      "mind_body_spirit": [
+        "Geest",
+        "Lichaam",
+        "Ziel"
+      ],
+      "self_discovery": [
+        "Wie je bent",
+        "Wat je drijft",
+        "Je verborgen talent",
+        "Je angst",
+        "Wat je nodig hebt",
+        "Je volgende stap"
+      ],
+      "shadow_work": [
+        "Je schaduw",
+        "Waar die vandaan komt",
+        "Hoe die zich toont",
+        "Wat die beschermt",
+        "Zijn verborgen gave",
+        "Hoe je hem omarmt"
+      ],
+      "life_path": [
+        "Je wortels",
+        "Je gaven",
+        "Je uitdagingen",
+        "Je doel",
+        "Huidige fase",
+        "Volgend hoofdstuk",
+        "Raad"
+      ],
+      "dream": [
+        "De boodschap van de droom",
+        "Emoties erachter",
+        "Wat hij onthult",
+        "Link met het dagelijks leven",
+        "Raad"
+      ],
+      "monthly": [
+        "Week 1",
+        "Week 2",
+        "Week 3",
+        "Week 4"
+      ],
+      "weekly": [
+        "Maandag",
+        "Dinsdag",
+        "Woensdag",
+        "Donderdag",
+        "Vrijdag",
+        "Zaterdag",
+        "Zondag"
+      ],
+      "year_ahead": [
+        "Maand 1",
+        "Maand 2",
+        "Maand 3",
+        "Maand 4",
+        "Maand 5",
+        "Maand 6",
+        "Maand 7",
+        "Maand 8",
+        "Maand 9",
+        "Maand 10",
+        "Maand 11",
+        "Maand 12"
+      ]
+    }
+  },
+  "rune": {
+    "title": "Runenorakel",
+    "subtitle": "Oude Noordse symbolen",
+    "hint": "Houd je vraag in gedachten en trek dan.",
+    "draw_one": "Trek een rune",
+    "draw_three": "Trek drie runen",
+    "again": "Opnieuw trekken",
+    "runes": {
+      "fehu": {
+        "keyword": "Rijkdom",
+        "meaning": "Overvloed stroomt naar je toe. Waardeer wat je verdiend hebt en deel het wijs."
+      },
+      "uruz": {
+        "keyword": "Kracht",
+        "meaning": "Rauwe energie en gezondheid staan aan je kant. Vertrouw op je kracht."
+      },
+      "thurisaz": {
+        "keyword": "Bescherming",
+        "meaning": "Een beproeving aan de poort. Neem pas op de plaats, bewaak je grenzen en handel zorgvuldig."
+      },
+      "ansuz": {
+        "keyword": "Boodschap",
+        "meaning": "Luister goed: wijsheid komt via woorden, advies of een teken."
+      },
+      "raidho": {
+        "keyword": "Reis",
+        "meaning": "Beweging en vooruitgang: een reis, een nieuwe richting of een stap vooruit."
+      },
+      "kenaz": {
+        "keyword": "Inzicht",
+        "meaning": "Een fakkel in het donker. Creativiteit en helderheid verlichten de weg."
+      },
+      "gebo": {
+        "keyword": "Geschenk",
+        "meaning": "Evenwicht tussen geven en ontvangen. Een partnerschap of een gulle uitwisseling."
+      },
+      "wunjo": {
+        "keyword": "Vreugde",
+        "meaning": "Harmonie, geluk en verbondenheid zijn dichtbij."
+      },
+      "hagalaz": {
+        "keyword": "Ontwrichting",
+        "meaning": "Plotselinge verandering maakt ruimte. Wat nu breekt, maakt plaats voor iets nieuws."
+      },
+      "nauthiz": {
+        "keyword": "Nood",
+        "meaning": "Beperking leert geduld. Richt je op wat je echt nodig hebt."
+      },
+      "isa": {
+        "keyword": "Stilstand",
+        "meaning": "Alles staat even stil. Rust uit en wacht op de dooi."
+      },
+      "jera": {
+        "keyword": "Oogst",
+        "meaning": "Geduld loont. Wat je zaaide, rijpt op zijn eigen tijd."
+      },
+      "eihwaz": {
+        "keyword": "Volharding",
+        "meaning": "Diepe wortels dragen je. Blijf stevig staan tijdens verandering."
+      },
+      "perthro": {
+        "keyword": "Mysterie",
+        "meaning": "Het onbekende speelt mee. Vertrouw op het lot en laat ruimte voor verrassingen."
+      },
+      "algiz": {
+        "keyword": "Schild",
+        "meaning": "Je wordt beschermd en geleid. Volg je instinct."
+      },
+      "sowilo": {
+        "keyword": "Succes",
+        "meaning": "De zon schijnt op je: overwinning, vitaliteit en vertrouwen."
+      },
+      "tiwaz": {
+        "keyword": "Moed",
+        "meaning": "Handel met eer en moed. Rechtvaardigheid staat aan je kant."
+      },
+      "berkano": {
+        "keyword": "Groei",
+        "meaning": "Nieuw begin, zorg en vruchtbare grond voor ideeën."
+      },
+      "ehwaz": {
+        "keyword": "Samenwerking",
+        "meaning": "Vertrouwen en teamwork brengen je verder."
+      },
+      "mannaz": {
+        "keyword": "Menselijkheid",
+        "meaning": "Kijk naar jezelf en je plek tussen anderen. De gemeenschap steunt je."
+      },
+      "laguz": {
+        "keyword": "Intuïtie",
+        "meaning": "Ga mee met de stroom. Je emoties en dromen dragen boodschappen."
+      },
+      "ingwaz": {
+        "keyword": "Vruchtbaarheid",
+        "meaning": "Een stille pauze vóór nieuwe groei. Er staat iets op het punt geboren te worden."
+      },
+      "dagaz": {
+        "keyword": "Doorbraak",
+        "meaning": "Dageraad na de nacht: een keerpunt en nieuw bewustzijn."
+      },
+      "othala": {
+        "keyword": "Erfgoed",
+        "meaning": "Thuis, wortels en wat echt van jou is. Put kracht uit je afkomst."
+      }
+    }
+  },
+  "pendulum": {
+    "title": "Pendel",
+    "subtitle": "Ja of nee?",
+    "hint": "Concentreer je op een duidelijke ja-neevraag en laat de pendel slingeren.",
+    "placeholder": "Je ja-neevraag…",
+    "ask": "Vraag het de pendel",
+    "swinging": "De pendel beweegt…",
+    "again": "Opnieuw vragen",
+    "disclaimer": "Voor reflectie en vermaak.",
+    "answers": {
+      "yes": {
+        "title": "Ja",
+        "text": "De energie is duidelijk positief."
+      },
+      "no": {
+        "title": "Nee",
+        "text": "De energie wijst de andere kant op."
+      },
+      "maybe": {
+        "title": "Misschien",
+        "text": "De uitkomst ligt nog open; jouw keuzes bepalen haar."
+      },
+      "later": {
+        "title": "Nu niet",
+        "text": "Het antwoord is nog niet klaar. Vraag het later opnieuw."
+      }
+    }
   }
 }
