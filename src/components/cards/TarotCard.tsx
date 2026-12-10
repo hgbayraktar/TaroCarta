@@ -1,12 +1,14 @@
-import { Image, Pressable, View, StyleSheet } from 'react-native';
+import { useEffect, useMemo } from 'react';
+import { Image, Pressable, View, StyleSheet, PanResponder } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { CARD_IMAGES } from '@constants/cardImages';
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
   withTiming,
+  withSpring,
+  withSequence,
   Easing,
-  interpolate,
 } from 'react-native-reanimated';
 import * as Haptics from 'expo-haptics';
 import { MysticText } from '../ui/MysticText';
@@ -96,27 +98,70 @@ export function TarotCard({
 }: TarotCardProps) {
   const dimensions = CARD_SIZES[size];
   const compact = size === 'md';
-  const rotation = useSharedValue(isRevealed ? 1 : 0);
+  // 0 = face down, 1 = face up after a 1.5-turn spin.
+  const spin = useSharedValue(isRevealed ? 1 : 0);
+  const extraTurn = useSharedValue(0);
+  const tiltX = useSharedValue(0);
+  const tiltY = useSharedValue(0);
+  const lift = useSharedValue(1);
 
-  const frontStyle = useAnimatedStyle(() => {
-    const rotateY = interpolate(rotation.value, [0, 1], [180, 360]);
-    return {
-      transform: [{ perspective: 1000 }, { rotateY: `${rotateY}deg` }],
-      opacity: rotation.value > 0.5 ? 1 : 0,
-    };
-  });
+  useEffect(() => {
+    if (!isRevealed) spin.value = 0;
+  }, [isRevealed, spin]);
+
+  const angle = () => {
+    'worklet';
+    return spin.value * 540 + extraTurn.value + tiltY.value;
+  };
 
   const backStyle = useAnimatedStyle(() => {
-    const rotateY = interpolate(rotation.value, [0, 1], [0, 180]);
+    const a = angle();
     return {
-      transform: [{ perspective: 1000 }, { rotateY: `${rotateY}deg` }],
-      opacity: rotation.value < 0.5 ? 1 : 0,
+      transform: [{ perspective: 1000 }, { scale: lift.value }, { rotateX: `${tiltX.value}deg` }, { rotateY: `${a}deg` }],
+      opacity: Math.cos((a * Math.PI) / 180) > 0 ? 1 : 0,
     };
   });
+
+  const frontStyle = useAnimatedStyle(() => {
+    const a = angle() + 180;
+    return {
+      transform: [{ perspective: 1000 }, { scale: lift.value }, { rotateX: `${tiltX.value}deg` }, { rotateY: `${a}deg` }],
+      opacity: Math.cos((a * Math.PI) / 180) > 0 ? 1 : 0,
+    };
+  });
+
+  // Drag to tilt the card in 3D; a fast horizontal flick spins it a full turn.
+  const pan = useMemo(
+    () =>
+      PanResponder.create({
+        onMoveShouldSetPanResponder: (_, g) => Math.abs(g.dx) > 8 && Math.abs(g.dx) > Math.abs(g.dy),
+        onPanResponderMove: (_, g) => {
+          tiltY.value = Math.max(-35, Math.min(35, g.dx / 4));
+          tiltX.value = Math.max(-20, Math.min(20, -g.dy / 6));
+        },
+        onPanResponderRelease: (_, g) => {
+          if (Math.abs(g.vx) > 1.1) {
+            extraTurn.value = withTiming(extraTurn.value + (g.vx > 0 ? 360 : -360), {
+              duration: 900,
+              easing: Easing.out(Easing.cubic),
+            });
+            void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+          }
+          tiltY.value = withSpring(0, { damping: 12 });
+          tiltX.value = withSpring(0, { damping: 12 });
+        },
+        onPanResponderTerminate: () => {
+          tiltY.value = withSpring(0);
+          tiltX.value = withSpring(0);
+        },
+      }),
+    [tiltX, tiltY, extraTurn]
+  );
 
   async function handlePress() {
     if (!isRevealed) {
-      rotation.value = withTiming(1, { duration: 600, easing: Easing.inOut(Easing.cubic) });
+      spin.value = withTiming(1, { duration: 1100, easing: Easing.out(Easing.cubic) });
+      lift.value = withSequence(withTiming(1.12, { duration: 450 }), withSpring(1, { damping: 10 }));
       await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     }
     onPress();
@@ -124,6 +169,7 @@ export function TarotCard({
 
   return (
     <Pressable
+      {...pan.panHandlers}
       onPress={handlePress}
       accessibilityLabel={accessibilityLabel}
       accessibilityRole="button"
