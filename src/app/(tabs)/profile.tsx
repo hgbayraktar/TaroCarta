@@ -32,7 +32,7 @@ const MANAGE_SUB_URL =
     : 'itms-apps://apps.apple.com/account/subscriptions';
 const ABOUT_URL = 'https://tarocarta.com';
 const PRIVACY_URL = 'https://tarocarta.com/privacy';
-const TERMS_URL = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
+const TERMS_URL = 'https://tarocarta.com/terms';
 const SUPPORT_URL = 'mailto:support@tarocarta.com';
 
 function Row({ label, onPress, right }: { label: string; onPress?: () => void; right?: ReactNode }) {

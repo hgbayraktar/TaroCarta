@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 const PRIVACY_POLICY_URL = 'https://tarocarta.com/privacy';
-const TERMS_URL = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
+const TERMS_URL = 'https://tarocarta.com/terms';
 
 import { MysticText } from '../ui/MysticText';
 import { GoldButton } from '../ui/GoldButton';

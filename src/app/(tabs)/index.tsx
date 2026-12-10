@@ -1,4 +1,4 @@
-import { View, ScrollView, Modal, ActivityIndicator, TouchableOpacity, Share, Alert } from 'react-native';
+import { View, ScrollView, Modal, ActivityIndicator, TouchableOpacity, Share, Alert, AppState } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -107,14 +107,22 @@ export default function HomeScreen() {
     setNoteSaved(false);
   }, [cardDay]);
 
-  useFocusEffect(
-    useCallback(() => {
-      refreshDailyCount();
-      checkIn();
-      const stamp = todayStamp();
-      setCardDay((prev) => (prev === stamp ? prev : stamp));
-    }, [refreshDailyCount, checkIn])
-  );
+  const onVisit = useCallback(() => {
+    refreshDailyCount();
+    checkIn();
+    const stamp = todayStamp();
+    setCardDay((prev) => (prev === stamp ? prev : stamp));
+  }, [refreshDailyCount, checkIn]);
+
+  useFocusEffect(onVisit);
+
+  // iOS resumes the app from memory without a focus event, so a new day is also caught here.
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (state) => {
+      if (state === 'active') onVisit();
+    });
+    return () => sub.remove();
+  }, [onVisit]);
 
   const isRevealed = dailyCard ? revealedCardIds.has(dailyCard.card.id) : false;
 

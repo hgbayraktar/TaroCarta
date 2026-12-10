@@ -450,7 +450,7 @@
     "card_back": "Kart arkası"
   },
   "streak": {
-    "days": "{{count}} gün seri"
+    "days": "{{count}} günlük seri"
   },
   "locked": {
     "title": "Bugünkü ücretsiz yorumunu kullandın",
