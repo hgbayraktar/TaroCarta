@@ -39,7 +39,8 @@ const SPREAD_TYPES = [
   'year_ahead',
 ] as const;
 const CARD_ID_PATTERN = /^(major|wands|cups|swords|pentacles)[-_]\d{2}$/i;
-const SAFE_TEXT_PATTERN = /^[\p{L}\p{N}\s'’&,.()-]+$/u;
+// \p{M} and ZWNJ/ZWJ: Persian/Arabic names use joiners and diacritics.
+const SAFE_TEXT_PATTERN = /^[\p{L}\p{M}\p{N}\s\u200C\u200D'’&,.()-]+$/u;
 
 // Mobile carriers put many users behind one IP, so per-user limits are keyed by install id.
 // Faked ids cannot raise AI cost: the free quota is also capped per IP and globally (quota.ts).
@@ -78,7 +79,7 @@ const perDayLimiter = rateLimit({
 const sanitizedQuestion = z
   .string()
   .max(200)
-  .transform((s) => s.replace(/<[^>]*>/g, '').replace(/[^\p{L}\p{N}\p{P}\s]/gu, '').trim())
+  .transform((s) => s.replace(/<[^>]*>/g, '').replace(/[^\p{L}\p{M}\p{N}\p{P}\s\u200C\u200D]/gu, '').trim())
   .optional();
 
 const CardSchema = z.object({
