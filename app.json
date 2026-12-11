@@ -23,6 +23,16 @@
       "@sentry/react-native/expo",
       "expo-router",
       "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "android": {
+            "backgroundColor": "#110D24",
+            "image": "./assets/adaptive-icon.png",
+            "imageWidth": 240
+          }
+        }
+      ],
       "expo-tracking-transparency",
       [
         "react-native-google-mobile-ads",
