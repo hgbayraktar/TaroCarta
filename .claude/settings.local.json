@@ -4,7 +4,37 @@
       "Bash(npm install *)",
       "Bash(ls \"c:\\\\Users\\\\HalilGüçlü\\\\.claude\\\\projects\\\\\")",
       "Read(//c/Users/HalilGüçlü/.claude/**)",
-      "Bash(git add *)"
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)",
+      "Bash(git push *)",
+      "Bash(mkdir \"c:\\\\Users\\\\HalilGüçlü\\\\Desktop\\\\tarocarta-website\")",
+      "Bash(git commit *)",
+      "Bash(npx tsc *)",
+      "Bash(cat expo-env.d.ts)",
+      "Bash(ls -la *.d.ts)",
+      "Bash(python -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(json.dumps\\({**d.get\\('dependencies',{}\\), **d.get\\('devDependencies',{}\\)}, indent=2\\)\\)\")",
+      "Bash(node -e \"const p=require\\('./package.json'\\); const all={...p.dependencies,...p.devDependencies}; Object.entries\\(all\\).filter\\(\\([k]\\)=>k.includes\\('nativewind'\\)||k.includes\\('expo'\\)||k.includes\\('vector'\\)\\).forEach\\(\\([k,v]\\)=>console.log\\(k,v\\)\\)\")",
+      "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\(json.dumps\\(d.get\\('expo',{}\\).get\\('plugins',[]\\), indent=2\\)\\)\")",
+      "Bash(npx expo *)",
+      "Bash(npm list *)",
+      "Bash(npx eas *)",
+      "Bash(xargs grep -l \"gmail.com\")",
+      "Bash(echo \"EXIT:$?\")",
+      "Bash(npm ci *)",
+      "Bash(node -e \"const pkg = require\\('./package.json'\\); const lock = require\\('./package-lock.json'\\); const missing = Object.keys\\(pkg.dependencies || {}\\).filter\\(d => !lock.packages['node_modules/' + d]\\); console.log\\('Missing from lock:', missing.slice\\(0,10\\)\\)\")",
+      "Bash(node -e \"const lock = require\\('./package-lock.json'\\); const ec = lock.packages['node_modules/expo-constants']; console.log\\('expo-constants version in lock:', ec?.version\\)\")",
+      "Bash(dir \"C:\\\\Users\\\\HalilGüçlü\\\\Desktop\\\\TaroCarta\\\\node_modules\" /b)",
+      "Bash(node -e \"const lock = require\\('./package-lock.json'\\); console.log\\('expo-constants:', lock.packages['node_modules/expo-constants']?.version\\); console.log\\('expo-linking:', lock.packages['node_modules/expo-linking']?.version\\); console.log\\('expo-modules-core:', lock.packages['node_modules/expo-modules-core']?.version\\)\")",
+      "Bash(node -e \"const lock = require\\('./package-lock.json'\\); const keys = Object.keys\\(lock.packages\\).filter\\(k => k.includes\\('expo-'\\)\\); console.log\\('expo packages in lock:', keys.slice\\(0, 20\\).join\\('\\\\n'\\)\\)\")",
+      "Bash(node -e \"const lock = require\\('./package-lock.json'\\); console.log\\('expo-constants:', lock.packages['node_modules/expo-constants']?.version\\); console.log\\('expo-linking:', lock.packages['node_modules/expo-linking']?.version\\); console.log\\('expo-router:', lock.packages['node_modules/expo-router']?.version\\)\")",
+      "Read(//mnt/c/Users/HalilGüçlü/Desktop/**)",
+      "Bash(rm -rf node_modules package-lock.json)",
+      "Bash(node -e \"const p = require\\('./package.json'\\); const native = ['expo', 'react-native', 'react-native-google-mobile-ads', 'react-native-reanimated', 'react-native-worklets', 'expo-notifications', 'react-native-purchases', 'expo-tracking-transparency']; native.forEach\\(k => { const v = p.dependencies?.[k] || p.devDependencies?.[k]; if\\(v\\) console.log\\(k + ': ' + v\\); }\\)\")",
+      "Bash(npx expo-doctor *)",
+      "Bash(node -e \"const p = require\\('./node_modules/react-native-google-mobile-ads/plugin/build/index.js'\\); console.log\\(JSON.stringify\\(Object.keys\\(p\\), null, 2\\)\\)\")"
+    ],
+    "additionalDirectories": [
+      "c:\\Users\\HalilGüçlü\\Desktop"
     ]
   }
 }

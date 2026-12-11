@@ -8,7 +8,7 @@
     "userInterfaceStyle": "dark",
     "splash": {
       "resizeMode": "contain",
-      "backgroundColor": "#0F0316"
+      "backgroundColor": "#110D24"
     },
     "ios": {
       "supportsTablet": false,
