@@ -8,7 +8,7 @@
     "userInterfaceStyle": "dark",
     "splash": {
       "resizeMode": "contain",
-      "backgroundColor": "#110D24"
+      "backgroundColor": "#0F0316"
     },
     "ios": {
       "supportsTablet": false,
@@ -102,8 +102,8 @@
     "android": {
       "package": "com.tarocarta.app",
       "adaptiveIcon": {
-        "foregroundImage": "./assets/icon.png",
-        "backgroundColor": "#110D24"
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0F0316"
       }
     },
     "runtimeVersion": {
