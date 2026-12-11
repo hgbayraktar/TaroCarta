@@ -1,6 +1,7 @@
 import { View, ScrollView, TouchableOpacity, Alert, ActivityIndicator } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
+import { ReportAIButton } from '@components/ui/ReportAIButton';
 import { useEffect, useRef, useState } from 'react';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { router, useLocalSearchParams } from 'expo-router';
@@ -171,6 +172,7 @@ export default function JournalDetailScreen() {
                     <MysticText variant="body" size="sm" style={{ lineHeight: 24 }}>
                       {entry.interpretation}
                     </MysticText>
+                    <ReportAIButton text={entry.interpretation} />
                   </View>
                 ) : null}
               </View>

@@ -75,7 +75,9 @@
     "close": "Sluiten",
     "back": "Terug",
     "save": "Opslaan",
-    "cancel": "Annuleren"
+    "cancel": "Annuleren",
+    "report_ai": "Deze lezing melden",
+    "report_ai_body": "Wat is er mis met deze AI-lezing?"
   },
   "paywall": {
     "title": "TaroCarta Premium ontgrendelen",

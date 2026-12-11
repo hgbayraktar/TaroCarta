@@ -75,7 +75,9 @@
     "close": "إغلاق",
     "back": "رجوع",
     "save": "حفظ",
-    "cancel": "إلغاء"
+    "cancel": "إلغاء",
+    "report_ai": "الإبلاغ عن هذه القراءة",
+    "report_ai_body": "ما المشكلة في قراءة الذكاء الاصطناعي هذه؟"
   },
   "paywall": {
     "title": "افتح TaroCarta Premium",

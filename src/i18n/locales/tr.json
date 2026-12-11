@@ -67,7 +67,9 @@
     "close": "Kapat",
     "back": "Geri",
     "save": "Kaydet",
-    "cancel": "İptal"
+    "cancel": "İptal",
+    "report_ai": "Bu yorumu bildir",
+    "report_ai_body": "Bu yapay zeka yorumunda sorun nedir?"
   },
   "profile": {
     "premium_active": "Premium Aktif",

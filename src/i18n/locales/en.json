@@ -67,7 +67,9 @@
     "close": "Close",
     "back": "Back",
     "save": "Save",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "report_ai": "Report this reading",
+    "report_ai_body": "What is wrong with this AI reading?"
   },
   "profile": {
     "premium_active": "Premium Active",

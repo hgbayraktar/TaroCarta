@@ -1,6 +1,7 @@
 import { View, ScrollView, Modal, ActivityIndicator, TouchableOpacity, Share, Alert, AppState } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
+import { ReportAIButton } from '@components/ui/ReportAIButton';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { router, useFocusEffect } from 'expo-router';
@@ -418,6 +419,7 @@ export default function HomeScreen() {
                   <MysticText variant="muted" size="xs">{t('home.share_button')}</MysticText>
                 </TouchableOpacity>
 
+                <ReportAIButton text={aiInterpretation} />
                 <MysticText variant="gold" size="xs" className="text-center">
                   {t('journal.saved')}
                 </MysticText>

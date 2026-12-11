@@ -75,7 +75,9 @@
     "close": "بستن",
     "back": "بازگشت",
     "save": "ذخیره",
-    "cancel": "لغو"
+    "cancel": "لغو",
+    "report_ai": "گزارش این فال",
+    "report_ai_body": "مشکل این فال هوش مصنوعی چیست؟"
   },
   "paywall": {
     "title": "TaroCarta Premium را باز کنید",

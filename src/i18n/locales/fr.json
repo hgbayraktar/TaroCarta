@@ -75,7 +75,9 @@
     "close": "Fermer",
     "back": "Retour",
     "save": "Enregistrer",
-    "cancel": "Annuler"
+    "cancel": "Annuler",
+    "report_ai": "Signaler cette lecture",
+    "report_ai_body": "Quel est le problème avec cette lecture IA ?"
   },
   "paywall": {
     "title": "Débloquer TaroCarta Premium",

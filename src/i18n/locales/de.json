@@ -75,7 +75,9 @@
     "close": "Schließen",
     "back": "Zurück",
     "save": "Speichern",
-    "cancel": "Abbrechen"
+    "cancel": "Abbrechen",
+    "report_ai": "Diese Deutung melden",
+    "report_ai_body": "Was stimmt mit dieser KI-Deutung nicht?"
   },
   "paywall": {
     "title": "TaroCarta Premium freischalten",

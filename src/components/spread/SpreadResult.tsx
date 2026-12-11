@@ -1,6 +1,7 @@
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { MysticText } from '../ui/MysticText';
+import { ReportAIButton } from '../ui/ReportAIButton';
 import type { DrawnCard } from '../../domain/entities/Reading';
 
 interface SpreadResultProps {
@@ -32,6 +33,7 @@ export function SpreadResult({ cards, interpretation }: SpreadResultProps) {
       <MysticText variant="body" size="sm" style={{ lineHeight: 24 }}>
         {interpretation}
       </MysticText>
+      <ReportAIButton text={interpretation} />
     </View>
   );
 }
