@@ -90,7 +90,7 @@ export async function syncCustomerInfo() {
     const isActive = !!info.entitlements.active[ENTITLEMENT_ID];
     if (isActive) {
       const entitlement = info.entitlements.active[ENTITLEMENT_ID];
-      const planId = entitlement?.productIdentifier ?? '';
+      const planId = baseProductId(entitlement?.productIdentifier ?? '');
       const expiry = entitlement?.expirationDate
         ? new Date(entitlement.expirationDate)
         : new Date(Date.now() + 365 * 24 * 3600 * 1000);
@@ -101,6 +101,14 @@ export async function syncCustomerInfo() {
   } catch {
     // network error — keep existing state
   }
+}
+
+/**
+ * Google Play product ids come as "subscriptionId:basePlanId" (e.g. "tarocarta_monthly:monthly");
+ * App Store ids have no suffix. Plans are keyed by the bare id.
+ */
+export function baseProductId(id: string): string {
+  return id.split(':')[0] ?? id;
 }
 
 export interface StorePrice {
@@ -119,7 +127,7 @@ export async function getPlanPrices(): Promise<Record<string, StorePrice>> {
     const prices: Record<string, StorePrice> = {};
     for (const pkg of offerings.current?.availablePackages ?? []) {
       const { identifier, priceString, price, currencyCode } = pkg.product;
-      prices[identifier] = { priceString, price, currencyCode };
+      prices[baseProductId(identifier)] = { priceString, price, currencyCode };
     }
     return prices;
   } catch {
@@ -140,7 +148,7 @@ export async function purchasePlan(revenueCatId: string): Promise<boolean> {
   try {
     const offerings = await Purchases.getOfferings();
     const pkg = offerings.current?.availablePackages.find(
-      (p: any) => p.product.identifier === revenueCatId
+      (p: any) => baseProductId(p.product.identifier) === revenueCatId
     );
     if (!pkg) return false;
 
@@ -150,7 +158,7 @@ export async function purchasePlan(revenueCatId: string): Promise<boolean> {
     const isActive = !!customerInfo.entitlements.active[ENTITLEMENT_ID];
     if (isActive) {
       const entitlement = customerInfo.entitlements.active[ENTITLEMENT_ID];
-      const planId = entitlement?.productIdentifier ?? revenueCatId;
+      const planId = baseProductId(entitlement?.productIdentifier ?? revenueCatId);
       const expiry = entitlement?.expirationDate
         ? new Date(entitlement.expirationDate)
         : new Date(Date.now() + 30 * 24 * 3600 * 1000);
@@ -173,7 +181,7 @@ export async function restorePurchases(): Promise<boolean> {
     const isActive = !!info.entitlements.active[ENTITLEMENT_ID];
     if (isActive) {
       const entitlement = info.entitlements.active[ENTITLEMENT_ID];
-      const planId = entitlement?.productIdentifier ?? '';
+      const planId = baseProductId(entitlement?.productIdentifier ?? '');
       const expiry = entitlement?.expirationDate
         ? new Date(entitlement.expirationDate)
         : new Date(Date.now() + 365 * 24 * 3600 * 1000);
