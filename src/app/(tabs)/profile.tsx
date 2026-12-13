@@ -142,7 +142,7 @@ export default function SettingsScreen() {
         onClose={() => setPaywallVisible(false)}
         onSuccess={() => setPaywallVisible(false)}
       />
-      <SafeAreaView className="flex-1">
+      <SafeAreaView className="flex-1" edges={['top']}>
         <ScrollView
           contentContainerClassName="flex-grow px-6 py-8"
           showsVerticalScrollIndicator={false}

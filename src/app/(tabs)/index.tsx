@@ -231,7 +231,7 @@ export default function HomeScreen() {
   return (
     <View className="flex-1 bg-background">
       <AnimatedBackground />
-      <SafeAreaView className="flex-1">
+      <SafeAreaView className="flex-1" edges={['top']}>
         <ScrollView
           contentContainerClassName="flex-grow items-center px-6 py-8"
           showsVerticalScrollIndicator={false}
