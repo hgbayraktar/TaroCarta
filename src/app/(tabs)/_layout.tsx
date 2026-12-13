@@ -1,6 +1,7 @@
 import { Tabs } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Ionicons } from '@expo/vector-icons';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors } from '@constants/colors';
 
 type IoniconsName = React.ComponentProps<typeof Ionicons>['name'];
@@ -13,6 +14,8 @@ function tabIcon(name: IoniconsName, activeName: IoniconsName) {
 
 export default function TabLayout() {
   const { t } = useTranslation();
+  // Android draws edge-to-edge, so the fixed bar height must grow by the system navigation bar.
+  const { bottom } = useSafeAreaInsets();
 
   return (
     <Tabs
@@ -22,8 +25,8 @@ export default function TabLayout() {
           backgroundColor: colors.surface,
           borderTopColor: colors.border,
           borderTopWidth: 1,
-          height: 64,
-          paddingBottom: 10,
+          height: 64 + bottom,
+          paddingBottom: 10 + bottom,
           paddingTop: 4,
         },
         tabBarActiveTintColor: colors.gold,
