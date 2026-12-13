@@ -246,10 +246,14 @@ export default function HomeScreen() {
             <View className="flex-row flex-wrap items-center justify-center gap-2">
               <MoonPhaseWidget />
               {streak > 0 && (
-                <View className="flex-row items-center gap-1 mb-3 px-3 py-1.5 rounded-full bg-surface/60 border border-gold/40">
+                <TouchableOpacity
+                  onPress={() => router.push('/journal')}
+                  accessibilityRole="button"
+                  className="flex-row items-center gap-1 mb-3 px-3 py-1.5 rounded-full bg-surface/60 border border-gold/40"
+                >
                   <MysticText size="sm">🔥</MysticText>
                   <MysticText variant="gold" size="xs">{t('streak.days', { count: streak })}</MysticText>
-                </View>
+                </TouchableOpacity>
               )}
               {birthSign !== null && (
                 <TouchableOpacity

@@ -50,11 +50,14 @@ export default function PendulumScreen() {
     setAnswer(null);
     setSwinging(true);
     void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    // Explicit worklet: the Babel plugin does not workletize a callback inside a ternary, which crashed on the UI thread.
+    const onDone = (done?: boolean) => {
+      'worklet';
+      if (done) runOnJS(finish)();
+    };
     angle.value = withSequence(
       ...SWINGS.map((a, i) =>
-        withTiming(a, { duration: 420, easing: Easing.inOut(Easing.sin) }, i === SWINGS.length - 1 ? (done) => {
-          if (done) runOnJS(finish)();
-        } : undefined)
+        withTiming(a, { duration: 420, easing: Easing.inOut(Easing.sin) }, i === SWINGS.length - 1 ? onDone : undefined)
       )
     );
   }
